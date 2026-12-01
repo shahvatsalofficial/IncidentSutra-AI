@@ -4,16 +4,15 @@ Shared working memory for all tools. Keep it short and current. Newest entry fir
 
 ## Current state
 
-- Latest release: `incidentsutra@0.2.2` on npm (signed provenance) and GitHub release `v0.2.2`.
+- Latest release: `incidentsutra@0.2.3` on npm (signed provenance) and GitHub release `v0.2.3`.
 - Website: https://shahvatsalofficial.github.io/IncidentSutra-AI/ deployed from `main` by `pages.yml`.
-- Unreleased on `main`: see `## Unreleased` in `CHANGELOG.md`.
+- Unreleased on `main`: nothing listed after 0.2.3.
 
 ## Open
 
 | Item | Who | Note |
 |---|---|---|
 | Revoke the GitHub token that was pasted into a chat | owner | it was not stored in this repository |
-| Release the unreleased changes | owner decides | follow docs/RELEASE.md; CI including macOS passed on 018fcf2 |
 | Test native skill discovery in Claude Code, Cursor, Antigravity | anyone | record evidence in `compatibility-matrix.json` |
 | Live connectors, calibrated scoring, team server | not started | see `ROADMAP.md` |
 
@@ -23,7 +22,8 @@ Real production telemetry, native skill activation in any tool, redaction false-
 
 ## Log
 
-- 2026-12-01: Cursor added `docs/KNOWLEDGE.md` and the ClickUp update rule in `AGENTS.md`. ClickUp list `1300210000009461`, task `14yh2xk1wa1`. MCP daily limit was already spent. Docs API returned 403. The browser was not logged in.
+- 2026-12-01: released 0.2.3 (shared agent context, release script, antigravity host).
+- 2026-12-01: Knowledge base is the parent folder `../steering/`. It is gitignored and is not stored in ClickUp. `docs/KNOWLEDGE.md` was removed (owner approved the commit in release 0.2.3).
 - 2026-12-01: one shared `AGENTS.md`, this file, `docs/RELEASE.md`, `release:prepare` script, `antigravity` skill host.
 - 2026-11-26: released 0.2.2 (documentation website, light-theme reports).
 - 2026-11-16: released 0.2.1. 2026-11-15: first public release 0.2.0.

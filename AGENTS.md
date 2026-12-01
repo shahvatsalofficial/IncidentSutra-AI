@@ -7,18 +7,15 @@ Creator: Vatsal Shah · License: Apache-2.0 · Repo: `shahvatsalofficial/Inciden
 ## Start of every session
 
 1. `git pull --ff-only` on `main`, then `git status`. If there are uncommitted changes you did not make, stop and ask the owner. Another tool may be mid-task.
-2. Read `docs/KNOWLEDGE.md` (session map and ClickUp ids), `docs/HANDOFF.md` (what is done, open and blocked) and `docs/STATUS.md` (what really works).
+2. Read `../steering/handoff.md` and `../steering/knowledge-base.md` (local session memory, parent of this repo). If either file is missing, create it from `docs/HANDOFF.md` and `docs/STATUS.md`. Then read those two files. `docs/STATUS.md` is what really works.
 3. Run `npm test`.
 
 ## End of every session
 
 1. `npm run check` passes.
-2. Update `docs/HANDOFF.md` and `docs/KNOWLEDGE.md`: what changed, what is open, what is not verified. Keep the ClickUp record in `docs/KNOWLEDGE.md` in agreement with those two files.
-3. Update ClickUp. Use the list and task ids in `docs/KNOWLEDGE.md`. Order, stop at the first one that works:
-   1. ClickUp MCP. If the response is `RATE_LIMIT_EXCEEDED` or says the daily limit is reached, do not retry MCP.
-   2. ClickUp REST API with the environment variable `CLICKUP_API_KEY`. Workspace `90161583287`. Never print, commit, or paste the key.
-   3. The logged-in browser at https://app.clickup.com/90161583287 . Edit the same task. If the page is a login wall, stop and say so. Do not type a password.
-4. Commit on a branch and report. Push, tag or publish only when the owner asked for it in that session.
+2. Update `docs/HANDOFF.md` when the committed product handoff changed. Update `../steering/knowledge-base.md`: what changed, what is open, what is not verified. Add one line to `../steering/handoff.md`. Create those files if they are missing.
+3. Do not copy the knowledge base into ClickUp. Do not stage or commit `../steering/`. The knowledge base stays outside this repository. It is not a ClickUp document and not a file under `docs/`. The workspace `.gitignore` ignores `steering/`.
+4. Commit on a branch and report only when the owner asked for it in that session. Push, tag, or publish only when the owner asked. Before any commit, confirm `steering/` is absent from `git status`.
 
 ## What this project is
 
@@ -37,6 +34,7 @@ Offline, read-only incident evidence CLI. Input: exported logs, metrics, alerts,
 | `documents/IncidentSutra-AI/evidence/`, `test-results.md` | machine-written proof | never edit by hand |
 | `site/` | website diagrams, styles, script | `npm run build:docs` after editing |
 | `fixtures/scenarios/` | samples behind the scenario page | claims are checked by `tests/docs.test.mjs` |
+| `../steering/` | local knowledge base, outside this repo | update every session; never commit; not ClickUp |
 
 ## Commands
 

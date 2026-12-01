@@ -1,0 +1,13 @@
+---
+description: After IncidentSutra changes, update the workspace steering knowledge base
+alwaysApply: true
+---
+
+Follow `AGENTS.md`. The knowledge base is `../steering/` (parent of this repo). It is not ClickUp and not a file under `docs/`.
+
+At the end of a session that changes the repository:
+
+1. Update `docs/HANDOFF.md` when the committed handoff changed.
+2. Update `../steering/knowledge-base.md` and add one line to `../steering/handoff.md`.
+3. Do not copy the knowledge base into ClickUp.
+4. Do not stage or commit `../steering/`. The workspace `.gitignore` ignores `steering/`.

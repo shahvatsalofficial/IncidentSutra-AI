@@ -2,16 +2,16 @@
   "schema": "incidentsutra.test-evidence/v1",
   "command": "node --test",
   "exitCode": 0,
-  "total": 205,
-  "pass": 205,
+  "total": 206,
+  "pass": 206,
   "fail": 0,
   "skipped": 0,
-  "durationMs": 34659,
+  "durationMs": 111365,
   "environment": {
     "node": "v24.15.0",
     "platform": "win32",
     "arch": "x64",
-    "commit": "d89d27e"
+    "commit": "73ba0e0"
   },
   "skippedReason": "Two symlink tests return early when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.",
   "cases": [
@@ -25,6 +25,10 @@
     },
     {
       "name": "every release version spot exists and matches package.json",
+      "status": "pass"
+    },
+    {
+      "name": "workspace steering knowledge base stays outside this repo",
       "status": "pass"
     },
     {

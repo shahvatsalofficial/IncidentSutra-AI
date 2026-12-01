@@ -4,9 +4,9 @@ Command: `node --test`
 
 | Total | Pass | Fail | Skipped | Exit code |
 | --- | --- | --- | --- | --- |
-| 205 | 205 | 0 | 0 | 0 |
+| 206 | 206 | 0 | 0 | 0 |
 
-Environment: Node v24.15.0, win32/x64, commit `d89d27e`.
+Environment: Node v24.15.0, win32/x64, commit `73ba0e0`.
 
 Skips: Two symlink tests return early when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.
 
@@ -17,6 +17,7 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 - PASS — CLAUDE.md and GEMINI.md only point at the shared AGENTS.md
 - PASS — every file and script AGENTS.md names exists
 - PASS — every release version spot exists and matches package.json
+- PASS — workspace steering knowledge base stays outside this repo
 - PASS — release version must be well formed and newer
 - PASS — creates a timestamp-sorted observed timeline
 - PASS — never claims causality: all hypotheses unconfirmed, confidence undetermined, review pending

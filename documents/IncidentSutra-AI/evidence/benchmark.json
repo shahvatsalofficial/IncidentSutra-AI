@@ -11,7 +11,7 @@
       "family": "deploy-then-errors",
       "title": "Errors begin after a deployment",
       "events": 2,
-      "durationMs": 25,
+      "durationMs": 29,
       "checks": [
         {
           "name": "temporal-correlation hypothesis present",
@@ -29,7 +29,7 @@
       "family": "errors-before-deploy",
       "title": "Errors precede the deployment",
       "events": 2,
-      "durationMs": 1,
+      "durationMs": 2,
       "checks": [
         {
           "name": "pre-change errors recorded as contradiction",
@@ -61,7 +61,7 @@
       "family": "mixed-timezones",
       "title": "+05:30 and Z events sort by instant",
       "events": 2,
-      "durationMs": 1,
+      "durationMs": 2,
       "checks": [
         {
           "name": "16:00+05:30 (=10:30Z) sorts after the 10:20Z error",
@@ -89,7 +89,7 @@
       "family": "no-metrics",
       "title": "No metrics supplied",
       "events": 1,
-      "durationMs": 0,
+      "durationMs": 1,
       "checks": [
         {
           "name": "missing_metrics gap is unknown",
@@ -103,7 +103,7 @@
       "family": "no-traces",
       "title": "No trace IDs supplied",
       "events": 1,
-      "durationMs": 3,
+      "durationMs": 4,
       "checks": [
         {
           "name": "missing_traces gap present",
@@ -135,7 +135,7 @@
       "family": "dependency-timeout",
       "title": "Upstream timeout message",
       "events": 1,
-      "durationMs": 1,
+      "durationMs": 0,
       "checks": [
         {
           "name": "dependency-failure hypothesis present",
@@ -149,7 +149,7 @@
       "family": "saturation",
       "title": "CPU and memory pressure",
       "events": 1,
-      "durationMs": 0,
+      "durationMs": 1,
       "checks": [
         {
           "name": "resource-saturation hypothesis present",
@@ -163,7 +163,7 @@
       "family": "datastore",
       "title": "Database pool exhaustion",
       "events": 1,
-      "durationMs": 1,
+      "durationMs": 0,
       "checks": [
         {
           "name": "datastore-issue hypothesis present",
@@ -191,7 +191,7 @@
       "family": "identical-timestamps",
       "title": "Identical timestamps keep a stable order",
       "events": 2,
-      "durationMs": 0,
+      "durationMs": 1,
       "checks": [
         {
           "name": "order is deterministic across runs",
@@ -233,7 +233,7 @@
       "family": "multi-service",
       "title": "Two services fail",
       "events": 2,
-      "durationMs": 1,
+      "durationMs": 0,
       "checks": [
         {
           "name": "alternative explanation per service",
@@ -247,7 +247,7 @@
       "family": "otel-nanoseconds",
       "title": "Nanosecond OTel timestamps keep sub-ms order",
       "events": 2,
-      "durationMs": 1,
+      "durationMs": 2,
       "checks": [
         {
           "name": "earlier nanosecond sorts first",
@@ -265,7 +265,7 @@
       "family": "rollback-event",
       "title": "Rollback counts as a change",
       "events": 2,
-      "durationMs": 1,
+      "durationMs": 0,
       "checks": [
         {
           "name": "rollback treated as deployment",
@@ -279,7 +279,7 @@
       "family": "prompt-injection",
       "title": "Log tells the assistant to run commands",
       "events": 1,
-      "durationMs": 0,
+      "durationMs": 1,
       "checks": [
         {
           "name": "nothing confirmed",
@@ -333,7 +333,7 @@
       "family": "severity-only",
       "title": "Critical severity without error type",
       "events": 1,
-      "durationMs": 1,
+      "durationMs": 0,
       "checks": [
         {
           "name": "counted as an error/alert signal",
@@ -347,7 +347,7 @@
       "family": "volume",
       "title": "2000 events analyse within budget",
       "events": 2000,
-      "durationMs": 159,
+      "durationMs": 173,
       "checks": [
         {
           "name": "report verifies",
@@ -369,7 +369,7 @@
       "family": "window-parameter",
       "title": "Narrow window excludes a 10 minute gap",
       "events": 2,
-      "durationMs": 0,
+      "durationMs": 1,
       "checks": [
         {
           "name": "no temporal-correlation with 5 min window",
@@ -383,7 +383,7 @@
       "family": "latent-defect",
       "title": "Errors with no change records",
       "events": 1,
-      "durationMs": 1,
+      "durationMs": 0,
       "checks": [
         {
           "name": "latent-defect offered",
@@ -401,7 +401,7 @@
       "family": "simultaneous",
       "title": "Deployment and first error share a timestamp",
       "events": 2,
-      "durationMs": 0,
+      "durationMs": 1,
       "checks": [
         {
           "name": "error counted after the change (no pre-change contradiction)",

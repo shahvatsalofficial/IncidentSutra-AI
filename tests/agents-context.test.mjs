@@ -17,6 +17,20 @@ test('every file and script AGENTS.md names exists', () => {
 test('every release version spot exists and matches package.json', () => {
   for (const [file, re] of VERSION_SPOTS) { const m = re.exec(read(file)); assert.ok(m, `no version in ${file}`); assert.ok(m[0].endsWith(version), `${file} has ${m[0]}, expected ${version}`); }
 });
+test('workspace steering knowledge base stays outside this repo', () => {
+  assert.match(read('.gitignore'), /^\/steering\/$/m);
+  const agents = read('AGENTS.md');
+  assert.match(agents, /\.\.\/steering\/knowledge-base\.md/);
+  assert.match(agents, /Do not copy the knowledge base into ClickUp/);
+  assert.equal(agents.includes('ClickUp task'), false);
+  assert.match(agents, /Do not stage or commit `\.\.\/steering\/`/);
+  assert.equal(agents.includes('docs/KNOWLEDGE.md'), false);
+  const rule = read('.cursor/rules/knowledge-base.mdc');
+  assert.match(rule, /\.\.\/steering\//);
+  assert.match(rule, /Do not copy the knowledge base into ClickUp/);
+  assert.equal(existsSync('docs/KNOWLEDGE.md'), false);
+  assert.equal(read('docs/RELEASE.md').includes('docs/KNOWLEDGE.md'), false);
+});
 test('release version must be well formed and newer', () => {
   assert.equal(newer('0.2.3', '0.2.2'), true);
   assert.equal(newer('0.3.0', '0.2.9'), true);

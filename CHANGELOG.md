@@ -1,10 +1,11 @@
 # Changelog
 
-## Unreleased — shared agent context and release process
+## 0.2.3 — 2026-12-01 — shared agent context and release process
 
 - One `AGENTS.md` shared by Claude Code, Cursor and Antigravity; `CLAUDE.md` and `GEMINI.md` import it.
 - New `docs/RELEASE.md`, `docs/HANDOFF.md` and `npm run release:prepare`.
 - `skills install --host antigravity` copies skills to `.agents/skills`.
+- Local knowledge base lives in the parent folder `../steering/`. It is gitignored, not committed, and not a ClickUp document.
 
 ## 0.2.2 — 2026-11-26 — documentation website, light-theme reports
 

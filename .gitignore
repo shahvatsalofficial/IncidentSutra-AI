@@ -9,3 +9,6 @@ artifacts/
 .impeccable/*
 !.impeccable/config.json
 _site/
+
+# Local steering knowledge base. Never commit.
+/steering/
