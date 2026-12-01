@@ -1,0 +1,10 @@
+---
+description: After IncidentSutra changes, update the knowledge base and ClickUp
+alwaysApply: true
+---
+
+Follow `AGENTS.md`. At the end of a session that changes behavior, docs, release, or status:
+
+1. Update `docs/HANDOFF.md` and `docs/KNOWLEDGE.md` in the same change.
+2. Update the ClickUp task whose id is in `docs/KNOWLEDGE.md`.
+3. ClickUp order, stop at the first one that works: MCP, then the REST API with environment variable `CLICKUP_API_KEY` (never print or commit the key), then the logged-in browser at https://app.clickup.com/90161583287. A login wall stops the browser step. Do not type a password.

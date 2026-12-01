@@ -7,14 +7,18 @@ Creator: Vatsal Shah · License: Apache-2.0 · Repo: `shahvatsalofficial/Inciden
 ## Start of every session
 
 1. `git pull --ff-only` on `main`, then `git status`. If there are uncommitted changes you did not make, stop and ask the owner. Another tool may be mid-task.
-2. Read `docs/HANDOFF.md` (what is done, open and blocked) and `docs/STATUS.md` (what really works).
+2. Read `docs/KNOWLEDGE.md` (session map and ClickUp ids), `docs/HANDOFF.md` (what is done, open and blocked) and `docs/STATUS.md` (what really works).
 3. Run `npm test`.
 
 ## End of every session
 
 1. `npm run check` passes.
-2. Update `docs/HANDOFF.md`: what changed, what is open, what is not verified.
-3. Commit on a branch and report. Push, tag or publish only when the owner asked for it in that session.
+2. Update `docs/HANDOFF.md` and `docs/KNOWLEDGE.md`: what changed, what is open, what is not verified. Keep the ClickUp record in `docs/KNOWLEDGE.md` in agreement with those two files.
+3. Update ClickUp. Use the list and task ids in `docs/KNOWLEDGE.md`. Order, stop at the first one that works:
+   1. ClickUp MCP. If the response is `RATE_LIMIT_EXCEEDED` or says the daily limit is reached, do not retry MCP.
+   2. ClickUp REST API with the environment variable `CLICKUP_API_KEY`. Workspace `90161583287`. Never print, commit, or paste the key.
+   3. The logged-in browser at https://app.clickup.com/90161583287 . Edit the same task. If the page is a login wall, stop and say so. Do not type a password.
+4. Commit on a branch and report. Push, tag or publish only when the owner asked for it in that session.
 
 ## What this project is
 

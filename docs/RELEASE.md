@@ -18,7 +18,7 @@ Replace `0.0.0` with the new version. The script sets the version in `package.js
 
 ## 2. Review
 
-Read `git diff --stat` and the changelog entry. Update `docs/HANDOFF.md`.
+Read `git diff --stat` and the changelog entry. Update `docs/HANDOFF.md` and `docs/KNOWLEDGE.md`, then the ClickUp task named in the knowledge base.
 
 ## 3. Commit and push
 

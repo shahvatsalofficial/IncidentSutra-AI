@@ -23,6 +23,7 @@ Real production telemetry, native skill activation in any tool, redaction false-
 
 ## Log
 
+- 2026-12-01: Cursor added `docs/KNOWLEDGE.md` and the ClickUp update rule in `AGENTS.md`. ClickUp list `1300210000009461`, task `14yh2xk1wa1`. MCP daily limit was already spent. Docs API returned 403. The browser was not logged in.
 - 2026-12-01: one shared `AGENTS.md`, this file, `docs/RELEASE.md`, `release:prepare` script, `antigravity` skill host.
 - 2026-11-26: released 0.2.2 (documentation website, light-theme reports).
 - 2026-11-16: released 0.2.1. 2026-11-15: first public release 0.2.0.
