@@ -2,19 +2,35 @@
   "schema": "incidentsutra.test-evidence/v1",
   "command": "node --test",
   "exitCode": 0,
-  "total": 200,
-  "pass": 200,
+  "total": 205,
+  "pass": 205,
   "fail": 0,
   "skipped": 0,
-  "durationMs": 59056,
+  "durationMs": 34659,
   "environment": {
     "node": "v24.15.0",
     "platform": "win32",
     "arch": "x64",
-    "commit": "c717a87"
+    "commit": "d89d27e"
   },
   "skippedReason": "Two symlink tests return early when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.",
   "cases": [
+    {
+      "name": "CLAUDE.md and GEMINI.md only point at the shared AGENTS.md",
+      "status": "pass"
+    },
+    {
+      "name": "every file and script AGENTS.md names exists",
+      "status": "pass"
+    },
+    {
+      "name": "every release version spot exists and matches package.json",
+      "status": "pass"
+    },
+    {
+      "name": "release version must be well formed and newer",
+      "status": "pass"
+    },
     {
       "name": "creates a timestamp-sorted observed timeline",
       "status": "pass"
@@ -269,6 +285,10 @@
     },
     {
       "name": "skill installer installs 20 skills project-locally for codex",
+      "status": "pass"
+    },
+    {
+      "name": "skill installer installs 20 skills project-locally for antigravity",
       "status": "pass"
     },
     {

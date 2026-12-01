@@ -4,9 +4,9 @@ Command: `node --test`
 
 | Total | Pass | Fail | Skipped | Exit code |
 | --- | --- | --- | --- | --- |
-| 200 | 200 | 0 | 0 | 0 |
+| 205 | 205 | 0 | 0 | 0 |
 
-Environment: Node v24.15.0, win32/x64, commit `c717a87`.
+Environment: Node v24.15.0, win32/x64, commit `d89d27e`.
 
 Skips: Two symlink tests return early when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.
 
@@ -14,6 +14,10 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 
 ## Cases
 
+- PASS — CLAUDE.md and GEMINI.md only point at the shared AGENTS.md
+- PASS — every file and script AGENTS.md names exists
+- PASS — every release version spot exists and matches package.json
+- PASS — release version must be well formed and newer
 - PASS — creates a timestamp-sorted observed timeline
 - PASS — never claims causality: all hypotheses unconfirmed, confidence undetermined, review pending
 - PASS — a deployment near the alert stays correlation only
@@ -78,6 +82,7 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 - PASS — skill installer installs 20 skills project-locally for claude
 - PASS — skill installer installs 20 skills project-locally for cursor
 - PASS — skill installer installs 20 skills project-locally for codex
+- PASS — skill installer installs 20 skills project-locally for antigravity
 - PASS — skill installer installs 20 skills project-locally for gemini
 - PASS — skill installer installs 20 skills project-locally for copilot
 - PASS — skill installer refuses to overwrite

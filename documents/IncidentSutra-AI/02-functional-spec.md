@@ -74,6 +74,6 @@ Other derived data: observed `metricSeries` (first, last, min, max), `alertStorm
 | Absent metrics recorded unknown | benchmark C06, audit A05 |
 | Two competing hypotheses, none confirmed | fixture test, `verify` rejects `confirmed` |
 
-## Out of scope in 0.2.0
+## Out of scope today
 
 Live connectors, LLM synthesis, calibrated scoring, interactive console, multi-user server, signed evidence, status-page or paging integrations.

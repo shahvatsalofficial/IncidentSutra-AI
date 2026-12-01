@@ -6,4 +6,6 @@ coverage/
 *.log
 artifacts/
 *.tgz
+.impeccable/*
+!.impeccable/config.json
 _site/

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "site/incident.css"
+        ],
+        "createdAt": "2026-11-25T19:49:44.133Z",
+        "reason": "Agent: the 3px left border is the rail of the .vtl vertical timeline (an ordered list with event markers positioned on it), not an accent stripe on a card"
+      }
+    ]
+  }
+}

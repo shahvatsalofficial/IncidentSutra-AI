@@ -41,4 +41,4 @@ No autonomous mitigation, restarts, rollbacks, deletions, paging or status-page 
 npx incidentsutra skills install --host claude --project .
 ```
 
-Hosts and folders: claude `.claude/skills`, cursor `.cursor/skills`, codex and agents `.agents/skills`, gemini `.gemini/skills`, copilot `.github/skills`. Status per host is in `compatibility-matrix.json`: copy is tested; activation is **not tested**.
+Hosts and folders: claude `.claude/skills`, cursor `.cursor/skills`, antigravity `.agents/skills`, codex and agents `.agents/skills`, gemini `.gemini/skills`, copilot `.github/skills`. Status per host is in `compatibility-matrix.json`: copy is tested; activation is **not tested**.

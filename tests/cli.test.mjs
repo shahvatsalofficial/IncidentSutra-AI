@@ -68,7 +68,7 @@ test('audit passes, writes JSON, MD and HTML', () => withTmp(async t => {
 }));
 test('skill installer requires host and project', () => { assert.equal(cli('skills', 'install', '--host', 'cursor').status, 1); assert.equal(cli('skills', 'install', '--project', '.').status, 1); });
 test('skill installer rejects unknown hosts', () => withTmp(async t => assert.equal(cli('skills', 'install', '--host', 'vim', '--project', t).status, 1)));
-for (const [host, dir] of [['claude', '.claude/skills'], ['cursor', '.cursor/skills'], ['codex', '.agents/skills'], ['gemini', '.gemini/skills'], ['copilot', '.github/skills']]) {
+for (const [host, dir] of [['claude', '.claude/skills'], ['cursor', '.cursor/skills'], ['codex', '.agents/skills'], ['antigravity', '.agents/skills'], ['gemini', '.gemini/skills'], ['copilot', '.github/skills']]) {
   test(`skill installer installs 20 skills project-locally for ${host}`, () => withTmp(async t => {
     const r = cli('skills', 'install', '--host', host, '--project', t); assert.equal(r.status, 0, r.stderr);
     assert.equal(JSON.parse(r.stdout).installed, 20); assert.match(await readFile(path.join(t, dir, 'incidentsutra-prime/SKILL.md'), 'utf8'), /IncidentSutra/);

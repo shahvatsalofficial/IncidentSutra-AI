@@ -1,3 +1,5 @@
-# Gemini CLI project guidance
+# Antigravity and Gemini CLI — IncidentSutra AI
 
-Follow `AGENTS.md`, `SECURITY.md`, `docs/STATUS.md` and relevant `skills/` instructions. Use the platform's documented skills interface only if available. Do not assume Gemini or other providers supply free model inference. No production remediation or outbound data without permission.
+All project instructions live in one file shared by every tool. Read it before doing anything:
+
+@AGENTS.md

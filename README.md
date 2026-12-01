@@ -48,7 +48,7 @@ Everything below is reproducible with one command. Numbers come from real runs, 
 
 | Evidence | Result | Reproduce |
 |---|---|---|
-| Automated tests (`node:test`) | 200 pass, 0 fail on Node 24 / Windows ([test-results](documents/IncidentSutra-AI/test-results.md)) | `npm test` |
+| Automated tests (`node:test`) | 205 pass, 0 fail on Node 24 / Windows ([test-results](documents/IncidentSutra-AI/test-results.md)) | `npm test` |
 | Automated self-audit | 20 checks, see [audit report](documents/IncidentSutra-AI/evidence/audit/audit-report.html) | `npx incidentsutra audit --out audit` |
 | Synthetic benchmark | 26 incident case families, see [07-independent-audit](documents/IncidentSutra-AI/07-independent-audit.md) | `npx incidentsutra benchmark` |
 | Redaction corpus | 14 synthetic secret classes, none leak into any output | audit check A06 |
@@ -69,7 +69,7 @@ incidentsutra compare   --baseline <a.json> --candidate <b.json>
 incidentsutra redact    --input <file|dir>            counts of masked values, never the values
 incidentsutra audit     [--out <dir>]                 automated self-audit (JSON, MD, HTML)
 incidentsutra benchmark [--out <dir>]                 26-case synthetic benchmark
-incidentsutra skills list | install --host claude|cursor|codex|gemini|copilot|agents --project <dir>
+incidentsutra skills list | install --host claude|cursor|antigravity|codex|gemini|copilot|agents --project <dir>
 incidentsutra serve     --report <json> [--port 0]    loopback, bearer-token, GET-only
 incidentsutra doctor | --version
 ```

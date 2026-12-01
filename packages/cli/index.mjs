@@ -15,7 +15,7 @@ const args = process.argv.slice(2);
 const command = args[0] ?? 'help';
 const value = (key, dflt) => { const i = args.indexOf(key); return i >= 0 && args[i + 1] !== undefined && !args[i + 1].startsWith('--') ? args[i + 1] : dflt; };
 const flag = key => args.includes(key);
-export const HOSTS = {claude: '.claude/skills', cursor: '.cursor/skills', codex: '.agents/skills', agents: '.agents/skills', gemini: '.gemini/skills', copilot: '.github/skills'};
+export const HOSTS = {claude: '.claude/skills', cursor: '.cursor/skills', codex: '.agents/skills', agents: '.agents/skills', gemini: '.gemini/skills', antigravity: '.agents/skills', copilot: '.github/skills'};
 
 function usage() {
   console.log(`IncidentSutra AI ${TOOL.version} — evidence-first, offline incident intelligence
@@ -29,7 +29,7 @@ Usage:
   incidentsutra audit [--out <directory>]                run the automated self-audit (writes JSON, MD, HTML)
   incidentsutra benchmark [--out <directory>]            run the 26-case synthetic benchmark
   incidentsutra skills list
-  incidentsutra skills install --host claude|cursor|codex|gemini|copilot|agents --project <directory>
+  incidentsutra skills install --host claude|cursor|antigravity|codex|gemini|copilot|agents --project <directory>
   incidentsutra serve --report <incident-report.json> [--port 0]   (needs INCIDENTSUTRA_TOKEN, >= 24 chars)
   incidentsutra --version
 

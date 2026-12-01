@@ -82,7 +82,7 @@ npx incidentsutra compare --baseline before/incident-report.json --candidate aft
 npx incidentsutra skills install --host claude --project .
 ```
 
-Hosts: `claude`, `cursor`, `codex`, `gemini`, `copilot`, `agents`. Existing files are never overwritten. Ask the assistant to start with `incidentsutra-prime`. Whether the host auto-discovers the skills depends on its version and is not verified here.
+Hosts: `claude`, `cursor`, `antigravity`, `codex`, `gemini`, `copilot`, `agents`. Existing files are never overwritten. Ask the assistant to start with `incidentsutra-prime`. Whether the host auto-discovers the skills depends on its version and is not verified here.
 
 ## 10. Read the report over HTTP (optional, local)
 

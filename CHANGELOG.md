@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — shared agent context and release process
+
+- One `AGENTS.md` shared by Claude Code, Cursor and Antigravity; `CLAUDE.md` and `GEMINI.md` import it.
+- New `docs/RELEASE.md`, `docs/HANDOFF.md` and `npm run release:prepare`.
+- `skills install --host antigravity` copies skills to `.agents/skills`.
+
 ## 0.2.2 — 2026-11-26 — documentation website, light-theme reports
 
 - Documentation rebuilt as a website: light theme by default with a dark toggle, sidebar, search, mobile menu, diagrams, flowcharts, charts, visual guide, glossary and six runnable real-world scenarios.
