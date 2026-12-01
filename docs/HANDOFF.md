@@ -13,7 +13,7 @@ Shared working memory for all tools. Keep it short and current. Newest entry fir
 | Item | Who | Note |
 |---|---|---|
 | Revoke the GitHub token that was pasted into a chat | owner | it was not stored in this repository |
-| macOS CI result for 0.2.2 | anyone | job was cancelled with no runner; re-run |
+| Release the unreleased changes | owner decides | follow docs/RELEASE.md; CI including macOS passed on 018fcf2 |
 | Test native skill discovery in Claude Code, Cursor, Antigravity | anyone | record evidence in `compatibility-matrix.json` |
 | Live connectors, calibrated scoring, team server | not started | see `ROADMAP.md` |
 
