@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Logo `assets/logo.svg` on the README and the documentation site.
+- Contributor skill `.agents/skills/repo-hygiene`: delete scratch files before the session ends. Claude Code, Cursor, Antigravity, and Kiro follow it. It is not one of the 20 product skills.
+
 ## 0.2.3 — 2026-12-01 — shared agent context and release process
 
 - One `AGENTS.md` shared by Claude Code, Cursor and Antigravity; `CLAUDE.md` and `GEMINI.md` import it.

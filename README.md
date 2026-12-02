@@ -1,16 +1,22 @@
-# IncidentSutra AI
+<p align="center">
+  <img src="assets/logo.svg" width="88" height="88" alt="IncidentSutra AI logo">
+</p>
 
-> **Observe precisely. Reason cautiously. Recover responsibly.**
+<h1 align="center">IncidentSutra AI</h1>
+
+<p align="center"><strong>Observe precisely. Reason cautiously. Recover responsibly.</strong></p>
 
 **Offline, read-only incident investigation CLI** that turns exported logs, metrics, alerts and deployment records into an **auditable UTC timeline**, **competing root-cause hypotheses with counter-evidence**, and a **blameless postmortem draft**, as **Markdown, HTML and JSON**. It also ships **20 portable Agent Skills** for Claude Code, Cursor, Codex, Gemini CLI and GitHub Copilot.
 
-[![CI](https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/incidentsutra.svg)](https://www.npmjs.com/package/incidentsutra)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-![Dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen.svg)
-![Node >=20](https://img.shields.io/badge/node-%3E%3D20-339933.svg)
+<p align="center">
+  <a href="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/ci.yml"><img src="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://www.npmjs.com/package/incidentsutra"><img src="https://img.shields.io/npm/v/incidentsutra.svg" alt="npm"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="License: Apache-2.0"></a>
+  <img src="https://img.shields.io/badge/dependencies-0-brightgreen.svg" alt="Dependencies: 0">
+  <img src="https://img.shields.io/badge/node-%3E%3D20-339933.svg" alt="Node >=20">
+</p>
 
-**Website:** https://shahvatsalofficial.github.io/IncidentSutra-AI/ · Created and maintained by **Vatsal Shah** ([@shahvatsalofficial](https://github.com/shahvatsalofficial)). No API key, no network, no telemetry, no dependencies.
+<p align="center"><strong>Website:</strong> <a href="https://shahvatsalofficial.github.io/IncidentSutra-AI/">shahvatsalofficial.github.io/IncidentSutra-AI</a> · Created and maintained by <strong>Vatsal Shah</strong> (<a href="https://github.com/shahvatsalofficial">@shahvatsalofficial</a>). No API key, no network, no telemetry, no dependencies.</p>
 
 ---
 

@@ -22,6 +22,7 @@ Real production telemetry, native skill activation in any tool, redaction false-
 
 ## Log
 
+- 2026-12-01: logo on the README and the site. Repo-hygiene skill and rules for Claude Code, Cursor, Antigravity, and Kiro. Scratch files are deleted before a session ends.
 - 2026-12-01: released 0.2.3 (shared agent context, release script, antigravity host).
 - 2026-12-01: Knowledge base is the parent folder `../steering/`. It is gitignored and is not stored in ClickUp. `docs/KNOWLEDGE.md` was removed (owner approved the commit in release 0.2.3).
 - 2026-12-01: one shared `AGENTS.md`, this file, `docs/RELEASE.md`, `release:prepare` script, `antigravity` skill host.

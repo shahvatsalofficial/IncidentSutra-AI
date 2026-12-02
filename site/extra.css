@@ -59,4 +59,5 @@ ol.flow>li.warn{border-color:color-mix(in srgb,var(--warn) 45%,var(--line));back
 @media (max-width:1180px){.who{grid-template-columns:repeat(2,1fr)}.proof{grid-template-columns:1fr}}
 @media (max-width:640px){.who{grid-template-columns:1fr}.mock-cards{grid-template-columns:repeat(3,1fr)}}
 .brand-name{font-size:1.05rem}
+.brand-mark{display:block;width:72px;height:72px;margin:0 0 1rem}
 .home-page .menu-btn{display:none!important}
