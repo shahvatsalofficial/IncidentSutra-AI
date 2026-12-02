@@ -1,6 +1,6 @@
 # Agent instructions — IncidentSutra AI
 
-**This file is the single source of truth for every AI coding tool** (Claude Code, Cursor, Google Antigravity, Gemini CLI, Codex, Copilot). `CLAUDE.md` and `GEMINI.md` only point here. Change rules here, never in a tool-specific copy.
+**This file is the single source of truth for every AI coding tool** (Claude Code, Cursor, Google Antigravity, Kiro, Gemini CLI, Codex, Copilot). `CLAUDE.md` and `GEMINI.md` only point here. Change rules here, never in a tool-specific copy.
 
 Creator: Vatsal Shah · License: Apache-2.0 · Repo: `shahvatsalofficial/IncidentSutra-AI` · npm: `incidentsutra` · Site: https://shahvatsalofficial.github.io/IncidentSutra-AI/
 
@@ -14,8 +14,9 @@ Creator: Vatsal Shah · License: Apache-2.0 · Repo: `shahvatsalofficial/Inciden
 
 1. `npm run check` passes.
 2. Update `docs/HANDOFF.md` when the committed product handoff changed. Update `../steering/knowledge-base.md`: what changed, what is open, what is not verified. Add one line to `../steering/handoff.md`. Create those files if they are missing.
-3. Do not copy the knowledge base into ClickUp. Do not stage or commit `../steering/`. The knowledge base stays outside this repository. It is not a ClickUp document and not a file under `docs/`. The workspace `.gitignore` ignores `steering/`.
-4. Commit on a branch and report only when the owner asked for it in that session. Push, tag, or publish only when the owner asked. Before any commit, confirm `steering/` is absent from `git status`.
+3. Run `.agents/skills/repo-hygiene/SKILL.md`. Delete every file this session created that the product does not need afterward. `git status` must not show scratch.
+4. Do not copy the knowledge base into ClickUp. Do not stage or commit `../steering/`. The knowledge base stays outside this repository. It is not a ClickUp document and not a file under `docs/`. The workspace `.gitignore` ignores `steering/`.
+5. Commit on a branch and report only when the owner asked for it in that session. Push, tag, or publish only when the owner asked. Before any commit, confirm `steering/` is absent from `git status`.
 
 ## What this project is
 
@@ -34,6 +35,8 @@ Offline, read-only incident evidence CLI. Input: exported logs, metrics, alerts,
 | `documents/IncidentSutra-AI/evidence/`, `test-results.md` | machine-written proof | never edit by hand |
 | `site/` | website diagrams, styles, script | `npm run build:docs` after editing |
 | `fixtures/scenarios/` | samples behind the scenario page | claims are checked by `tests/docs.test.mjs` |
+| `assets/logo.svg` | logo for README and the site | one file; the site copies it in `npm run build:docs` |
+| `.agents/skills/repo-hygiene/` | contributor skill: delete unused files | not a product role; never put it under `skills/` |
 | `../steering/` | local knowledge base, outside this repo | update every session; never commit; not ClickUp |
 
 ## Commands
@@ -62,6 +65,14 @@ Replace `0.0.0` with the new version. Release steps: `docs/RELEASE.md`.
 - Light theme is the default on the website and in reports.
 - Keep tests and docs in the same change as the code.
 
+## Leave the tree clean
+
+Claude Code, Cursor, Google Antigravity, Kiro, Codex, Gemini CLI, and Copilot follow `.agents/skills/repo-hygiene/SKILL.md`.
+
+Create a file only if the finished product still needs it. Before the session ends, delete scratch: probe scripts, debug dumps, one-off clients, logs, screenshots, empty directories, and a knowledge base or export inside this repo. If output is generated, edit the generator and run it. Do not hand-write a second copy.
+
+`git status` at the end lists only product changes. A path you cannot name in `CHANGELOG.md` is deleted, not committed. Do not add one full rule file per tool. `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/repo-hygiene.mdc`, and `.kiro/steering/repo-hygiene.md` only point here. The 20 roles under `skills/` stay the product skills. `skills list` stays at 20.
+
 ## Working together
 
 One tool writes at a time in this folder. For parallel work, use a separate branch or `git worktree` per tool, and do not edit the same files. Never force-push `main`. Never delete another tool's uncommitted work.
@@ -73,6 +84,7 @@ One tool writes at a time in this folder. For parallel work, use a separate bran
 | Claude Code | `CLAUDE.md`, which imports this file | `--host claude` |
 | Cursor | this file and `CLAUDE.md` | `--host cursor` |
 | Google Antigravity | this file and `GEMINI.md` | `--host antigravity` (`.agents/skills`) |
+| Kiro | `.kiro/steering/repo-hygiene.md`, which points here | not a product host |
 
 Whether each tool picks these files up depends on its version. It has not been tested by this repository; check once in each tool by asking it to name the release process.
 

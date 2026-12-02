@@ -1,0 +1,13 @@
+---
+description: Delete scratch files. Keep the public IncidentSutra repo lean.
+alwaysApply: true
+---
+
+Obey `AGENTS.md` section "Leave the tree clean" and `.agents/skills/repo-hygiene/SKILL.md`.
+
+Before you finish:
+
+1. Delete every file this session created that the product does not need afterward.
+2. Do not leave scratch scripts, debug dumps, duplicate docs, or one rule file per tool.
+3. `git status` must not show those files.
+4. Do not stage `../steering/`, secrets, or local memory.

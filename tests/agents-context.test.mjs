@@ -31,6 +31,19 @@ test('workspace steering knowledge base stays outside this repo', () => {
   assert.equal(existsSync('docs/KNOWLEDGE.md'), false);
   assert.equal(read('docs/RELEASE.md').includes('docs/KNOWLEDGE.md'), false);
 });
+test('logo and repo hygiene stay in the public tree', () => {
+  assert.ok(existsSync('assets/logo.svg'));
+  assert.match(read('README.md'), /assets\/logo\.svg/);
+  assert.match(read('scripts/build-docs.mjs'), /assets\/logo\.svg/);
+  assert.match(read('AGENTS.md'), /Leave the tree clean/);
+  assert.match(read('.agents/skills/repo-hygiene/SKILL.md'), /skills list` must stay at 20/);
+  for (const f of ['.cursor/rules/repo-hygiene.mdc', '.kiro/steering/repo-hygiene.md']) {
+    const t = read(f);
+    assert.match(t, /repo-hygiene/, f);
+    assert.ok(t.length < 800, f);
+  }
+  assert.equal(existsSync('skills/repo-hygiene'), false);
+});
 test('release version must be well formed and newer', () => {
   assert.equal(newer('0.2.3', '0.2.2'), true);
   assert.equal(newer('0.3.0', '0.2.9'), true);
