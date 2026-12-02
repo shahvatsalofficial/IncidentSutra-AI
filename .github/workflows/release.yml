@@ -20,7 +20,9 @@ jobs:
         with:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'
-      - run: npm install -g npm@latest
+          # No dependency cache in a publishing job (cache poisoning).
+          package-manager-cache: false
+      # Node 24 ships an npm new enough for Trusted Publishing; nothing extra is installed before publishing.
       - run: npm test
       - run: npm run check:skills
       - run: npm run check:docs
