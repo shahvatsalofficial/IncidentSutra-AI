@@ -1,0 +1,13 @@
+title = "IncidentSutra AI secret scan"
+
+[extend]
+useDefault = true
+
+# These paths hold fictional secrets on purpose: they prove that redaction works.
+[[allowlists]]
+description = "synthetic redaction fixtures, tests and the audit corpus"
+paths = [
+  '''^fixtures/''',
+  '''^tests/''',
+  '''^packages/core/audit\.mjs$''',
+]

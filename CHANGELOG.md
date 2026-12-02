@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Security and quality automation: CodeQL, secret scan (gitleaks), dependency review, zero-dependency rule, workflow lint (actionlint, zizmor), OpenSSF Scorecard, coverage gate, packed-package install test, nightly run, Dependabot for actions. All actions pinned to full commits, checkout keeps no token, every job has a time limit.
 - Logo `assets/logo.svg` on the README and the documentation site.
 - Contributor skill `.agents/skills/repo-hygiene`: delete scratch files before the session ends. Claude Code, Cursor, Antigravity, and Kiro follow it. It is not one of the 20 product skills.
 

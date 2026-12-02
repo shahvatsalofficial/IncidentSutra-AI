@@ -16,6 +16,8 @@
 | Local API | loopback, token, GET only, Host check | audit A11 |
 | Supply chain | npm provenance through OIDC trusted publishing; no stored npm token | `release.yml` |
 
+Repository automation: CodeQL, secret scan, dependency review, workflow lint, OpenSSF Scorecard, a coverage gate (95% lines, 80% branches, 90% functions) and a nightly run. Actions are pinned to full commits. These checks do not prove the software is free of defects.
+
 Full list of threats and residual risks: `docs/THREAT_MODEL.md`.
 
 <!-- svg:trust -->

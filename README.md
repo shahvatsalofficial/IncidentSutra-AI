@@ -10,6 +10,9 @@
 
 <p align="center">
   <a href="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/ci.yml"><img src="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/codeql.yml"><img src="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/codeql.yml/badge.svg" alt="CodeQL"></a>
+  <a href="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/security.yml"><img src="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/security.yml/badge.svg" alt="Security"></a>
+  <a href="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/quality.yml"><img src="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/quality.yml/badge.svg" alt="Quality"></a>
   <a href="https://www.npmjs.com/package/incidentsutra"><img src="https://img.shields.io/npm/v/incidentsutra.svg" alt="npm"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="License: Apache-2.0"></a>
   <img src="https://img.shields.io/badge/dependencies-0-brightgreen.svg" alt="Dependencies: 0">
