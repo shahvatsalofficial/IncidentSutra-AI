@@ -37,6 +37,7 @@ Offline, read-only incident evidence CLI. Input: exported logs, metrics, alerts,
 | `fixtures/scenarios/` | samples behind the scenario page | claims are checked by `tests/docs.test.mjs` |
 | `assets/logo.svg` | logo for README and the site | one file; the site copies it in `npm run build:docs` |
 | `.agents/skills/repo-hygiene/` | contributor skill: delete unused files | not a product role; never put it under `skills/` |
+| `.github/` | CI, security and quality workflows | pin actions to a full commit; `tests/workflows.test.mjs` |
 | `../steering/` | local knowledge base, outside this repo | update every session; never commit; not ClickUp |
 
 ## Commands

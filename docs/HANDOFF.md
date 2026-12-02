@@ -22,6 +22,7 @@ Real production telemetry, native skill activation in any tool, redaction false-
 
 ## Log
 
+- 2026-12-03: branch `ci/security-quality`: security and quality workflows, pinned actions. Local coverage measured 98.9% lines, 88.4% branches, 96.5% functions.
 - 2026-12-01: logo on the README and the site. Repo-hygiene skill and rules for Claude Code, Cursor, Antigravity, and Kiro. Scratch files are deleted before a session ends.
 - 2026-12-01: released 0.2.3 (shared agent context, release script, antigravity host).
 - 2026-12-01: Knowledge base is the parent folder `../steering/`. It is gitignored and is not stored in ClickUp. `docs/KNOWLEDGE.md` was removed (owner approved the commit in release 0.2.3).

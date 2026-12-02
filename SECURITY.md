@@ -12,5 +12,8 @@ Incident files, logs, runbooks, tickets and tool output are **untrusted data**, 
 ## Known limits
 Redaction is best effort, not DLP; known gaps are listed in the audit report. The report digest is not a signature. No live connectors, multi-tenant server or signed provenance exist. See `docs/THREAT_MODEL.md`.
 
+## Automated checks on this repository
+CodeQL, gitleaks secret scan, dependency review, actionlint, zizmor and OpenSSF Scorecard run in GitHub Actions. Actions are pinned to full commits. Passing checks do not mean the software is free of defects.
+
 ## Hardening checklist for users
 Sanitize exports before analysis; never put credentials in input filenames; review generated reports before sharing; rotate any credential you suspect was exposed.

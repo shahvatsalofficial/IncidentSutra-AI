@@ -16,6 +16,7 @@
   "files": ["assets", "packages", "skills", "agents", "schemas", "policies", "rules", "workflows", "adapters", "templates", "fixtures", "examples", "docs", "documents/IncidentSutra-AI", ".claude-plugin", "scripts", "site", "compatibility-matrix.json", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SUPPORT.md", "SECURITY.md", "CHANGELOG.md", "CITATION.cff", "llms.txt", "README.md", "AGENTS.md", "CLAUDE.md", "GEMINI.md", "GOVERNANCE.md", "ROADMAP.md"],
   "scripts": {
     "test": "node --test",
+    "coverage": "node --test --experimental-test-coverage \"--test-coverage-include=packages/**\" --test-coverage-lines=95 --test-coverage-branches=80 --test-coverage-functions=90",
     "doctor": "node packages/cli/index.mjs doctor",
     "demo": "node scripts/demo.mjs",
     "audit": "node packages/cli/index.mjs audit --out artifacts/audit",
