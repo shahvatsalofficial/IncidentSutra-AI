@@ -52,7 +52,7 @@ git tag -a v0.0.0 -m "IncidentSutra AI v0.0.0"
 git push origin v0.0.0
 ```
 
-The tag starts `.github/workflows/release.yml`, which tests and runs `npm publish --provenance` through npm Trusted Publishing (OIDC). No npm token exists in the repository; do not add one.
+The tag starts `.github/workflows/release.yml` (uses the npm bundled with Node 24, no cache), which tests and runs `npm publish --provenance` through npm Trusted Publishing (OIDC). No npm token exists in the repository; do not add one.
 
 ## 6. GitHub release
 
