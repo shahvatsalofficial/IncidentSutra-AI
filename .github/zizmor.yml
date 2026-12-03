@@ -1,0 +1,6 @@
+# Exceptions for the workflow security linter. Keep each one narrow and say why.
+rules:
+  adhoc-packages:
+    ignore:
+      # The package job installs the tarball it has just built from this commit, to test it as a user would.
+      - quality.yml

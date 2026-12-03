@@ -54,7 +54,7 @@ jobs:
           npm pack --pack-destination "$RUNNER_TEMP"
           mkdir "$RUNNER_TEMP/user" && cd "$RUNNER_TEMP/user"
           npm init -y > /dev/null
-          npm install "$RUNNER_TEMP"/incidentsutra-*.tgz # zizmor: ignore[adhoc-packages] installs the tarball built two lines above
+          npm install "$RUNNER_TEMP"/incidentsutra-*.tgz
           npx --no-install incidentsutra --version
           npx --no-install incidentsutra analyze --input node_modules/incidentsutra/fixtures/example-incident --out report
           npx --no-install incidentsutra verify --report report/incident-report.json
