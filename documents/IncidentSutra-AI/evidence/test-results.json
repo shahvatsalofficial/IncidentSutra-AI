@@ -2,16 +2,16 @@
   "schema": "incidentsutra.test-evidence/v1",
   "command": "node --test",
   "exitCode": 0,
-  "total": 206,
-  "pass": 206,
+  "total": 234,
+  "pass": 234,
   "fail": 0,
   "skipped": 0,
-  "durationMs": 111365,
+  "durationMs": 79654,
   "environment": {
     "node": "v24.15.0",
     "platform": "win32",
     "arch": "x64",
-    "commit": "73ba0e0"
+    "commit": "6a22861"
   },
   "skippedReason": "Two symlink tests return early when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.",
   "cases": [
@@ -29,6 +29,10 @@
     },
     {
       "name": "workspace steering knowledge base stays outside this repo",
+      "status": "pass"
+    },
+    {
+      "name": "logo and repo hygiene stay in the public tree",
       "status": "pass"
     },
     {
@@ -337,6 +341,10 @@
     },
     {
       "name": "website is light by default with a dark toggle, search and mobile menu",
+      "status": "pass"
+    },
+    {
+      "name": "diagram labels cannot break out of an HTML attribute",
       "status": "pass"
     },
     {
@@ -837,6 +845,110 @@
     },
     {
       "name": "sets hardening headers",
+      "status": "pass"
+    },
+    {
+      "name": "security and quality workflows exist",
+      "status": "pass"
+    },
+    {
+      "name": "ci.yml: actions are pinned to a full commit or exact image version",
+      "status": "pass"
+    },
+    {
+      "name": "ci.yml: declares permissions, avoids risky triggers and does not keep git credentials",
+      "status": "pass"
+    },
+    {
+      "name": "ci.yml: every job has a time limit",
+      "status": "pass"
+    },
+    {
+      "name": "codeql.yml: actions are pinned to a full commit or exact image version",
+      "status": "pass"
+    },
+    {
+      "name": "codeql.yml: declares permissions, avoids risky triggers and does not keep git credentials",
+      "status": "pass"
+    },
+    {
+      "name": "codeql.yml: every job has a time limit",
+      "status": "pass"
+    },
+    {
+      "name": "pages.yml: actions are pinned to a full commit or exact image version",
+      "status": "pass"
+    },
+    {
+      "name": "pages.yml: declares permissions, avoids risky triggers and does not keep git credentials",
+      "status": "pass"
+    },
+    {
+      "name": "pages.yml: every job has a time limit",
+      "status": "pass"
+    },
+    {
+      "name": "quality.yml: actions are pinned to a full commit or exact image version",
+      "status": "pass"
+    },
+    {
+      "name": "quality.yml: declares permissions, avoids risky triggers and does not keep git credentials",
+      "status": "pass"
+    },
+    {
+      "name": "quality.yml: every job has a time limit",
+      "status": "pass"
+    },
+    {
+      "name": "release.yml: actions are pinned to a full commit or exact image version",
+      "status": "pass"
+    },
+    {
+      "name": "release.yml: declares permissions, avoids risky triggers and does not keep git credentials",
+      "status": "pass"
+    },
+    {
+      "name": "release.yml: every job has a time limit",
+      "status": "pass"
+    },
+    {
+      "name": "scorecard.yml: actions are pinned to a full commit or exact image version",
+      "status": "pass"
+    },
+    {
+      "name": "scorecard.yml: declares permissions, avoids risky triggers and does not keep git credentials",
+      "status": "pass"
+    },
+    {
+      "name": "scorecard.yml: every job has a time limit",
+      "status": "pass"
+    },
+    {
+      "name": "security.yml: actions are pinned to a full commit or exact image version",
+      "status": "pass"
+    },
+    {
+      "name": "security.yml: declares permissions, avoids risky triggers and does not keep git credentials",
+      "status": "pass"
+    },
+    {
+      "name": "security.yml: every job has a time limit",
+      "status": "pass"
+    },
+    {
+      "name": "workflow-lint.yml: actions are pinned to a full commit or exact image version",
+      "status": "pass"
+    },
+    {
+      "name": "workflow-lint.yml: declares permissions, avoids risky triggers and does not keep git credentials",
+      "status": "pass"
+    },
+    {
+      "name": "workflow-lint.yml: every job has a time limit",
+      "status": "pass"
+    },
+    {
+      "name": "only the release workflow can publish",
       "status": "pass"
     }
   ]

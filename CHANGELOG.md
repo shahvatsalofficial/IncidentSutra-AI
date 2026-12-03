@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.4 — 2026-12-03 — security and quality automation
 
 - Fixed scanner findings: telemetry files are size-checked and read through one handle (no check-then-read race), diagram labels escape quotes, two unused variables removed, the actionlint image is pinned by digest.
 - Security and quality automation: CodeQL, secret scan (gitleaks), dependency review, zero-dependency rule, workflow lint (actionlint, zizmor), OpenSSF Scorecard, coverage gate, packed-package install test, nightly run, Dependabot for actions. All actions pinned to full commits, checkout keeps no token, every job has a time limit.

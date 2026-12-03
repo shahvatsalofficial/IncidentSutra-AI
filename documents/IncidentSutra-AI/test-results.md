@@ -4,9 +4,9 @@ Command: `node --test`
 
 | Total | Pass | Fail | Skipped | Exit code |
 | --- | --- | --- | --- | --- |
-| 206 | 206 | 0 | 0 | 0 |
+| 234 | 234 | 0 | 0 | 0 |
 
-Environment: Node v24.15.0, win32/x64, commit `73ba0e0`.
+Environment: Node v24.15.0, win32/x64, commit `6a22861`.
 
 Skips: Two symlink tests return early when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.
 
@@ -18,6 +18,7 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 - PASS — every file and script AGENTS.md names exists
 - PASS — every release version spot exists and matches package.json
 - PASS — workspace steering knowledge base stays outside this repo
+- PASS — logo and repo hygiene stay in the public tree
 - PASS — release version must be well formed and newer
 - PASS — creates a timestamp-sorted observed timeline
 - PASS — never claims causality: all hypotheses unconfirmed, confidence undetermined, review pending
@@ -95,6 +96,7 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 - PASS — scenario 5: one storm, saturation raised, secrets masked
 - PASS — scenario 6: bad timestamp rejected and gaps stay unknown
 - PASS — website is light by default with a dark toggle, search and mobile menu
+- PASS — diagram labels cannot break out of an HTML attribute
 - PASS — every wide diagram ships a narrow-screen version
 - PASS — normalizes +05:30 to UTC
 - PASS — normalizes negative offsets
@@ -220,3 +222,29 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 - PASS — does not expose arbitrary or traversal paths
 - PASS — rejects forged Host headers (DNS rebinding)
 - PASS — sets hardening headers
+- PASS — security and quality workflows exist
+- PASS — ci.yml: actions are pinned to a full commit or exact image version
+- PASS — ci.yml: declares permissions, avoids risky triggers and does not keep git credentials
+- PASS — ci.yml: every job has a time limit
+- PASS — codeql.yml: actions are pinned to a full commit or exact image version
+- PASS — codeql.yml: declares permissions, avoids risky triggers and does not keep git credentials
+- PASS — codeql.yml: every job has a time limit
+- PASS — pages.yml: actions are pinned to a full commit or exact image version
+- PASS — pages.yml: declares permissions, avoids risky triggers and does not keep git credentials
+- PASS — pages.yml: every job has a time limit
+- PASS — quality.yml: actions are pinned to a full commit or exact image version
+- PASS — quality.yml: declares permissions, avoids risky triggers and does not keep git credentials
+- PASS — quality.yml: every job has a time limit
+- PASS — release.yml: actions are pinned to a full commit or exact image version
+- PASS — release.yml: declares permissions, avoids risky triggers and does not keep git credentials
+- PASS — release.yml: every job has a time limit
+- PASS — scorecard.yml: actions are pinned to a full commit or exact image version
+- PASS — scorecard.yml: declares permissions, avoids risky triggers and does not keep git credentials
+- PASS — scorecard.yml: every job has a time limit
+- PASS — security.yml: actions are pinned to a full commit or exact image version
+- PASS — security.yml: declares permissions, avoids risky triggers and does not keep git credentials
+- PASS — security.yml: every job has a time limit
+- PASS — workflow-lint.yml: actions are pinned to a full commit or exact image version
+- PASS — workflow-lint.yml: declares permissions, avoids risky triggers and does not keep git credentials
+- PASS — workflow-lint.yml: every job has a time limit
+- PASS — only the release workflow can publish

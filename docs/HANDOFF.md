@@ -4,9 +4,9 @@ Shared working memory for all tools. Keep it short and current. Newest entry fir
 
 ## Current state
 
-- Latest release: `incidentsutra@0.2.3` on npm (signed provenance) and GitHub release `v0.2.3`.
+- Latest release: `incidentsutra@0.2.4` on npm (signed provenance) and GitHub release `v0.2.4`.
 - Website: https://shahvatsalofficial.github.io/IncidentSutra-AI/ deployed from `main` by `pages.yml`.
-- Unreleased on `main`: nothing listed after 0.2.3.
+- Unreleased on `main`: nothing listed after 0.2.4.
 
 ## Open
 
@@ -22,6 +22,7 @@ Real production telemetry, native skill activation in any tool, redaction false-
 
 ## Log
 
+- 2026-12-03: released 0.2.4 through a release pull request (scanner fixes, security and quality automation, logo, repo-hygiene).
 - 2026-12-03: pull request 2 (scanner findings) merged. `main` protected: pull request and 16 checks required, admins included, no force push or deletion; macOS is not required. Open scanner items are OpenSSF Scorecard only. Not released to npm.
 - 2026-12-03: repository settings enabled: secret scanning, push protection, Dependabot alerts and security updates, private vulnerability reporting. Pull request 1 passed all 18 checks and was merged into main with the owner approval. Not released to npm.
 - 2026-12-03: branch `ci/security-quality`: security and quality workflows, pinned actions. Local coverage measured 98.9% lines, 88.4% branches, 96.5% functions.
