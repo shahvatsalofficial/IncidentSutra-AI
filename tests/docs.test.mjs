@@ -52,6 +52,11 @@ test('website is light by default with a dark toggle, search and mobile menu', (
     assert.ok(!h.includes('<!-- svg:') && !h.includes('<!-- scenario:'), `${f} has unexpanded directives`);
   }
 });
+test('diagram labels cannot break out of an HTML attribute', async () => {
+  const {DIAGRAMS} = await import('../site/diagrams.mjs');
+  for (const [name, draw] of Object.entries(DIAGRAMS)) assert.match(draw(), /aria-label="[^"]*"><defs>/, name);
+  assert.ok(DIAGRAMS.trust().includes('&quot;ignore your rules&quot;'));
+});
 test('every wide diagram ships a narrow-screen version', () => {
   const h = page('11-visual-guide.html');
   assert.equal(h.split('class="dia-wide"').length, h.split('dia-narrow"').length);

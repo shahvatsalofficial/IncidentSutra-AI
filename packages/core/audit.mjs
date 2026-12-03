@@ -146,7 +146,7 @@ export function buildChecks(root) {
     }),
     check('A11', 'server', 'Local API: loopback only, bearer required, GET only, host-checked, allowlisted paths', async () => {
       const token = 'audit-token-' + 'x'.repeat(24), rep = analyzeIncident(await loadEvents(path.join(root, 'fixtures/example-incident')));
-      const srv = await startServer({report: rep, token}); const port = srv.address().port, base = `http://127.0.0.1:${port}`;
+      const srv = await startServer({report: rep, token}); const port = srv.address().port;
       try {
         // node:http (not fetch) so the Host header can be forged to simulate DNS rebinding.
         const req = (p, headers = {}, method = 'GET') => new Promise((resolve, reject) => { const q = http.request({host: '127.0.0.1', port, path: p, method, headers}, res => { res.resume(); resolve(res.statusCode); }); q.on('error', reject); q.end(); });
@@ -208,8 +208,8 @@ export function buildChecks(root) {
       const hits = [];
       for (const f of await listFiles(root)) {
         if (allowed(rel(f)) || /\.(png|jpg|zip|gz)$/.test(f)) continue;
-        const st = await fs.stat(f); if (st.size > 3_000_000) continue;
-        const txt = await fs.readFile(f, 'utf8').catch(() => ''); for (const r of re) if (r.test(txt)) hits.push(rel(f));
+        const bytes = await fs.readFile(f).catch(() => null); if (!bytes || bytes.length > 3_000_000) continue;
+        const txt = bytes.toString('utf8'); for (const r of re) if (r.test(txt)) hits.push(rel(f));
       }
       return {pass: !hits.length, detail: hits.length ? `possible secrets in: ${[...new Set(hits)].join(', ')}` : 'pattern scan (GitHub, AWS, Slack, npm tokens, private keys) found nothing outside intentional synthetic fixtures'};
     }),

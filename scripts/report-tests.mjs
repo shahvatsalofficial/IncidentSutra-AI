@@ -8,7 +8,6 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = path.join(root, 'documents/IncidentSutra-AI/evidence');
-const files = [];
 const started = Date.now();
 const r = spawnSync(process.execPath, ['--test', '--test-reporter=tap'], { cwd: root, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
 const durationMs = Date.now() - started;
