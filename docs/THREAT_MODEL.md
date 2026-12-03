@@ -1,4 +1,4 @@
-# Threat model (v0.2.3)
+# Threat model (v0.2.4)
 
 Scope: the local CLI, the report generators and the loopback API. Live connectors and a team server do not exist yet.
 
