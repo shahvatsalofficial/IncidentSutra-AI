@@ -4,7 +4,7 @@ Same steps for every tool and for people. Publishing is irreversible: do it only
 
 ## Before you start
 
-- On `main`, up to date, clean working tree.
+- On `main`, up to date, clean working tree. Prepare on `main`, then move the changes to a release branch in step 3.
 - `CHANGELOG.md` has an `## Unreleased` section describing the changes.
 - Version follows semantic versioning (`0.x`: new feature or fix raises the last or middle number).
 
@@ -20,7 +20,13 @@ Replace `0.0.0` with the new version. The script sets the version in `package.js
 
 Read `git diff --stat` and the changelog entry. Update `docs/HANDOFF.md` and `../steering/handoff.md`. Do not copy the knowledge base into ClickUp. Do not commit `../steering/`.
 
-## 3. Commit and push
+## 3. Branch, commit and open a pull request
+
+`main` is protected: no direct push, no force push, no deletion, for the owner too. Sixteen checks must pass before a merge. No approving review is required.
+
+```bash
+git switch -c release/0.0.0
+```
 
 ```bash
 git add -A
@@ -31,16 +37,38 @@ git commit -m "chore: release v0.0.0"
 ```
 
 ```bash
-git push origin main
+git push -u origin release/0.0.0
 ```
-
-## 4. Wait for CI and Pages
 
 ```bash
-gh run list --limit 4
+gh pr create --base main --title "chore: release v0.0.0" --body "Release 0.0.0"
 ```
 
-CI covers Ubuntu and Windows (Node 20, 22, 24) and macOS (Node 24). A macOS job with zero steps and status `cancelled` means GitHub gave no runner: re-run it with `gh run rerun <run-id> --failed`. Do not release over a real test failure. If you release while macOS has not run, say so in the release report.
+## 4. Wait for checks, merge, wait for CI and Pages
+
+```bash
+gh pr checks --watch
+```
+
+Merge only when the owner asked for it:
+
+```bash
+gh pr merge --rebase
+```
+
+```bash
+git switch main
+```
+
+```bash
+git pull --ff-only
+```
+
+```bash
+gh run list --limit 8
+```
+
+CI covers Ubuntu and Windows (Node 20, 22, 24) and macOS (Node 24). macOS is not a required check, because GitHub sometimes gives it no runner: a job with zero steps and status `cancelled` can be re-run with `gh run rerun <run-id> --failed`. Do not release over a real test failure. If you release while macOS has not run, say so in the release report.
 
 ## 5. Tag (this publishes)
 
@@ -80,7 +108,7 @@ Expect `PASS`, or `PASS_WITH_NOTES` where the host forbids symlinks. Check the w
 
 | Problem | Action |
 |---|---|
-| Release workflow fails before publish | fix on `main`, delete the tag locally and remotely only if nothing was published, tag again |
+| Release workflow fails before publish | fix through a pull request, delete the tag locally and remotely only if nothing was published, tag again |
 | A bad version is on npm | never reuse the number; publish a fixed version; `npm deprecate` the bad one with the owner's approval |
 | Pages fails with `No artifacts named "github-pages"` | keep `build` and `deploy` as separate jobs in `pages.yml`; re-run |
 | Local `npm publish` asks for a one-time code | use the tag workflow; do not paste codes or tokens into chat |

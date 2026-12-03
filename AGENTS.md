@@ -76,7 +76,7 @@ Create a file only if the finished product still needs it. Before the session en
 
 ## Working together
 
-One tool writes at a time in this folder. For parallel work, use a separate branch or `git worktree` per tool, and do not edit the same files. Never force-push `main`. Never delete another tool's uncommitted work.
+One tool writes at a time in this folder. For parallel work, use a separate branch or `git worktree` per tool, and do not edit the same files. `main` is protected: change it only through a pull request whose required checks pass. Never force-push `main`. Never delete another tool's uncommitted work.
 
 ## Tool notes
 
