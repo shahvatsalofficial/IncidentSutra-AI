@@ -22,7 +22,7 @@ Real production telemetry, native skill activation in any tool, redaction false-
 
 ## Log
 
-- 2026-12-03: repository settings enabled: secret scanning, push protection, Dependabot alerts and security updates, private vulnerability reporting. Pull request 1 is open and not merged.
+- 2026-12-03: repository settings enabled: secret scanning, push protection, Dependabot alerts and security updates, private vulnerability reporting. Pull request 1 passed all 18 checks and was merged into main with the owner approval. Not released to npm.
 - 2026-12-03: branch `ci/security-quality`: security and quality workflows, pinned actions. Local coverage measured 98.9% lines, 88.4% branches, 96.5% functions.
 - 2026-12-01: logo on the README and the site. Repo-hygiene skill and rules for Claude Code, Cursor, Antigravity, and Kiro. Scratch files are deleted before a session ends.
 - 2026-12-01: released 0.2.3 (shared agent context, release script, antigravity host).
