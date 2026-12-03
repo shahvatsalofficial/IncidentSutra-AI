@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto';
-import {promises as fs} from 'node:fs';
+import {constants, promises as fs} from 'node:fs';
 import path from 'node:path';
 import {EVENT_SCHEMA} from './meta.mjs';
 
@@ -183,6 +183,17 @@ export function normalizeRecord(item, source, index, ctx = {}) {
 }
 
 // ---------------------------------------------------------------- parsing
+// Size check and read go through one open handle, so the file cannot be swapped or grown between them.
+async function readBounded(file) {
+  const handle = await fs.open(file, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0));
+  try {
+    const tooLarge = () => new Error(`Input too large: ${path.basename(file)}`);
+    if ((await handle.stat()).size > MAX_FILE_BYTES) throw tooLarge();
+    const bytes = await handle.readFile();
+    if (bytes.length > MAX_FILE_BYTES) throw tooLarge();
+    return bytes;
+  } finally { await handle.close(); }
+}
 function parseCSV(text) {
   const records = []; let row = [], cell = '', quoted = false;
   for (let i = 0; i < text.length; i++) {
@@ -246,9 +257,7 @@ export async function loadEvents(input) {
   if (!paths.length) throw new Error('No supported .json/.jsonl/.ndjson/.csv telemetry input');
   const out = [], files = [], errors = [], duplicates = [], seen = new Map(), stats = newRedactionStats();
   for (const file of paths) {
-    const stat = await fs.stat(file);
-    if (stat.size > MAX_FILE_BYTES) throw new Error(`Input too large: ${path.basename(file)}`);
-    const bytes = await fs.readFile(file);
+    const bytes = await readBounded(file);
     const rel = paths.length === 1 ? path.basename(file) : path.relative(base, file).replaceAll('\\', '/');
     const source = {file: redactString(rel), sha256: sha256(bytes)};
     let records;
