@@ -1,10 +1,10 @@
 {
   "schema": "incidentsutra.provenance.v1",
-  "reportId": "inc_cad7737ead53c4ad38f3",
+  "reportId": "inc_f556033fb3785b403992",
   "tool": {
     "name": "incidentsutra",
-    "version": "0.2.4",
-    "ruleVersion": "2026.11-r2"
+    "version": "0.3.0",
+    "ruleVersion": "2026.12-r3"
   },
   "inputs": [
     {
@@ -23,18 +23,18 @@
   "outputs": [
     {
       "file": "incident-report.json",
-      "sha256": "cd4ddecae75af1c7e8d7212d99f877619d836f9405c27d45e11b257ae68cac69",
-      "bytes": 37801
+      "sha256": "f74dd5f7611a8f35af76f87bb4e098b36080c083bcfe1e93a1077b9e21683b04",
+      "bytes": 37906
     },
     {
       "file": "incident-report.md",
-      "sha256": "167f9ab0d16ec9f8cb400a5721115682d4f163cb60e3cfaea2c875e420deb7c7",
-      "bytes": 9337
+      "sha256": "9972d73ebbb3d420b2b72e36163cfe0e385d21345aae97380448ae713d5d1dda",
+      "bytes": 9390
     },
     {
       "file": "incident-report.html",
-      "sha256": "1976fb98beccbc77487529e87149dbd19e6197d2f3b6bcad5d0e27a7074d41f4",
-      "bytes": 22289
+      "sha256": "887c9ed93aa0e7de90fbd745c9e8ea8c6680330c1ee5b7099938fd807b1248cf",
+      "bytes": 22320
     },
     {
       "file": "normalized-events.jsonl",
@@ -48,12 +48,12 @@
     },
     {
       "file": "hypothesis-register.md",
-      "sha256": "053d5a04de2fa6ecfd95040899d09b8ee4cdbc4e451d5d00fde55cf6e0b7c23c",
+      "sha256": "2886de9d18649399bc012a1c799c80432f25b30228bb8e1cbe6b05ea03050c08",
       "bytes": 3181
     },
     {
       "file": "postmortem-draft.md",
-      "sha256": "b598f83efbc4317133d6838b0ccaf19ced6647935db69ace1b5a93683ffea676",
+      "sha256": "e4453939b15462c381c3e84bd4ee3e1b2360ba3a7e0c46c957ea1d6d4712df83",
       "bytes": 3039
     }
   ],

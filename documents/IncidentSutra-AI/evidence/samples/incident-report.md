@@ -1,9 +1,10 @@
 # IncidentSutra AI — Incident Evidence Report
 
-**Report:** `inc_cad7737ead53c4ad38f3`  
-**Schema:** incidentsutra.report.v2 · **Tool:** undefined 0.2.4 · **Rules:** 2026.11-r2  
+**Report:** `inc_f556033fb3785b403992`  
+**Schema:** incidentsutra.report.v2 · **Tool:** undefined 0.3.0 · **Rules:** 2026.12-r3  
 **Mode:** offline / read-only  
 **Review:** HUMAN_REVIEW_REQUIRED  
+**Integrity:** UNSIGNED (digest only, not a signature)  
 **Data:** SYNTHETIC demonstration data  
 
 > Advisory only. Timing is not causation. Nothing was executed against any system.
@@ -152,7 +153,7 @@ Read-only checks proposed (**not executed**):
 
 ## Ingestion quality and privacy
 
-- Files: 2; rejected records: 0; skipped inputs: 0; cross-file duplicates dropped: 0
+- Files: 2; rejected records: 0; skipped inputs: 0; duplicate records dropped: 0
 - UTC offsets seen: Z×8, +05:30×1; precisions: s×9
 - Clock skew between sources: unassessed. Wall-clock ordering across hosts and regions is not proof of causal order; clock skew between sources was not measured.
 - Redactions applied: 2. best-effort masking; not a DLP guarantee; sanitize exports upstream.

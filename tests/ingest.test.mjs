@@ -108,10 +108,12 @@ test('cross-file duplicates are dropped and reported', () => withTmp(async t => 
   assert.equal(d.events.length, 1);
   assert.equal(d.duplicates.length, 1);
 }));
-test('same-file repeats are kept (separate occurrences)', () => withTmp(async t => {
+test('same-file repeats are dropped and counted', () => withTmp(async t => {
   const rec = {timestamp: '2026-11-10T10:00:00Z', type: 'alert', service: 's', message: 'm'};
   await writeFile(path.join(t, 'a.json'), JSON.stringify([rec, rec]));
-  assert.equal((await loadEvents(t)).events.length, 2);
+  const d = await loadEvents(t);
+  assert.equal(d.events.length, 1);
+  assert.equal(d.duplicates.length, 1);
 }));
 test('malformed record is an ingestion error, valid ones survive', () => withTmp(async t => {
   await writeFile(path.join(t, 'e.json'), JSON.stringify([{timestamp: '2026-11-10T20:00:00Z', type: 'alert'}, {timestamp: '2026-11-10', type: 'alert'}]));
@@ -133,11 +135,21 @@ test('unsupported extensions are skipped and reported', () => withTmp(async t =>
   const d = await loadEvents(t);
   assert.ok(d.skipped.some(s => s.file === 'notes.txt'));
 }));
-test('rejects oversized file', () => withTmp(async t => { await writeFile(path.join(t, 'big.json'), ' '.repeat(2_000_001)); await assert.rejects(loadEvents(t), /too large/); }));
-test('enforces the event limit', () => withTmp(async t => {
+test('oversized JSONL keeps a prefix and reports the gap', () => withTmp(async t => {
+  const line = JSON.stringify({timestamp: '2026-11-10T20:00:00Z', type: 'alert'}) + '\n';
+  await writeFile(path.join(t, 'big.jsonl'), line + ' '.repeat(2_000_000));
+  const d = await loadEvents(t);
+  assert.equal(d.partial, true);
+  assert.equal(d.events.length, 1);
+  assert.ok(d.dropped.bytes > 0);
+}));
+test('event cap keeps the first records and counts the rest', () => withTmp(async t => {
   const rows = Array.from({length: MAX_EVENTS + 1}, (_, i) => ({timestamp: '2026-11-10T20:00:00Z', type: 'log', service: 's', message: `m${i}`}));
   await writeFile(path.join(t, 'many.json'), JSON.stringify(rows));
-  await assert.rejects(loadEvents(t), /Event limit/);
+  const d = await loadEvents(t);
+  assert.equal(d.events.length, MAX_EVENTS);
+  assert.equal(d.partial, true);
+  assert.equal(d.dropped.events, 1);
 }));
 test('rejects a directory with too many files', () => withTmp(async t => {
   for (let i = 0; i < 101; i++) await writeFile(path.join(t, `f${i}.json`), '[]');

@@ -21,7 +21,7 @@ Why this role exists: Redaction is best-effort; this role adds a human review st
 
 ## Workflow
 1. Run `incidentsutra redact --input <dir>` to see counts by kind.
-2. Review the report text for names, addresses, IPv6 and unprefixed secrets (known gaps).
+2. Review the report text for names, addresses and unprefixed secrets (known gaps).
 3. Block export when unsure; ask the owner.
 4. Never copy secrets into messages or filenames.
 

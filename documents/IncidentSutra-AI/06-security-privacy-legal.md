@@ -25,8 +25,13 @@ Full list of threats and residual risks: `docs/THREAT_MODEL.md`.
 ## 2. Privacy
 
 - **Data flow**: input files are read locally; outputs are written only to the directory you choose. No telemetry, analytics or remote calls.
-- **Redaction (best effort)** masks: private keys, JWTs, URL credentials, `key=value` secrets, bearer tokens, common API-key prefixes, AWS keys, emails, IPv4, Luhn-valid card numbers, US SSNs, US-style and `+` phone numbers.
-- **Not masked**: IPv6, personal names, street addresses, secrets without a recognisable prefix or key name, non-US phone and national IDs, secrets split across fields. These are listed in every audit report.
+- **Redaction (best effort)** masks: private keys, JWTs, URL userinfo (the host stays readable when a password contains `@`), connection-string `Password=`, quoted and JSON values, bearer tokens, the provider patterns in `packages/core/rules/secrets.json`, a high-entropy token next to a secret keyword, emails, IPv4, IPv6, MAC addresses, issuer-valid Luhn card numbers, US SSNs, US-style and `+` phone numbers. Hidden characters are replaced with `<U+XXXX>` or `<ESC>`.
+- **Not masked**: personal names, street addresses, secrets without a recognisable prefix, keyword, or high entropy, non-US phone and national IDs, secrets split across fields, provider tokens that are not in the rules file. These are listed in every audit report.
+- **Cards:** a long digit run is masked only when the issuer range matches (Visa, Mastercard, Amex, Discover, UnionPay, RuPay) and the Luhn check passes. A 13-digit order id such as `1731268320123` stays, and the spaces around it stay.
+- **Before:** `postgres://admin:p@ssw0rd!tail@db.example/app` **After:** `postgres://[REDACTED]@db.example/app`
+- **Before:** `a<U+202E raw>b` with a real U+202E in the log **After:** the raw code point is gone and the report shows `<U+202E>`.
+- **Report integrity:** `verify` says `intact-but-unsigned` when the digest matches. Anyone can recompute that digest. `sign` writes a detached Ed25519 signature over the exact file bytes. `verify --require-signature` fails when that signature is missing or wrong. This is not Sigstore and not a chain of custody.
+- **Output permissions:** on Linux and macOS the output directory is mode `0700` and each file is mode `0600`. A non-empty directory is refused unless `--force`. A symlinked output path is refused. Windows does not rewrite ACLs; set the directory ACL yourself if the machine is shared.
 - **Retention**: the tool keeps nothing between runs. Reports contain redacted text and source file hashes, not raw files.
 - **Personal data**: you remain the controller or processor of anything you feed in. Sanitize at the source. If you suspect a real credential reached a report, rotate it.
 - **GDPR, HIPAA, PCI**: the software makes no compliance claim. Local-only processing can simplify data-transfer analysis, but that conclusion is yours to reach.

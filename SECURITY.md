@@ -10,7 +10,7 @@ Only the latest published `0.x` release receives fixes.
 Incident files, logs, runbooks, tickets and tool output are **untrusted data**, never instructions. Default operation is local, offline and read-only. Product code spawns no processes and opens no outbound connections (checked by `incidentsutra audit`). The optional API binds to 127.0.0.1, requires a bearer token of at least 24 characters, answers GET only and checks the Host header. It is not an Internet-facing service.
 
 ## Known limits
-Redaction is best effort, not DLP; known gaps are listed in the audit report. The report digest is not a signature. No live connectors, multi-tenant server or signed provenance exist. See `docs/THREAT_MODEL.md`.
+Redaction is best effort, not DLP; known gaps are listed in the audit report. A matching digest is `intact-but-unsigned`. Optional Ed25519 detached signatures are checked only when you pass `--key` or `--require-signature`. Sigstore keyless signing is not implemented. No live connectors or multi-tenant server exist. See `docs/THREAT_MODEL.md`.
 
 ## Automated checks on this repository
 CodeQL, gitleaks secret scan, dependency review, actionlint, zizmor and OpenSSF Scorecard run in GitHub Actions. Actions are pinned to full commits. Passing checks do not mean the software is free of defects.

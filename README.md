@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="assets/logo.svg" width="88" height="88" alt="IncidentSutra AI logo">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-horizontal-dark.svg">
+    <img src="assets/logo-horizontal-light.svg" width="320" alt="IncidentSutra AI">
+  </picture>
 </p>
 
 <h1 align="center">IncidentSutra AI</h1>
@@ -38,7 +41,7 @@ A pre-generated sample (synthetic data) is committed in [`examples/reports/demo`
 
 | It does | It will not |
 |---|---|
-| Parse JSON, JSONL, CSV and OTLP log JSON; require RFC3339 with explicit offset; sort by instant, keep nanoseconds | Guess a time zone, or claim wall-clock order proves causal order |
+| Parse JSON, JSONL, CSV, gzip, nginx combined, Docker JSON, and OTLP logs, metrics and spans. Default time is RFC3339; other shapes need a flag. Sort by instant and keep nanoseconds | Guess a time zone, or claim wall-clock order proves causal order |
 | Give every fact an evidence ID, source file, record number and SHA-256 | Present a hash as a signature or chain of custody |
 | Offer several unconfirmed hypotheses (change, dependency, saturation, datastore, latent defect, unknown), each with *what must be true*, support, **contradictions**, and what would disconfirm it | Say a deployment "caused" an outage because it happened first |
 | Record missing metrics, traces and change records as **unknown**, never fabricate them | Invent impact numbers, probabilities or "97% root cause" scores |
@@ -57,7 +60,7 @@ Everything below is reproducible with one command. Numbers come from real runs, 
 
 | Evidence | Result | Reproduce |
 |---|---|---|
-| Automated tests (`node:test`) | 234 pass, 0 fail on Node 24 / Windows ([test-results](documents/IncidentSutra-AI/test-results.md)) | `npm test` |
+| Automated tests (`node:test`) | 297 pass, 0 fail on Node 24 / Windows ([test-results](documents/IncidentSutra-AI/test-results.md)) | `npm test` |
 | Automated self-audit | 20 checks, see [audit report](documents/IncidentSutra-AI/evidence/audit/audit-report.html) | `npx incidentsutra audit --out audit` |
 | Synthetic benchmark | 26 incident case families, see [07-independent-audit](documents/IncidentSutra-AI/07-independent-audit.md) | `npx incidentsutra benchmark` |
 | Redaction corpus | 14 synthetic secret classes, none leak into any output | audit check A06 |
@@ -72,8 +75,9 @@ Everything below is reproducible with one command. Numbers come from real runs, 
 ## Commands
 
 ```text
-incidentsutra analyze   --input <file|dir> --out <dir> [--window-minutes 15] [--synthetic]
-incidentsutra verify    --report <incident-report.json> [--input <original telemetry>]
+incidentsutra analyze   --input <file|dir> --out <dir> [--window-minutes 15] [--synthetic] [--max-events N] [--max-bytes N] [--time-format rfc3339|epoch-s|epoch-ms|epoch-ns|apache|syslog] [--allow-space-time] [--assume-offset ±HH:MM] [--assume-year YYYY] [--keep-network-ids] [--force]
+incidentsutra verify    --report <incident-report.json> [--input <original telemetry>] [--key public.pem] [--signature file.sig] [--require-signature]
+incidentsutra sign      --report <incident-report.json> --key private.pem
 incidentsutra compare   --baseline <a.json> --candidate <b.json>
 incidentsutra redact    --input <file|dir>            counts of masked values, never the values
 incidentsutra audit     [--out <dir>]                 automated self-audit (JSON, MD, HTML)
@@ -94,7 +98,18 @@ One event per record; `timestamp` must be RFC3339 with `Z` or `±HH:MM`.
 {"timestamp":"2026-11-11T01:24:00+05:30","type":"alert","service":"checkout","severity":"critical","message":"error budget burn"}
 ```
 
-OTLP log JSON (`resourceLogs`) is supported, including `timeUnixNano` parsed as an integer string so nanoseconds survive. Limits: 2 MB per file, 5,000 events, 100 files; symlinks are never followed.
+Default time is strict RFC3339 (`Z` or `±HH:MM`). Opt in for other shapes: `--allow-space-time`, `--time-format epoch-s|epoch-ms|epoch-ns|apache|syslog`, `--assume-offset ±HH:MM`, `--assume-year YYYY`. An assumed offset is written under unknowns. It is never applied silently.
+
+OTLP `resourceLogs`, `resourceMetrics` (gauge, sum, histogram) and `resourceSpans` (span plus events) are accepted, including array and key/value attributes. Also: JSONL, CSV with `,` `;` tab or `|`, nginx combined `.log` lines, Docker JSON logs, and `.gz`. An unrecognized JSON object names the keys it saw.
+
+| Limit | Default | What happens |
+|---|---|---|
+| Bytes read per file | 2 MB (`--max-bytes`, max 512 MB) | Later bytes are not read. The report is `partial` |
+| Events kept | 5,000 (`--max-events`, max 1,000,000) | Later records are counted, not loaded |
+| Files | 100 | The run stops with an error |
+| Symlinks | never followed | The path is skipped or rejected |
+
+Output directories are created mode `0700` and files `0600` on Linux and macOS. Windows does not rewrite ACLs. A non-empty `--out` needs `--force`. A symlinked output path is refused.
 
 ## Agent Skills for your AI coding tool
 
@@ -110,7 +125,7 @@ Roles are instructions, not 20 running models. 13 are backed by CLI behaviour; 7
 
 - **Local only.** No network calls, no telemetry, no process execution in product code (enforced by audit check A09). Your data stays on your machine unless you share the output.
 - **Untrusted input.** Logs, runbooks and tickets are treated as data. Hostile text is escaped in HTML and Markdown and cannot change decisions.
-- **Redaction is best effort.** It masks bearer tokens, JWTs, private keys, URL credentials, common API-key prefixes, AWS keys, emails, IPv4, Luhn-valid card numbers, US SSN/phone and `key=value` secrets. It does **not** catch IPv6, personal names, street addresses, unprefixed secrets or non-US IDs. **Sanitize exports upstream.** Treat it as a safety net, not DLP.
+- **Redaction is best effort.** It masks bearer tokens, JWTs, private keys, URL userinfo (including a password that contains `@`), `KEY=value` and quoted JSON values, the provider patterns in `packages/core/rules/secrets.json`, a high-entropy token next to a secret keyword, emails, IPv4, IPv6, MAC addresses, issuer-valid Luhn card numbers, US SSN/phone. Hidden Unicode is shown as `<U+XXXX>`. It does **not** catch personal names, street addresses, secrets with no keyword and low entropy, non-US IDs, or secrets split across fields. `--keep-network-ids` leaves IP and MAC addresses visible. **Sanitize exports upstream.**
 - **Not a certification.** Output is advisory evidence for humans. It is not legal, compliance, security or SRE advice, and not a substitute for your incident commander.
 - **Licence.** [Apache-2.0](LICENSE): free for personal and commercial use, provided *as is* without warranty (see sections 7 and 8). Third-party names are trademarks of their owners; no affiliation is claimed ([NOTICE](NOTICE), [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md)).
 - **Reporting vulnerabilities:** [SECURITY.md](SECURITY.md). **Conduct:** [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -118,7 +133,7 @@ Roles are instructions, not 20 running models. 13 are backed by CLI behaviour; 7
 ## Status
 
 Working and tested: ingestion, UTC timeline, rule-based hypotheses, reports, verification, redaction, audit, benchmark, loopback API, skill installer.
-Not implemented: live observability connectors (Prometheus, Loki, Grafana, Sentry, OTel Collector), LLM inference, calibrated confidence scoring, multi-tenant server, signed provenance, verified native activation in every IDE. See [ROADMAP.md](ROADMAP.md) and [`docs/STATUS.md`](docs/STATUS.md). This is not a production incident controller and not an automatic root-cause engine.
+Not implemented: live observability connectors (Prometheus, Loki, Grafana, Sentry, OTel Collector), LLM inference, calibrated confidence scoring, multi-tenant server, Sigstore keyless signing, verified native activation in every IDE. Optional Ed25519 detached signatures are implemented (`sign`, `verify --require-signature`). A matching digest without that signature is `intact-but-unsigned`. See [ROADMAP.md](ROADMAP.md) and [`docs/STATUS.md`](docs/STATUS.md). This is not a production incident controller and not an automatic root-cause engine.
 
 ## Documentation
 
@@ -132,6 +147,7 @@ Full documents live in [`documents/IncidentSutra-AI`](documents/IncidentSutra-AI
 **Can it connect to Prometheus, Loki or Datadog?** Not yet. You export sanitized data; connectors are on the roadmap with a read-only design.
 **How is this different from an observability platform?** It does not collect or store telemetry. It reasons carefully about an exported slice and shows what is unknown.
 **Which Node versions?** 20, 22 and 24.
+**Why was my value masked?** The text matched a secret keyword (`password`, `token`, `secret`, `api_key`, a `_KEY` suffix), a known provider prefix, a URL userinfo, an issuer-valid card, or a high-entropy token sitting next to a keyword. Order ids that are not issuer-valid stay visible. Names and street addresses are not masked.
 
 ## Keywords
 

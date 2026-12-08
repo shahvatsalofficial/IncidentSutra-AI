@@ -174,7 +174,9 @@ export function analyzeIncident(data, opts = {}) {
   if (!deployments.length) gaps.push({kind: 'missing_changes', status: 'unknown', message: 'No deployment or change records were supplied; change correlation was not assessed.'});
   if (data.ingestionErrors?.length) gaps.push({kind: 'invalid_records', status: 'unknown', message: `${data.ingestionErrors.length} records were rejected; evidence may be incomplete.`});
   if (data.quality?.mixedOffsets) gaps.push({kind: 'mixed_time_offsets', status: 'unknown', message: 'Sources use different UTC offsets; all were converted to UTC, but clock skew between sources was not measured.'});
-  if (data.skipped?.length) gaps.push({kind: 'skipped_inputs', status: 'unknown', message: `${data.skipped.length} input file(s) were skipped (symlinks or unsupported types).`});
+  if (data.skipped?.length) gaps.push({kind: 'skipped_inputs', status: 'unknown', message: `${data.skipped.length} input file(s) were skipped (symlinks, unrecognized text, or unsupported types).`});
+  if (data.partial || data.quality?.partial) gaps.push({kind: 'truncated_input', status: 'unknown', message: `Input was truncated. ${data.dropped?.events ?? data.quality?.dropped?.events ?? 0} records past the event cap and ${data.dropped?.bytes ?? data.quality?.dropped?.bytes ?? 0} unread bytes were not ingested. Raise --max-events or --max-bytes, or narrow the export.`});
+  if (data.quality?.assumptions?.length) gaps.push({kind: 'time_assumption', status: 'unknown', message: `Time assumptions, not source facts: ${data.quality.assumptions.join(' | ')}`});
 
   const contradictions = hypotheses.flatMap(h => h.contradictions.map(c => ({hypothesisId: h.id, ...c})));
   const summary = {count: events.length, services: uniq(events.map(e => e.service)).sort(), deployments: deployments.length, errorsAndAlerts: issues.length, metrics: metrics.length, start: events[0].timestamp, end: events.at(-1).timestamp};
@@ -224,7 +226,8 @@ export function verifyReport(report) {
   if (report.checks?.productionMutations !== 'not_run' || report.checks?.productionDiagnostics !== 'not_run') issues.push('Report claims production actions ran');
   const clone = {...report}; delete clone.reportId;
   if (report.reportId !== 'inc_' + sha256(JSON.stringify(clone)).slice(0, 20)) issues.push('Report integrity digest mismatch');
-  return {ok: issues.length === 0, issues, note: 'The digest detects accidental change; anyone can recompute it, so it is not a signature or chain of custody.'};
+  const intact = !issues.some(i => i.includes('digest mismatch') || i === 'Invalid report schema');
+  return {ok: issues.length === 0, issues, integrity: issues.length === 0 ? 'intact-but-unsigned' : (intact ? 'intact-but-unsigned' : 'mismatch'), note: 'intact-but-unsigned means the digest matches. Anyone can recompute that digest, so this is not a signature and not proof the report is authentic.'};
 }
 
 export async function verifySources(report, input) {

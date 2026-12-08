@@ -54,7 +54,7 @@ Ordered rule list (private key, JWT, URL credentials, key=value secrets, bearer,
 
 ## Performance
 
-2,000 events analysed within the benchmark budget of 5 s (C23); typical runs are a few milliseconds. Memory is bounded by the 2 MB x 100 files and 5,000-event caps.
+2,000 events analysed within the benchmark budget of 5 s (C23); typical runs are a few milliseconds. JSONL is streamed. A file past `--max-bytes` (default 2 MB) or an event count past `--max-events` (default 5,000) produces a partial report instead of aborting.
 
 ## Testing
 

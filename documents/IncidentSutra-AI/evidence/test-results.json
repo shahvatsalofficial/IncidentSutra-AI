@@ -2,16 +2,16 @@
   "schema": "incidentsutra.test-evidence/v1",
   "command": "node --test",
   "exitCode": 0,
-  "total": 234,
-  "pass": 234,
+  "total": 297,
+  "pass": 297,
   "fail": 0,
   "skipped": 0,
-  "durationMs": 79654,
+  "durationMs": 47796,
   "environment": {
     "node": "v24.15.0",
     "platform": "win32",
     "arch": "x64",
-    "commit": "6a22861"
+    "commit": "61a52fa"
   },
   "skippedReason": "Two symlink tests return early when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.",
   "cases": [
@@ -520,7 +520,7 @@
       "status": "pass"
     },
     {
-      "name": "same-file repeats are kept (separate occurrences)",
+      "name": "same-file repeats are dropped and counted",
       "status": "pass"
     },
     {
@@ -540,11 +540,11 @@
       "status": "pass"
     },
     {
-      "name": "rejects oversized file",
+      "name": "oversized JSONL keeps a prefix and reports the gap",
       "status": "pass"
     },
     {
-      "name": "enforces the event limit",
+      "name": "event cap keeps the first records and counts the rest",
       "status": "pass"
     },
     {
@@ -752,6 +752,190 @@
       "status": "pass"
     },
     {
+      "name": "redacts AWS_SECRET_ACCESS_KEY",
+      "status": "pass"
+    },
+    {
+      "name": "redacts STRIPE_SECRET_KEY",
+      "status": "pass"
+    },
+    {
+      "name": "redacts DB_PASSWORD",
+      "status": "pass"
+    },
+    {
+      "name": "redacts DD_API_KEY",
+      "status": "pass"
+    },
+    {
+      "name": "redacts OPENAI_API_KEY",
+      "status": "pass"
+    },
+    {
+      "name": "redacts GITHUB_TOKEN",
+      "status": "pass"
+    },
+    {
+      "name": "redacts SLACK_BOT_TOKEN",
+      "status": "pass"
+    },
+    {
+      "name": "redacts TWILIO_AUTH_TOKEN",
+      "status": "pass"
+    },
+    {
+      "name": "redacts MAILGUN_API_KEY",
+      "status": "pass"
+    },
+    {
+      "name": "redacts SENDGRID_API_KEY",
+      "status": "pass"
+    },
+    {
+      "name": "redacts HEROKU_API_KEY",
+      "status": "pass"
+    },
+    {
+      "name": "redacts NETLIFY_AUTH_TOKEN",
+      "status": "pass"
+    },
+    {
+      "name": "redacts CLOUDFLARE_API_TOKEN",
+      "status": "pass"
+    },
+    {
+      "name": "redacts SHOPIFY_API_SECRET",
+      "status": "pass"
+    },
+    {
+      "name": "redacts NPM_TOKEN",
+      "status": "pass"
+    },
+    {
+      "name": "redacts PYPI_API_TOKEN",
+      "status": "pass"
+    },
+    {
+      "name": "redacts SENTRY_AUTH_TOKEN",
+      "status": "pass"
+    },
+    {
+      "name": "redacts AZURE_CLIENT_SECRET",
+      "status": "pass"
+    },
+    {
+      "name": "redacts GOOGLE_API_KEY",
+      "status": "pass"
+    },
+    {
+      "name": "redacts FIREBASE_TOKEN",
+      "status": "pass"
+    },
+    {
+      "name": "redacts SUPABASE_SERVICE_KEY",
+      "status": "pass"
+    },
+    {
+      "name": "redacts PLANETSCALE_SERVICE_TOKEN",
+      "status": "pass"
+    },
+    {
+      "name": "redacts DATABASE_PASSWORD",
+      "status": "pass"
+    },
+    {
+      "name": "redacts REDIS_PASSWORD",
+      "status": "pass"
+    },
+    {
+      "name": "redacts MYSQL_PWD",
+      "status": "pass"
+    },
+    {
+      "name": "redacts PGPASSWORD",
+      "status": "pass"
+    },
+    {
+      "name": "redacts SECRET_KEY_BASE",
+      "status": "pass"
+    },
+    {
+      "name": "redacts SESSION_SECRET",
+      "status": "pass"
+    },
+    {
+      "name": "redacts JWT_SECRET",
+      "status": "pass"
+    },
+    {
+      "name": "redacts API_KEY",
+      "status": "pass"
+    },
+    {
+      "name": "redacts ACCESS_KEY",
+      "status": "pass"
+    },
+    {
+      "name": "redacts PRIVATE_KEY",
+      "status": "pass"
+    },
+    {
+      "name": "redacts CLIENT_SECRET",
+      "status": "pass"
+    },
+    {
+      "name": "redacts WEBHOOK_SECRET",
+      "status": "pass"
+    },
+    {
+      "name": "redacts SIGNING_SECRET",
+      "status": "pass"
+    },
+    {
+      "name": "redacts RAZORPAY_KEY_SECRET",
+      "status": "pass"
+    },
+    {
+      "name": "redacts PAYU_MERCHANT_KEY",
+      "status": "pass"
+    },
+    {
+      "name": "redacts PHONEPE_SALT_KEY",
+      "status": "pass"
+    },
+    {
+      "name": "redacts NEW_RELIC_LICENSE_KEY",
+      "status": "pass"
+    },
+    {
+      "name": "redacts DATABRICKS_TOKEN",
+      "status": "pass"
+    },
+    {
+      "name": "redacts SNOWFLAKE_PASSWORD",
+      "status": "pass"
+    },
+    {
+      "name": "redacts OKTA_API_TOKEN",
+      "status": "pass"
+    },
+    {
+      "name": "redacts AUTH0_CLIENT_SECRET",
+      "status": "pass"
+    },
+    {
+      "name": "redacts url password with @",
+      "status": "pass"
+    },
+    {
+      "name": "redacts quoted json password",
+      "status": "pass"
+    },
+    {
+      "name": "redacts quoted phrase",
+      "status": "pass"
+    },
+    {
       "name": "redaction counts are tracked by kind",
       "status": "pass"
     },
@@ -845,6 +1029,74 @@
     },
     {
       "name": "sets hardening headers",
+      "status": "pass"
+    },
+    {
+      "name": "env-style secret names are masked",
+      "status": "pass"
+    },
+    {
+      "name": "url userinfo keeps the host when the password contains @",
+      "status": "pass"
+    },
+    {
+      "name": "quoted and JSON secret values are masked, including phrases",
+      "status": "pass"
+    },
+    {
+      "name": "card detector ignores order ids and still masks a Visa test number",
+      "status": "pass"
+    },
+    {
+      "name": "detector catalog has a positive and a negative sample",
+      "status": "pass"
+    },
+    {
+      "name": "IPv6 and MAC redact, and the opt-out keeps them",
+      "status": "pass"
+    },
+    {
+      "name": "hidden characters are escaped and absent as raw code points",
+      "status": "pass"
+    },
+    {
+      "name": "keyword entropy masks a high-entropy token and leaves ordinary words",
+      "status": "pass"
+    },
+    {
+      "name": "redaction stays linear on a 1 MB input",
+      "status": "pass"
+    },
+    {
+      "name": "opt-in time formats, and the default stays strict",
+      "status": "pass"
+    },
+    {
+      "name": "OTLP metrics, spans, gzip, TSV and nginx lines load",
+      "status": "pass"
+    },
+    {
+      "name": "unknown JSON says what it saw",
+      "status": "pass"
+    },
+    {
+      "name": "one million JSONL lines keep a fixed window",
+      "status": "pass"
+    },
+    {
+      "name": "forged digest is intact-but-unsigned and fails when a signature is required",
+      "status": "pass"
+    },
+    {
+      "name": "output refuses a non-empty directory unless --force, and POSIX modes are private",
+      "status": "pass"
+    },
+    {
+      "name": "assume-offset is recorded under unknowns",
+      "status": "pass"
+    },
+    {
+      "name": "truncated input is an evidence gap and the process can still finish",
       "status": "pass"
     },
     {

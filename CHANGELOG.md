@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.0 — 2026-12-08 — trust and correctness
+
+- Redaction now masks env-style names (`AWS_SECRET_ACCESS_KEY=`), quoted and JSON values, URL userinfo when the password contains `@`, connection-string passwords, and the provider patterns in `packages/core/rules/secrets.json`. A high-entropy token next to a secret keyword is masked. IPv6 and MAC addresses are masked unless `--keep-network-ids`.
+- Card masking uses issuer ranges and Luhn, and it no longer eats the space after a long order id.
+- Hidden Unicode and ANSI controls are replaced with visible `<U+XXXX>` or `<ESC>` markers and counted.
+- Oversized input and the event cap no longer abort the run. The report keeps the first records, sets `partial`, and records a `truncated_input` gap. `--max-events` and `--max-bytes` raise the caps. Identical records are dropped inside a file and across files.
+- Timestamps stay strict RFC3339 unless you opt in: `--allow-space-time`, `--time-format epoch-s|epoch-ms|epoch-ns|apache|syslog`, `--assume-offset`, `--assume-year`. Assumptions are listed under unknowns.
+- OTLP metrics and spans, gzip, delimiter-sniffed CSV, nginx combined lines, and Docker JSON log lines are accepted. An unknown JSON shape names the keys it saw.
+- `verify` reports `intact-but-unsigned` when the digest matches. `--require-signature` fails closed. `sign` writes a detached Ed25519 signature. This is not Sigstore.
+- New output directories are mode `0700` and new files `0600` on POSIX. A non-empty `--out` is refused unless `--force`. Symlinked output paths are refused. On Windows the tool does not rewrite ACLs.
+- HTML and Markdown reports show an UNSIGNED badge. The digest is still not a signature.
+- README and the documentation site use the IncidentSutra mark from the brand kit: horizontal lockup (light and dark), mark, favicon, and the Open Graph card. Page colours follow incident blue (`#0A5A88`) and pulse cyan (`#0E8DB8`).
+
 ## 0.2.4 — 2026-12-03 — security and quality automation
 
 - Fixed scanner findings: telemetry files are size-checked and read through one handle (no check-then-read race), diagram labels escape quotes, two unused variables removed, the actionlint image is pinned by digest.
