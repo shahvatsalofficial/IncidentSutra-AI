@@ -33,7 +33,12 @@ test('workspace steering knowledge base stays outside this repo', () => {
 });
 test('logo and repo hygiene stay in the public tree', () => {
   assert.ok(existsSync('assets/logo.svg'));
-  assert.match(read('README.md'), /assets\/logo\.svg/);
+  assert.ok(existsSync('assets/logo-horizontal-light.svg'));
+  assert.ok(existsSync('assets/logo-horizontal-dark.svg'));
+  assert.ok(existsSync('assets/favicon.svg'));
+  const readme = read('README.md');
+  assert.match(readme, /assets\/logo-horizontal-light\.svg/);
+  assert.match(readme, /assets\/logo-horizontal-dark\.svg/);
   assert.match(read('scripts/build-docs.mjs'), /assets\/logo\.svg/);
   assert.match(read('AGENTS.md'), /Leave the tree clean/);
   assert.match(read('.agents/skills/repo-hygiene/SKILL.md'), /skills list` must stay at 20/);

@@ -4,9 +4,9 @@ Command: `node --test`
 
 | Total | Pass | Fail | Skipped | Exit code |
 | --- | --- | --- | --- | --- |
-| 234 | 234 | 0 | 0 | 0 |
+| 297 | 297 | 0 | 0 | 0 |
 
-Environment: Node v24.15.0, win32/x64, commit `6a22861`.
+Environment: Node v24.15.0, win32/x64, commit `61a52fa`.
 
 Skips: Two symlink tests return early when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.
 
@@ -140,13 +140,13 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 - PASS — parses OTLP resourceLogs with service name and severity
 - PASS — identical timestamps sort deterministically by source then record
 - PASS — cross-file duplicates are dropped and reported
-- PASS — same-file repeats are kept (separate occurrences)
+- PASS — same-file repeats are dropped and counted
 - PASS — malformed record is an ingestion error, valid ones survive
 - PASS — an unparseable file is reported, other files still load
 - PASS — input with no valid events throws
 - PASS — unsupported extensions are skipped and reported
-- PASS — rejects oversized file
-- PASS — enforces the event limit
+- PASS — oversized JSONL keeps a prefix and reports the gap
+- PASS — event cap keeps the first records and counts the rest
 - PASS — rejects a directory with too many files
 - PASS — missing input path fails clearly
 - PASS — skips nested symlinks and records them
@@ -198,6 +198,52 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 - PASS — redacts credit card (luhn)
 - PASS — redacts us ssn
 - PASS — redacts phone number
+- PASS — redacts AWS_SECRET_ACCESS_KEY
+- PASS — redacts STRIPE_SECRET_KEY
+- PASS — redacts DB_PASSWORD
+- PASS — redacts DD_API_KEY
+- PASS — redacts OPENAI_API_KEY
+- PASS — redacts GITHUB_TOKEN
+- PASS — redacts SLACK_BOT_TOKEN
+- PASS — redacts TWILIO_AUTH_TOKEN
+- PASS — redacts MAILGUN_API_KEY
+- PASS — redacts SENDGRID_API_KEY
+- PASS — redacts HEROKU_API_KEY
+- PASS — redacts NETLIFY_AUTH_TOKEN
+- PASS — redacts CLOUDFLARE_API_TOKEN
+- PASS — redacts SHOPIFY_API_SECRET
+- PASS — redacts NPM_TOKEN
+- PASS — redacts PYPI_API_TOKEN
+- PASS — redacts SENTRY_AUTH_TOKEN
+- PASS — redacts AZURE_CLIENT_SECRET
+- PASS — redacts GOOGLE_API_KEY
+- PASS — redacts FIREBASE_TOKEN
+- PASS — redacts SUPABASE_SERVICE_KEY
+- PASS — redacts PLANETSCALE_SERVICE_TOKEN
+- PASS — redacts DATABASE_PASSWORD
+- PASS — redacts REDIS_PASSWORD
+- PASS — redacts MYSQL_PWD
+- PASS — redacts PGPASSWORD
+- PASS — redacts SECRET_KEY_BASE
+- PASS — redacts SESSION_SECRET
+- PASS — redacts JWT_SECRET
+- PASS — redacts API_KEY
+- PASS — redacts ACCESS_KEY
+- PASS — redacts PRIVATE_KEY
+- PASS — redacts CLIENT_SECRET
+- PASS — redacts WEBHOOK_SECRET
+- PASS — redacts SIGNING_SECRET
+- PASS — redacts RAZORPAY_KEY_SECRET
+- PASS — redacts PAYU_MERCHANT_KEY
+- PASS — redacts PHONEPE_SALT_KEY
+- PASS — redacts NEW_RELIC_LICENSE_KEY
+- PASS — redacts DATABRICKS_TOKEN
+- PASS — redacts SNOWFLAKE_PASSWORD
+- PASS — redacts OKTA_API_TOKEN
+- PASS — redacts AUTH0_CLIENT_SECRET
+- PASS — redacts url password with @
+- PASS — redacts quoted json password
+- PASS — redacts quoted phrase
 - PASS — redaction counts are tracked by kind
 - PASS — authorization header value is fully masked (no dangling scheme)
 - PASS — benign text is preserved
@@ -222,6 +268,23 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 - PASS — does not expose arbitrary or traversal paths
 - PASS — rejects forged Host headers (DNS rebinding)
 - PASS — sets hardening headers
+- PASS — env-style secret names are masked
+- PASS — url userinfo keeps the host when the password contains @
+- PASS — quoted and JSON secret values are masked, including phrases
+- PASS — card detector ignores order ids and still masks a Visa test number
+- PASS — detector catalog has a positive and a negative sample
+- PASS — IPv6 and MAC redact, and the opt-out keeps them
+- PASS — hidden characters are escaped and absent as raw code points
+- PASS — keyword entropy masks a high-entropy token and leaves ordinary words
+- PASS — redaction stays linear on a 1 MB input
+- PASS — opt-in time formats, and the default stays strict
+- PASS — OTLP metrics, spans, gzip, TSV and nginx lines load
+- PASS — unknown JSON says what it saw
+- PASS — one million JSONL lines keep a fixed window
+- PASS — forged digest is intact-but-unsigned and fails when a signature is required
+- PASS — output refuses a non-empty directory unless --force, and POSIX modes are private
+- PASS — assume-offset is recorded under unknowns
+- PASS — truncated input is an evidence gap and the process can still finish
 - PASS — security and quality workflows exist
 - PASS — ci.yml: actions are pinned to a full commit or exact image version
 - PASS — ci.yml: declares permissions, avoids risky triggers and does not keep git credentials

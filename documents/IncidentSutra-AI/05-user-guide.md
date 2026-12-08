@@ -64,7 +64,7 @@ Exit code 2 means a changed report or changed source files. The digest catches a
 npx incidentsutra redact --input ./export
 ```
 
-Counts only. Then read the HTML yourself for names, addresses, IPv6 and unprefixed secrets, which are **not** masked.
+Counts only. Then read the HTML yourself for names, addresses and unprefixed secrets, which are **not** masked.
 
 ## 7. Write the postmortem
 
@@ -98,13 +98,35 @@ Loopback only, GET only. Do not expose it.
 
 | Symptom | Cause and fix |
 |---|---|
-| `Timestamp must be RFC3339 with explicit Z or +/-HH:MM timezone` | Add an offset to the record. The tool never guesses a zone |
+| `Timestamp must be RFC3339...` or a suggested flag | The default is strict. Retry with the flag the error names (`--allow-space-time`, `--time-format`, `--assume-offset`) |
 | `Invalid calendar date` | The date does not exist (for example Feb 30). Fix the source |
-| `Input too large` | Split the file under 2 MB |
-| `Event limit exceeded (5000)` | Narrow the time window |
+| Report says `truncated_input` | The file or the event count passed the cap. Raise `--max-bytes` or `--max-events`, or export a smaller window. Exit code stays 0 |
+| `Output directory is not empty` | Pass `--force` or pick a new directory |
 | Many `invalid_records` gaps | Open `ingestion-errors.json` |
 | `Refusing to overwrite existing skill` | Skills are already installed; delete the old copy first if you want to replace it |
 | Symlink input rejected | Copy real files into a plain folder |
+
+## Large incidents
+
+A file bigger than `--max-bytes` (default 2 MB) or a stream longer than `--max-events` (default 5,000) does not abort the run. The first records are kept, the rest are counted, and the report includes a `truncated_input` gap. JSONL is read line by line so a million-line file does not have to sit in memory as a million events. A single JSON array is parsed as one document, so prefer JSONL for large exports. Raise the caps only as far as the machine can hold: `--max-bytes` stops at 512 MB and `--max-events` at 1,000,000.
+
+## Supported inputs
+
+```bash
+# OTLP logs, metrics or spans saved from a collector
+npx incidentsutra analyze --input otlp.json --out report
+
+# nginx combined log
+npx incidentsutra analyze --input access.log --out report
+
+# syslog lines have no year; the year is an assumption
+npx incidentsutra analyze --input syslog.log --time-format syslog --assume-year 2026 --out report
+
+# gzip is read through, then parsed as the inner extension
+npx incidentsutra analyze --input events.json.gz --out report
+```
+
+CSV separators are sniffed from the header (comma, semicolon, tab, or `|`). A UTF-8 BOM is ignored. Docker JSON log lines (`{"log":"...","time":"..."}`) are accepted in `.log` and `.txt` files. Text that matches none of these is skipped and named in the report.
 
 ## Do and do not
 

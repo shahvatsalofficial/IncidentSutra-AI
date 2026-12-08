@@ -2,7 +2,9 @@
 import {promises as fs} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {loadEvents, redact, newRedactionStats, sha256} from '../core/ingest.mjs';
+import {loadEvents, redact, newRedactionStats, MAX_EVENTS, MAX_FILE_BYTES} from '../core/ingest.mjs';
+import {prepareOut, writePrivate} from '../core/output.mjs';
+import {signDetached, verifyDetached} from '../core/signature.mjs';
 import {analyzeIncident, toMarkdown, toHTML, toPostmortem, toHypothesisRegister, verifyReport, verifySources, compareReports} from '../core/analyze.mjs';
 import {runBenchmark} from '../core/benchmark.mjs';
 import {runAudit} from '../core/audit.mjs';
@@ -22,8 +24,9 @@ function usage() {
 
 Usage:
   incidentsutra doctor
-  incidentsutra analyze --input <file-or-folder> --out <directory> [--window-minutes 15] [--synthetic]
-  incidentsutra verify --report <incident-report.json> [--input <original-telemetry>]
+  incidentsutra analyze --input <file-or-folder> --out <directory> [--window-minutes 15] [--synthetic] [--max-events N] [--max-bytes N] [--time-format epoch-s|epoch-ms|epoch-ns|apache|syslog] [--allow-space-time] [--assume-offset ±HH:MM] [--assume-year YYYY] [--keep-network-ids] [--force] [--umask-ok]
+  incidentsutra verify --report <incident-report.json> [--input <original-telemetry>] [--key <public.pem>] [--signature <file>] [--require-signature]
+  incidentsutra sign --report <incident-report.json> --key <private.pem>
   incidentsutra compare --baseline <report.json> --candidate <report.json>
   incidentsutra redact --input <file-or-folder>          preview what would be masked (prints counts only)
   incidentsutra audit [--out <directory>]                run the automated self-audit (writes JSON, MD, HTML)
@@ -38,7 +41,28 @@ Offline and read-only: no network, no command execution, no production access.`)
 }
 const json = async file => JSON.parse(await fs.readFile(path.resolve(file), 'utf8'));
 const contained = (root, target) => { const r = path.relative(root, target); return !r.startsWith('..') && !path.isAbsolute(r); };
-const write = async (dir, name, content) => { await fs.writeFile(path.join(dir, name), content); return {file: name, sha256: sha256(content), bytes: Buffer.byteLength(content)}; };
+function intOpt(key, dflt, min, max) {
+  const n = Number(value(key, String(dflt)));
+  if (!Number.isInteger(n) || n < min || n > max) throw new Error(`${key} must be an integer from ${min} to ${max}`);
+  return n;
+}
+function timeOpts() {
+  const time = {formats: ['rfc3339']};
+  const tf = value('--time-format');
+  if (tf) {
+    if (!['epoch-s', 'epoch-ms', 'epoch-ns', 'apache', 'syslog'].includes(tf)) throw new Error('--time-format must be epoch-s, epoch-ms, epoch-ns, apache, or syslog');
+    time.formats.push(tf);
+  }
+  if (flag('--allow-space-time')) time.allowSpace = true;
+  const off = value('--assume-offset');
+  if (off) {
+    if (!/^[+-]\d{2}:\d{2}$/.test(off)) throw new Error('--assume-offset must be ±HH:MM');
+    time.assumeOffset = off;
+  }
+  const year = value('--assume-year');
+  if (year) time.assumeYear = Number(year);
+  return time;
+}
 
 async function installSkills(host, project) {
   if (!host || !Object.hasOwn(HOSTS, host)) throw new Error('Unsupported host. Choose ' + Object.keys(HOSTS).join(', '));
@@ -64,8 +88,8 @@ async function main() {
   if (command === 'doctor') {
     return console.log(JSON.stringify({
       name: TOOL.name, version: TOOL.version, ruleVersion: TOOL.ruleVersion, runtime: process.version, offline: true, aiApiKeyRequired: false, platform: process.platform,
-      capabilities: ['json/jsonl/csv and OTLP log JSON importer', 'strict RFC3339 + nanosecond-preserving UTC timeline', 'competing hypotheses with contradictions', 'read-only diagnostics catalogue (never executed)', 'MD, HTML, JSON and postmortem reports', 'report verification and source re-hash', 'redaction preview', 'automated self-audit', '26-case synthetic benchmark', 'read-only loopback API', '20 project-local Agent Skills'],
-      notImplemented: ['live observability connectors', 'LLM inference', 'production remediation', 'multi-tenant server', 'signed provenance', 'verified native activation in every IDE']
+      capabilities: ['json/jsonl/csv/log and OTLP logs, metrics and spans', 'strict RFC3339 plus opt-in epoch, Apache and syslog time', 'competing hypotheses with contradictions', 'read-only diagnostics catalogue (never executed)', 'MD, HTML, JSON and postmortem reports', 'report digest verification, source re-hash, optional Ed25519 detached signature', 'redaction preview', 'automated self-audit', '26-case synthetic benchmark', 'read-only loopback API', '20 project-local Agent Skills'],
+      notImplemented: ['live observability connectors', 'LLM inference', 'production remediation', 'multi-tenant server', 'Sigstore keyless signing', 'verified native activation in every IDE']
     }, null, 2));
   }
   if (command === 'analyze') {
@@ -73,26 +97,60 @@ async function main() {
     if (!input || !out) throw new Error('--input and --out are required');
     const wm = Number(value('--window-minutes', '15'));
     if (!Number.isFinite(wm)) throw new Error('--window-minutes must be a number');
-    const data = await loadEvents(input), report = analyzeIncident(data, {windowMinutes: wm, synthetic: flag('--synthetic')});
-    const output = path.resolve(out); await fs.mkdir(output, {recursive: true});
+    const data = await loadEvents(input, {
+      maxEvents: intOpt('--max-events', MAX_EVENTS, 1, 1_000_000),
+      maxBytes: intOpt('--max-bytes', MAX_FILE_BYTES, 1, 512_000_000),
+      time: timeOpts(),
+      keepNetworkIds: flag('--keep-network-ids')
+    });
+    const report = analyzeIncident(data, {windowMinutes: wm, synthetic: flag('--synthetic')});
+    const output = await prepareOut(path.resolve(out), {force: flag('--force')});
+    const umaskOk = flag('--umask-ok');
+    const write = (name, content) => writePrivate(output, name, content, {umaskOk});
     const outputs = [];
-    outputs.push(await write(output, 'incident-report.json', JSON.stringify(report, null, 2) + '\n'));
-    outputs.push(await write(output, 'incident-report.md', toMarkdown(report)));
-    outputs.push(await write(output, 'incident-report.html', toHTML(report)));
-    outputs.push(await write(output, 'normalized-events.jsonl', report.events.map(e => JSON.stringify(e)).join('\n') + '\n'));
-    outputs.push(await write(output, 'incident-timeline.json', JSON.stringify(report.timeline, null, 2) + '\n'));
-    outputs.push(await write(output, 'hypothesis-register.md', toHypothesisRegister(report)));
-    outputs.push(await write(output, 'postmortem-draft.md', toPostmortem(report)));
-    if (report.ingestionErrors.length || report.skippedInputs.length || report.duplicatesDropped.length) outputs.push(await write(output, 'ingestion-errors.json', JSON.stringify({rejected: report.ingestionErrors, skipped: report.skippedInputs, duplicatesDropped: report.duplicatesDropped}, null, 2) + '\n'));
-    await write(output, 'provenance.json', JSON.stringify({schema: 'incidentsutra.provenance.v1', reportId: report.reportId, tool: report.tool, inputs: report.sources, outputs, notice: 'SHA-256 hashes detect accidental change. They are not a signature, attestation or chain of custody.'}, null, 2) + '\n');
-    console.log(JSON.stringify({out: output, reportId: report.reportId, ...report.summary, hypotheses: report.hypotheses.length, contradictions: report.contradictions.length, gaps: report.gaps.map(g => g.kind), redactions: report.privacy.redactions, decision: report.decision.status}, null, 2));
+    outputs.push(await write('incident-report.json', JSON.stringify(report, null, 2) + '\n'));
+    outputs.push(await write('incident-report.md', toMarkdown(report)));
+    outputs.push(await write('incident-report.html', toHTML(report)));
+    outputs.push(await write('normalized-events.jsonl', report.events.map(e => JSON.stringify(e)).join('\n') + '\n'));
+    outputs.push(await write('incident-timeline.json', JSON.stringify(report.timeline, null, 2) + '\n'));
+    outputs.push(await write('hypothesis-register.md', toHypothesisRegister(report)));
+    outputs.push(await write('postmortem-draft.md', toPostmortem(report)));
+    if (report.ingestionErrors.length || report.skippedInputs.length || report.duplicatesDropped.length || data.partial) outputs.push(await write('ingestion-errors.json', JSON.stringify({rejected: report.ingestionErrors, skipped: report.skippedInputs, duplicatesDropped: report.duplicatesDropped, partial: data.partial, dropped: data.dropped}, null, 2) + '\n'));
+    outputs.push(await write('provenance.json', JSON.stringify({schema: 'incidentsutra.provenance.v1', reportId: report.reportId, tool: report.tool, inputs: report.sources, outputs, notice: 'SHA-256 hashes detect accidental change. They are not a signature, attestation or chain of custody.'}, null, 2) + '\n'));
+    if (data.partial) console.error(`IncidentSutra warning: input truncated. recordsNotIngested=${data.dropped.events} unreadBytes=${data.dropped.bytes}. Report is partial.`);
+    console.log(JSON.stringify({out: output, files: outputs.map(o => o.file), partial: data.partial, reportId: report.reportId, ...report.summary, hypotheses: report.hypotheses.length, contradictions: report.contradictions.length, gaps: report.gaps.map(g => g.kind), redactions: report.privacy.redactions, decision: report.decision.status}, null, 2));
     return;
   }
   if (command === 'verify') {
     const rp = value('--report'); if (!rp) throw new Error('--report is required');
-    const report = await json(rp), result = verifyReport(report);
+    const reportPath = path.resolve(rp);
+    const reportBytes = await fs.readFile(reportPath);
+    const report = JSON.parse(reportBytes.toString('utf8'));
+    const result = verifyReport(report);
+    const key = value('--key');
+    if (key || flag('--require-signature')) {
+      const sigPath = value('--signature', reportPath + '.sig');
+      let sig = '';
+      try { sig = await fs.readFile(sigPath, 'utf8'); } catch { sig = ''; }
+      let publicPem = '';
+      try { if (key) publicPem = await fs.readFile(key, 'utf8'); } catch { publicPem = ''; }
+      if (publicPem && sig && verifyDetached(reportBytes, sig, publicPem)) result.integrity = 'signed';
+      if (flag('--require-signature') && result.integrity !== 'signed') {
+        result.ok = false;
+        result.issues.push('Signature required. A matching digest is intact-but-unsigned and is not authentic.');
+      }
+    }
     if (result.ok && value('--input')) { const s = await verifySources(report, value('--input')); result.sources = s; if (!s.ok) { result.ok = false; result.issues.push(...s.issues); } }
     console.log(JSON.stringify(result, null, 2)); if (!result.ok) process.exitCode = 2; return;
+  }
+  if (command === 'sign') {
+    const rp = value('--report'), key = value('--key');
+    if (!rp || !key) throw new Error('--report and --key are required');
+    const reportPath = path.resolve(rp);
+    const sig = signDetached(await fs.readFile(reportPath), await fs.readFile(path.resolve(key)));
+    const written = await writePrivate(path.dirname(reportPath), path.basename(reportPath) + '.sig', sig + '\n');
+    console.log(JSON.stringify({signature: path.join(path.dirname(reportPath), written.file), integrity: 'signed', note: 'Detached Ed25519 over the exact report bytes. Not Sigstore and not a chain of custody.'}, null, 2));
+    return;
   }
   if (command === 'compare') {
     const base = value('--baseline'), cand = value('--candidate'); if (!base || !cand) throw new Error('--baseline and --candidate are required');
@@ -108,17 +166,18 @@ async function main() {
   }
   if (command === 'benchmark') {
     const b = runBenchmark(), out = value('--out');
-    if (out) { const d = path.resolve(out); await fs.mkdir(d, {recursive: true}); await fs.writeFile(path.join(d, 'benchmark.json'), JSON.stringify(b, null, 2) + '\n'); }
+    if (out) { const d = await prepareOut(path.resolve(out), {force: flag('--force')}); await writePrivate(d, 'benchmark.json', JSON.stringify(b, null, 2) + '\n', {umaskOk: flag('--umask-ok')}); }
     console.log(JSON.stringify({cases: b.cases, casesPassed: b.casesPassed, expectations: b.expectations, expectationsPassed: b.expectationsPassed, labelProvenance: b.labelProvenance, failed: b.results.filter(r => !r.pass).map(r => r.id)}, null, 2));
     if (b.casesPassed !== b.cases) process.exitCode = 2; return;
   }
   if (command === 'audit') {
     const a = await runAudit({root: ROOT}), out = value('--out');
     if (out) {
-      const d = path.resolve(out); await fs.mkdir(d, {recursive: true});
-      await fs.writeFile(path.join(d, 'audit-report.json'), JSON.stringify(a, null, 2) + '\n');
-      await fs.writeFile(path.join(d, 'audit-report.md'), auditToMarkdown(a));
-      await fs.writeFile(path.join(d, 'audit-report.html'), auditToHTML(a));
+      const d = await prepareOut(path.resolve(out), {force: flag('--force')});
+      const umaskOk = flag('--umask-ok');
+      await writePrivate(d, 'audit-report.json', JSON.stringify(a, null, 2) + '\n', {umaskOk});
+      await writePrivate(d, 'audit-report.md', auditToMarkdown(a), {umaskOk});
+      await writePrivate(d, 'audit-report.html', auditToHTML(a), {umaskOk});
     }
     console.log(JSON.stringify({verdict: a.verdict, ...a.counts, failed: a.checks.filter(c => c.status === 'fail').map(c => `${c.id}: ${c.detail}`), out: out ? path.resolve(out) : null}, null, 2));
     if (a.verdict === 'FAIL') process.exitCode = 2; return;

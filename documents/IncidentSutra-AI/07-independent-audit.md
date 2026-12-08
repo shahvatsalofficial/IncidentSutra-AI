@@ -75,7 +75,7 @@ See [test-results.md](test-results.md): machine-written results from `npm run te
 - Native skill discovery and activation in Claude Code, Cursor, Codex, Gemini CLI and Copilot.
 - Redaction false-negative rate on real data. Only a synthetic corpus was used.
 - Hypothesis usefulness to responders (no user study).
-- Performance beyond the 5,000-event cap.
+- Performance once `--max-events` is raised far above the default 5,000. The default path keeps the first 5,000 and counts the rest.
 - Third-party penetration test or code audit.
 
 ## 8. Residual risks

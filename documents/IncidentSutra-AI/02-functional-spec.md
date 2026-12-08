@@ -22,7 +22,7 @@ On-call SREs, incident commanders, release engineers, support escalation, studen
 
 JSON (array, `{events}`, `{records}` or OTLP `resourceLogs`), JSONL/NDJSON and CSV. Required: `timestamp` (or `time`, `timeISO`, OTLP `timeUnixNano`). Recognised fields: `type`/`eventType`/`eventName`, `service`/`serviceName`, `severity`/`severityText`, `message`/`body`, `traceId`, `spanId`, `deploymentId`/`releaseId`, `environment`, `value`/`metricValue`, `attributes`. Unknown scalar columns become `dimensions`.
 
-Limits: 2 MB per file, 5,000 events, 100 files, nesting depth 8, 80 keys per object. Symlinks are never followed. Unsupported file types are skipped and reported.
+Defaults: 2 MB read per file and 5,000 events kept. Past either cap the run stays up, marks the report partial, and counts what it dropped. `--max-bytes` and `--max-events` raise the caps. 100 files, nesting depth 8, 80 keys per object. Symlinks are never followed. Unsupported file types are skipped and reported.
 
 Time rules: RFC3339 with `Z` or `±HH:MM` only. Invalid calendar dates, hour 24, second 60 and offsets beyond 23:59 are rejected per record. Event time wins over collector observed time; observed-only events carry a warning. OTLP `timeUnixNano` of `0` means unset. Sub-millisecond precision is kept in `timestampNs`.
 

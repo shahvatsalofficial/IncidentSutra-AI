@@ -6,7 +6,7 @@ export const TOOL = Object.freeze({
   name: 'IncidentSutra AI',
   cli: 'incidentsutra',
   version: pkg.version,
-  ruleVersion: '2026.11-r2',
+  ruleVersion: '2026.12-r3',
   creator: 'Vatsal Shah',
   license: 'Apache-2.0',
   homepage: 'https://github.com/shahvatsalofficial/IncidentSutra-AI'

@@ -10,7 +10,9 @@
 
 **Why is confidence never a percentage?** No calibrated scoring exists. Inventing a number would be false precision.
 
-**What file formats?** JSON, JSONL, NDJSON, CSV and OTLP log JSON.
+**What file formats?** JSON, JSONL, NDJSON, CSV (comma, semicolon, tab, or pipe), gzip, nginx combined logs, Docker JSON logs, and OTLP logs, metrics and spans.
+
+**Why was my value masked?** It matched a secret keyword, a known provider prefix, URL userinfo, an issuer-valid card number, or a high-entropy token next to a keyword. Names and street addresses are not masked. An order id that fails the issuer check stays visible.
 
 ## Trust
 

@@ -4,9 +4,10 @@ Shared working memory for all tools. Keep it short and current. Newest entry fir
 
 ## Current state
 
-- Latest release: `incidentsutra@0.2.4` on npm (signed provenance) and GitHub release `v0.2.4`.
+- This commit is `0.3.0` (trust and correctness, one release for the eleven Open Contribution fixes, plus the Drive brand mark on the README and the site). npm publish happens when tag `v0.3.0` is pushed after the release pull request merges.
+- Previous published release until that tag workflow finishes: `incidentsutra@0.2.4`.
 - Website: https://shahvatsalofficial.github.io/IncidentSutra-AI/ deployed from `main` by `pages.yml`.
-- Unreleased on `main`: nothing listed after 0.2.4.
+- Local `npm test` during `release:prepare`: 297 pass, 0 fail. Audit on Windows: `PASS_WITH_NOTES` (19 pass, 1 skipped: symlink creation is forbidden on this host).
 
 ## Open
 
@@ -22,6 +23,7 @@ Real production telemetry, native skill activation in any tool, redaction false-
 
 ## Log
 
+- 2026-12-08: prepared 0.3.0. One version for env-style secrets, URL userinfo, quoted values, card false positives, token catalog, partial reads, unsigned-vs-signed verify, opt-in time formats, OTLP metrics and spans, hidden characters, and private output modes. README and Pages use the Google Drive brand mark. OpenSSF Gold is not claimed. Sigstore keyless signing is not implemented.
 - 2026-12-03: released 0.2.4 through a release pull request (scanner fixes, security and quality automation, logo, repo-hygiene).
 - 2026-12-03: pull request 2 (scanner findings) merged. `main` protected: pull request and 16 checks required, admins included, no force push or deletion; macOS is not required. Open scanner items are OpenSSF Scorecard only. Not released to npm.
 - 2026-12-03: repository settings enabled: secret scanning, push protection, Dependabot alerts and security updates, private vulnerability reporting. Pull request 1 passed all 18 checks and was merged into main with the owner approval. Not released to npm.

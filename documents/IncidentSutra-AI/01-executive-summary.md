@@ -48,7 +48,7 @@ IncidentSutra AI is a command-line tool and a set of 20 agent skills. You give i
 
 ## Status and limits
 
-Shipped: file-based analysis, reports, verification, audit, benchmark, loopback API, skill installer. Planned: live connectors (Prometheus, Loki, Grafana, Sentry, OTel), calibrated scoring, team server, signed provenance, verified IDE activation. It is not a production incident controller and not an automatic root-cause engine.
+Shipped: file-based analysis, reports, digest verification, optional Ed25519 detached signatures, audit, benchmark, loopback API, skill installer. Planned: live connectors (Prometheus, Loki, Grafana, Sentry, OTel), calibrated scoring, team server, Sigstore keyless signing, verified IDE activation. It is not a production incident controller and not an automatic root-cause engine.
 
 ## Decision guidance
 
