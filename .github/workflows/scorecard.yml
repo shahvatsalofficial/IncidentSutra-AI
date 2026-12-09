@@ -24,6 +24,6 @@ jobs:
           results_format: sarif
           # Public repo: publish the score so the OpenSSF API can show it. This does not claim a Gold badge.
           publish_results: true
-      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4
+      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: scorecard.sarif
