@@ -2,16 +2,16 @@
   "schema": "incidentsutra.test-evidence/v1",
   "command": "node --test",
   "exitCode": 0,
-  "total": 297,
-  "pass": 297,
+  "total": 309,
+  "pass": 309,
   "fail": 0,
   "skipped": 0,
-  "durationMs": 47796,
+  "durationMs": 163094,
   "environment": {
     "node": "v24.15.0",
     "platform": "win32",
     "arch": "x64",
-    "commit": "61a52fa"
+    "commit": "c2b65c7"
   },
   "skippedReason": "Two symlink tests return early when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.",
   "cases": [
@@ -696,6 +696,54 @@
       "status": "pass"
     },
     {
+      "name": "twelve stack commands are syntax-checked templates",
+      "status": "pass"
+    },
+    {
+      "name": "readiness is a checklist fraction",
+      "status": "pass"
+    },
+    {
+      "name": "ledger is a hash chain and never confirms a cause",
+      "status": "pass"
+    },
+    {
+      "name": "real corpus is synthetic, scored, and unsigned by a reviewer",
+      "status": "pass"
+    },
+    {
+      "name": "redaction policy, pseudonym and share-safe copy",
+      "status": "pass"
+    },
+    {
+      "name": "clock bounds only when pairs exist",
+      "status": "pass"
+    },
+    {
+      "name": "blast radius, alert grouping and burn rate",
+      "status": "pass"
+    },
+    {
+      "name": "exports keep owners as TODO and comparison HTML is escaped",
+      "status": "pass"
+    },
+    {
+      "name": "explain, triage, suggestions, completion, skills and token mode",
+      "status": "pass"
+    },
+    {
+      "name": "connectors stay dry-run and refuse private targets",
+      "status": "pass"
+    },
+    {
+      "name": "local API pages, limits and logs without payloads",
+      "status": "pass"
+    },
+    {
+      "name": "CLI surface for triage, ledger, corpus, skills and connect",
+      "status": "pass"
+    },
+    {
       "name": "redacts bearer token",
       "status": "pass"
     },
@@ -984,7 +1032,7 @@
       "status": "pass"
     },
     {
-      "name": "product code never spawns processes, opens outbound sockets or evaluates dynamic code",
+      "name": "product code never spawns processes or evaluates dynamic code; HTTP stays in the server and the opt-in connector",
       "status": "pass"
     },
     {

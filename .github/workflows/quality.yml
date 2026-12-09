@@ -38,6 +38,7 @@ jobs:
       - run: find packages scripts tests site -name '*.mjs' -print0 -o -name '*.js' -print0 | xargs -0 -n1 node --check
       - run: npm run check:skills
       - run: npm run check:docs
+      - run: node scripts/sbom.mjs --check
   package:
     name: Install the packed package
     runs-on: ubuntu-latest

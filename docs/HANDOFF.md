@@ -4,10 +4,10 @@ Shared working memory for all tools. Keep it short and current. Newest entry fir
 
 ## Current state
 
-- This commit is `0.3.0` (trust and correctness, one release for the eleven Open Contribution fixes, plus the Drive brand mark on the README and the site). npm publish happens when tag `v0.3.0` is pushed after the release pull request merges.
-- Previous published release until that tag workflow finishes: `incidentsutra@0.2.4`.
+- This branch is `release/0.4.0` (unique features for Open Contribution epic `14yh2xk1v38`). npm publish happens when tag `v0.4.0` is pushed after the release pull request merges.
+- Previous published release: `incidentsutra@0.3.0` (tag `v0.3.0`, commit `c2b65c7`).
 - Website: https://shahvatsalofficial.github.io/IncidentSutra-AI/ deployed from `main` by `pages.yml`.
-- Local `npm test` during `release:prepare`: 297 pass, 0 fail. Audit on Windows: `PASS_WITH_NOTES` (19 pass, 1 skipped: symlink creation is forbidden on this host).
+- Honest human gates still open after this release: usability study n=0 (`14yh2xk1v51`), independent reviewer sign-off on the real corpus, native IDE activation, independent security review of `packages/connectors`. Do not mark those ClickUp tasks merged.
 
 ## Open
 
@@ -15,22 +15,18 @@ Shared working memory for all tools. Keep it short and current. Newest entry fir
 |---|---|---|
 | Revoke the GitHub token that was pasted into a chat | owner | it was not stored in this repository |
 | Test native skill discovery in Claude Code, Cursor, Antigravity | anyone | record evidence in `compatibility-matrix.json` |
-| Live connectors, calibrated scoring, team server | not started | see `ROADMAP.md` |
+| Usability study (5 on-call + 3 security) | owner | protocol in `documents/IncidentSutra-AI/16-study-protocol.md`; results n=0 |
+| Independent reviewer for `benchmark --corpus real` | external | `reviewerSignOff` stays null |
+| Independent security review of connectors | external | T12 residual risk |
 
 ## Not verified
 
-Real production telemetry, native skill activation in any tool, redaction false-negative rate on real data, independent third-party audit, real-phone visual check of the website.
+- Native skill activation in each IDE
+- Sigstore keyless signing (documented as external; not in the tool)
+- Production endpoints for `connect --execute` (mock only)
+- OpenSSF Gold (Scorecard publishes results; Gold is not claimed)
 
 ## Log
 
-- 2026-12-08: prepared 0.3.0. One version for env-style secrets, URL userinfo, quoted values, card false positives, token catalog, partial reads, unsigned-vs-signed verify, opt-in time formats, OTLP metrics and spans, hidden characters, and private output modes. README and Pages use the Google Drive brand mark. OpenSSF Gold is not claimed. Sigstore keyless signing is not implemented.
-- 2026-12-03: released 0.2.4 through a release pull request (scanner fixes, security and quality automation, logo, repo-hygiene).
-- 2026-12-03: pull request 2 (scanner findings) merged. `main` protected: pull request and 16 checks required, admins included, no force push or deletion; macOS is not required. Open scanner items are OpenSSF Scorecard only. Not released to npm.
-- 2026-12-03: repository settings enabled: secret scanning, push protection, Dependabot alerts and security updates, private vulnerability reporting. Pull request 1 passed all 18 checks and was merged into main with the owner approval. Not released to npm.
-- 2026-12-03: branch `ci/security-quality`: security and quality workflows, pinned actions. Local coverage measured 98.9% lines, 88.4% branches, 96.5% functions.
-- 2026-12-01: logo on the README and the site. Repo-hygiene skill and rules for Claude Code, Cursor, Antigravity, and Kiro. Scratch files are deleted before a session ends.
-- 2026-12-01: released 0.2.3 (shared agent context, release script, antigravity host).
-- 2026-12-01: Knowledge base is the parent folder `../steering/`. It is gitignored and is not stored in ClickUp. `docs/KNOWLEDGE.md` was removed (owner approved the commit in release 0.2.3).
-- 2026-12-01: one shared `AGENTS.md`, this file, `docs/RELEASE.md`, `release:prepare` script, `antigravity` skill host.
-- 2026-11-26: released 0.2.2 (documentation website, light-theme reports).
-- 2026-11-16: released 0.2.1. 2026-11-15: first public release 0.2.0.
+- 2026-12-10: `release/0.4.0` prepared. Fifteen unique-feature tasks in one release. Study protocol shipped with n=0. Cursor.
+- 2026-12-08: 0.3.0 released. PR 5 `c2b65c7`. npm 0.3.0. ClickUp `14yh2xk1v36` and 11 subtasks merged.

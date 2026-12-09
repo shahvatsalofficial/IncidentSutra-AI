@@ -54,6 +54,7 @@ function main() {
   for (const f of ['incident-report.html', 'incident-report.json', 'incident-report.md', 'postmortem-draft.md']) fs.copyFileSync(path.join(root, 'examples/reports/demo', f), path.join(root, DOCS, 'evidence/samples', f));
   run('packages/cli/index.mjs', 'benchmark', '--out', `${DOCS}/evidence`, '--force');
   run('packages/cli/index.mjs', 'audit', '--out', `${DOCS}/evidence/audit`, '--force');
+  run('scripts/sbom.mjs');
   run('scripts/build-docs.mjs');
   run('scripts/report-tests.mjs');
   const pass = JSON.parse(read(`${DOCS}/evidence/test-results.json`)).pass;

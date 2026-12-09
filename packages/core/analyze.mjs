@@ -1,5 +1,6 @@
 import {sha256, loadEvents} from './ingest.mjs';
 import {TOOL, REPORT_SCHEMA, LEGACY_REPORT_SCHEMAS} from './meta.mjs';
+import {assessClock} from './clock.mjs';
 export {toMarkdown, toHTML, toPostmortem, toHypothesisRegister} from '../reporter/index.mjs';
 
 const has = (e, terms) => terms.some(t => e.type.includes(t) || e.severity.includes(t));
@@ -47,11 +48,13 @@ const DIAG = {
 };
 const diag = (hid, key) => DIAG[key].map((d, i) => ({id: `${hid}_chk${i + 1}`, class: 'read-only', executed: false, rollback: 'not applicable (read-only)', ...d}));
 
+const RULE_IDS = {'temporal-correlation': 'R-CHG-001', 'dependency-failure': 'R-DEP-001', 'resource-saturation': 'R-SAT-001', 'datastore-issue': 'R-DS-001', 'latent-defect': 'R-LAT-001', 'alternative-explanation': 'R-ALT-001', 'insufficient-evidence': 'R-UNK-001'};
+
 function hypo({kind, family, title, service, reason, mustBeTrue, supporting, contradicting, disconfirming, gaps, diagKey, seed, contradictions = []}) {
   const id = 'hyp_' + sha256(`${kind}:${service}:${seed ?? ''}`).slice(0, 12);
   const diagnostics = diag(id, diagKey);
   return {
-    id, title, kind, family, status: 'unconfirmed', confidence: 'undetermined', reviewStatus: 'pending_human_review',
+    id, ruleId: RULE_IDS[kind] ?? 'R-UNK-001', title, kind, family, status: 'unconfirmed', confidence: 'undetermined', reviewStatus: 'pending_human_review',
     reason, mustBeTrue, affectedScope: {services: [service]},
     supportingEventIds: uniq(supporting), contradictingEventIds: uniq(contradicting), contradictions,
     disconfirmingObservations: disconfirming, knownGaps: gaps,
@@ -81,6 +84,7 @@ function alertStorms(issues, windowMs = 5 * 60_000, min = 5) {
 export function analyzeIncident(data, opts = {}) {
   const events = data.events ?? [];
   if (!Array.isArray(events) || !events.length) throw new Error('At least one event is required');
+  const clock = assessClock(events);
   const windowMinutes = Number.isFinite(opts.windowMinutes) ? opts.windowMinutes : 15;
   if (windowMinutes < 1 || windowMinutes > 120) throw new Error('windowMinutes must be 1..120');
   const win = windowMinutes * 60_000;
@@ -173,7 +177,7 @@ export function analyzeIncident(data, opts = {}) {
   if (!events.some(e => e.traceId)) gaps.push({kind: 'missing_traces', status: 'unknown', message: 'No trace identifiers were supplied; cross-service trace linkage was not checked.'});
   if (!deployments.length) gaps.push({kind: 'missing_changes', status: 'unknown', message: 'No deployment or change records were supplied; change correlation was not assessed.'});
   if (data.ingestionErrors?.length) gaps.push({kind: 'invalid_records', status: 'unknown', message: `${data.ingestionErrors.length} records were rejected; evidence may be incomplete.`});
-  if (data.quality?.mixedOffsets) gaps.push({kind: 'mixed_time_offsets', status: 'unknown', message: 'Sources use different UTC offsets; all were converted to UTC, but clock skew between sources was not measured.'});
+  if (data.quality?.mixedOffsets) gaps.push({kind: 'mixed_time_offsets', status: 'unknown', message: clock.assessed ? 'Sources use different UTC offsets. Pairwise estimated bounds are in quality.clock. They are not a clock correction.' : 'Sources use different UTC offsets; all were converted to UTC, but clock skew between sources was not measured.'});
   if (data.skipped?.length) gaps.push({kind: 'skipped_inputs', status: 'unknown', message: `${data.skipped.length} input file(s) were skipped (symlinks, unrecognized text, or unsupported types).`});
   if (data.partial || data.quality?.partial) gaps.push({kind: 'truncated_input', status: 'unknown', message: `Input was truncated. ${data.dropped?.events ?? data.quality?.dropped?.events ?? 0} records past the event cap and ${data.dropped?.bytes ?? data.quality?.dropped?.bytes ?? 0} unread bytes were not ingested. Raise --max-events or --max-bytes, or narrow the export.`});
   if (data.quality?.assumptions?.length) gaps.push({kind: 'time_assumption', status: 'unknown', message: `Time assumptions, not source facts: ${data.quality.assumptions.join(' | ')}`});
@@ -196,7 +200,7 @@ export function analyzeIncident(data, opts = {}) {
       notRun: ['production diagnostics', 'production mutations', 'trace joins', 'baseline comparison against historical windows', 'calibrated confidence scoring']
     },
     ingestionErrors: data.ingestionErrors ?? [], skippedInputs: data.skipped ?? [], duplicatesDropped: data.duplicates ?? [],
-    quality: data.quality ?? {utcOffsets: {}, timePrecisions: {}, mixedOffsets: false, clockSkew: 'unassessed', note: 'No loader quality data.'},
+    quality: clock.assessed ? {...(data.quality ?? {utcOffsets: {}, timePrecisions: {}, mixedOffsets: false, note: 'No loader quality data.'}), clockSkew: 'estimated bounds', clock: {trust: clock.trust, pairs: clock.pairs, suspect: clock.suspect, samples: clock.samples, note: clock.note}} : (data.quality ?? {utcOffsets: {}, timePrecisions: {}, mixedOffsets: false, clockSkew: 'unassessed', note: 'No loader quality data.'}),
     privacy: {redactions: data.redaction?.count ?? 0, byKind: data.redaction?.byKind ?? {}, policy: 'best-effort masking; not a DLP guarantee; sanitize exports upstream'},
     guidance,
     contract: {
@@ -210,6 +214,7 @@ export function analyzeIncident(data, opts = {}) {
     checks: {timeline: 'verified_from_imported_records', rootCause: 'unconfirmed', productionDiagnostics: 'not_run', productionMutations: 'not_run', metrics: metrics.length ? 'available_as_events' : 'not_provided'},
     methodology: {correlationWindowMinutes: windowMinutes, causalInference: 'none', confidence: 'undetermined (no calibrated scoring)', timestampPolicy: 'explicit timezone required; normalized to UTC; sub-millisecond precision kept in timestampNs'}
   };
+  if (Array.isArray(opts.ruledOut)) core.ruledOut = opts.ruledOut;
   return {...core, reportId: 'inc_' + sha256(JSON.stringify(core)).slice(0, 20)};
 }
 
