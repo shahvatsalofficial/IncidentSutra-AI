@@ -4,7 +4,7 @@
   "creator": "Vatsal Shah",
   "tool": {
     "name": "incidentsutra",
-    "version": "0.4.0",
+    "version": "0.4.1",
     "ruleVersion": "2026.12-r4"
   },
   "mode": "offline-read-only",
@@ -1157,5 +1157,5 @@
     "confidence": "undetermined (no calibrated scoring)",
     "timestampPolicy": "explicit timezone required; normalized to UTC; sub-millisecond precision kept in timestampNs"
   },
-  "reportId": "inc_375c243d5674de58dada"
+  "reportId": "inc_e0272695cb95875bbaab"
 }

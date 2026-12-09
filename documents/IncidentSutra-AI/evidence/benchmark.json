@@ -11,7 +11,7 @@
       "family": "deploy-then-errors",
       "title": "Errors begin after a deployment",
       "events": 2,
-      "durationMs": 33,
+      "durationMs": 32,
       "checks": [
         {
           "name": "temporal-correlation hypothesis present",
@@ -47,7 +47,7 @@
       "family": "unrelated-deploy",
       "title": "Only an unrelated service deployed",
       "events": 2,
-      "durationMs": 2,
+      "durationMs": 0,
       "checks": [
         {
           "name": "no temporal-correlation hypothesis for api",
@@ -75,7 +75,7 @@
       "family": "midnight-rollover",
       "title": "Offset crosses the UTC date line",
       "events": 2,
-      "durationMs": 2,
+      "durationMs": 1,
       "checks": [
         {
           "name": "01:00+05:30 equals 19:30Z on the previous UTC day",
@@ -89,7 +89,7 @@
       "family": "no-metrics",
       "title": "No metrics supplied",
       "events": 1,
-      "durationMs": 0,
+      "durationMs": 1,
       "checks": [
         {
           "name": "missing_metrics gap is unknown",
@@ -103,7 +103,7 @@
       "family": "no-traces",
       "title": "No trace IDs supplied",
       "events": 1,
-      "durationMs": 1,
+      "durationMs": 0,
       "checks": [
         {
           "name": "missing_traces gap present",
@@ -117,7 +117,7 @@
       "family": "no-errors",
       "title": "Only informational events",
       "events": 1,
-      "durationMs": 3,
+      "durationMs": 1,
       "checks": [
         {
           "name": "only insufficient-evidence hypothesis",
@@ -135,7 +135,7 @@
       "family": "dependency-timeout",
       "title": "Upstream timeout message",
       "events": 1,
-      "durationMs": 1,
+      "durationMs": 3,
       "checks": [
         {
           "name": "dependency-failure hypothesis present",
@@ -191,7 +191,7 @@
       "family": "identical-timestamps",
       "title": "Identical timestamps keep a stable order",
       "events": 2,
-      "durationMs": 0,
+      "durationMs": 1,
       "checks": [
         {
           "name": "order is deterministic across runs",
@@ -233,7 +233,7 @@
       "family": "multi-service",
       "title": "Two services fail",
       "events": 2,
-      "durationMs": 0,
+      "durationMs": 1,
       "checks": [
         {
           "name": "alternative explanation per service",
@@ -351,7 +351,7 @@
       "family": "volume",
       "title": "2000 events analyse within budget",
       "events": 2000,
-      "durationMs": 209,
+      "durationMs": 171,
       "checks": [
         {
           "name": "report verifies",
@@ -387,7 +387,7 @@
       "family": "latent-defect",
       "title": "Errors with no change records",
       "events": 1,
-      "durationMs": 0,
+      "durationMs": 1,
       "checks": [
         {
           "name": "latent-defect offered",
@@ -405,7 +405,7 @@
       "family": "simultaneous",
       "title": "Deployment and first error share a timestamp",
       "events": 2,
-      "durationMs": 1,
+      "durationMs": 0,
       "checks": [
         {
           "name": "error counted after the change (no pre-change contradiction)",

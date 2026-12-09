@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1 — 2026-12-10 — connector hardening
+
+- `connect --execute` now connects only to the address that passed the SSRF check. A second DNS answer cannot swap it (DNS rebinding).
+- Blocks IPv4-mapped IPv6 (`::ffff:127.0.0.1`), carrier-grade NAT (100.64.0.0/10), benchmark and reserved ranges, multicast, and `::`.
+- The time limit is now a total deadline, not only an idle timeout.
+- Found by an author self-review. This is not an independent security review.
+
 ## 0.4.0 — 2026-12-10
 
 - `collect` prints 12 copy-paste stack templates and a readiness checklist. The score is a fraction of checks met. It is not a probability.
