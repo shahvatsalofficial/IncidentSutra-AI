@@ -14,6 +14,14 @@ export function isLoopback(address) {
 export function isPrivateAddress(address) {
   const a = String(address).toLowerCase().replace(/^\[|\]$/g, '');
   if (isLoopback(a) || a === '0.0.0.0' || a.startsWith('0.')) return true;
+  const mapped = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/.exec(a);
+  if (mapped) return isPrivateAddress(mapped[1]);
+  if (/^::ffff:[0-9a-f]{1,4}:[0-9a-f]{1,4}$/.test(a)) return true; // hex-form mapped address: refuse
+  if (a === '::' || a.startsWith('64:ff9b:')) return true;
+  const cg = /^100\.(\d+)\./.exec(a);
+  if (cg && Number(cg[1]) >= 64 && Number(cg[1]) <= 127) return true; // CGNAT 100.64.0.0/10
+  if (a.startsWith('192.0.0.') || a.startsWith('198.18.') || a.startsWith('198.19.')) return true;
+  if (/^2[24]\d\.|^2[5]\d\./.test(a)) return true; // multicast and reserved 224.0.0.0+
   if (a.startsWith('10.') || a.startsWith('192.168.') || a.startsWith('169.254.')) return true;
   const m = /^172\.(\d+)\./.exec(a);
   if (m && Number(m[1]) >= 16 && Number(m[1]) <= 31) return true;
@@ -35,18 +43,27 @@ export async function assertPublicUrl(raw, {allowLoopback = false, lookupFn = dn
   return addrs.map(a => a.address);
 }
 
-function requestOnce(url, headers, {timeoutMs, maxBytes}) {
+function requestOnce(url, headers, {timeoutMs, maxBytes, pinned}) {
   const u = new URL(url);
   const lib = u.protocol === 'https:' ? https : http;
+  // Connect only to an address that already passed the check. A second DNS answer cannot swap it (rebinding).
+  const lookup = (_host, opts, cb) => {
+    const address = pinned[0];
+    const family = address.includes(':') ? 6 : 4;
+    if (opts && opts.all) cb(null, [{address, family}]); else cb(null, address, family);
+  };
   return new Promise((resolve, reject) => {
-    const req = lib.request(url, {method: 'GET', headers, timeout: timeoutMs, rejectUnauthorized: true}, res => {
-      if (res.statusCode >= 300 && res.statusCode < 400) { res.resume(); reject(new Error('redirects are not followed')); return; }
+    const deadline = setTimeout(() => { req.destroy(); reject(new Error('query exceeded the time budget')); }, timeoutMs);
+    const done = fn => v => { clearTimeout(deadline); fn(v); };
+    const ok = done(resolve), fail = done(reject);
+    const req = lib.request(url, {method: 'GET', headers, timeout: timeoutMs, rejectUnauthorized: true, lookup}, res => {
+      if (res.statusCode >= 300 && res.statusCode < 400) { res.resume(); fail(new Error('redirects are not followed')); return; }
       const chunks = []; let size = 0;
-      res.on('data', c => { size += c.length; if (size > maxBytes) { req.destroy(); reject(new Error('response exceeded the size budget')); return; } chunks.push(c); });
-      res.on('end', () => resolve({status: res.statusCode, bytes: size, body: Buffer.concat(chunks).toString('utf8')}));
+      res.on('data', c => { size += c.length; if (size > maxBytes) { req.destroy(); fail(new Error('response exceeded the size budget')); return; } chunks.push(c); });
+      res.on('end', () => ok({status: res.statusCode, bytes: size, body: Buffer.concat(chunks).toString('utf8')}));
     });
-    req.on('timeout', () => { req.destroy(); reject(new Error('query exceeded the time budget')); });
-    req.on('error', reject);
+    req.on('timeout', () => { req.destroy(); fail(new Error('query exceeded the time budget')); });
+    req.on('error', fail);
     req.end();
   });
 }
@@ -55,10 +72,10 @@ export async function runConnector(kind, opts, {dryRun = true, allowLoopback = f
   const query = buildQuery(kind, opts);
   const recorded = {kind: query.kind, url: query.url, query: query.query, credentialEnv: query.credentialEnv, executed: false};
   if (dryRun) return {dryRun: true, ...recorded};
-  await assertPublicUrl(query.url, {allowLoopback, lookupFn});
+  const pinned = await assertPublicUrl(query.url, {allowLoopback, lookupFn});
   const token = env[query.credentialEnv];
   if (!token) throw new Error(`Set ${query.credentialEnv} in the environment. It is not read from a file.`);
   const headers = {Authorization: `Bearer ${token}`, Accept: 'application/json'};
-  const res = await requestOnce(query.url, headers, {timeoutMs: opts.timeoutMs ?? 5000, maxBytes: opts.maxBytes ?? 1_000_000});
+  const res = await requestOnce(query.url, headers, {timeoutMs: opts.timeoutMs ?? 5000, maxBytes: opts.maxBytes ?? 1_000_000, pinned});
   return {dryRun: false, ...recorded, executed: true, status: res.status, bytes: res.bytes};
 }

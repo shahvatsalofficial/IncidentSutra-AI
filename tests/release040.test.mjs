@@ -184,6 +184,8 @@ test('connectors stay dry-run and refuse private targets', async () => {
   assert.equal(isPrivateAddress('8.8.8.8'), false);
   assert.equal(isPrivateAddress('172.15.1.1'), false);
   assert.equal(isPrivateAddress('172.31.1.1'), true);
+  for (const a of ['::ffff:127.0.0.1', '::ffff:10.0.0.1', '::ffff:7f00:1', '100.64.0.1', '100.127.255.1', '198.18.0.1', '192.0.0.8', '224.0.0.1', '255.255.255.255', '::']) assert.equal(isPrivateAddress(a), true, a);
+  for (const a of ['::ffff:8.8.8.8', '100.63.0.1', '100.128.0.1', '1.1.1.1']) assert.equal(isPrivateAddress(a), false, a);
   for (const a of ['127.0.0.1', '10.1.1.1', '192.168.0.5', '172.16.0.1', '169.254.169.254', '::1', 'fe80::1', 'fd00::1', '0.0.0.0']) assert.equal(isPrivateAddress(a), true, a);
   assert.throws(() => buildQuery('nope', {baseUrl: 'https://example.com'}), /prometheus/);
   assert.throws(() => buildQuery('prometheus', {baseUrl: 'https://user:pw@example.com'}), /credentials in URL/);
@@ -212,6 +214,12 @@ test('connectors stay dry-run and refuse private targets', async () => {
     assert.equal(ok.status, 200);
     assert.equal('secret' in ok, false);
     await assert.rejects(runConnector('prometheus', {baseUrl: `http://127.0.0.1:${port}`, query: 'redirect'}, {dryRun: false, allowLoopback: true, env: {PROMETHEUS_TOKEN: 't'}}), /redirects/);
+    // Rebinding guard: the connect uses the address that passed the check, not a fresh DNS answer.
+    let calls = 0;
+    const fakeLookup = async () => { calls++; return [{address: '127.0.0.1', family: 4}]; };
+    const pinnedRes = await runConnector('prometheus', {baseUrl: `http://localhost:${port}`, query: 'up'}, {dryRun: false, allowLoopback: true, lookupFn: fakeLookup, env: {PROMETHEUS_TOKEN: 't'}});
+    assert.equal(pinnedRes.status, 200);
+    assert.equal(calls, 1);
     await assert.rejects(runConnector('prometheus', {baseUrl: `http://127.0.0.1:${port}`, query: 'up', maxBytes: 4}, {dryRun: false, allowLoopback: true, env: {PROMETHEUS_TOKEN: 't'}}), /size budget/);
   } finally { await new Promise(r => server.close(r)); }
 });

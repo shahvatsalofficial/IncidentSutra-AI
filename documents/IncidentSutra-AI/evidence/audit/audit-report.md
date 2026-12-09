@@ -1,6 +1,6 @@
 # IncidentSutra AI — Automated Audit Report
 
-**Verdict:** PASS_WITH_NOTES · **Tool:** incidentsutra 0.4.0 (rules 2026.12-r4) · **Node:** v24.15.0 on win32/x64  
+**Verdict:** PASS_WITH_NOTES · **Tool:** incidentsutra 0.4.1 (rules 2026.12-r4) · **Node:** v24.15.0 on win32/x64  
 **Nature:** automated self-audit by the project; not a third-party certification
 
 | Checks | Pass | Fail | Skipped | Warn |
@@ -14,7 +14,7 @@
 | A01 | agents | Agent manifest, skills and Claude role files agree (20 roles) | **PASS** | 20 manifest entries, 20 SKILL.md files, 20 role files; frontmatter and 7 required sections present in each |
 | A02 | agents | Every skill forbids autonomous production action and defers to humans | **PASS** | all 20 skills contain the no-autonomy, human-owner and untrusted-input rules |
 | A03 | contracts | Schemas parse; generated report and every event validate | **PASS** | report + 9 events + agent contract validate |
-| A04 | determinism | Identical input produces an identical report ID and bytes | **PASS** | reportId inc_04c75093e041335aa26e |
+| A04 | determinism | Identical input produces an identical report ID and bytes | **PASS** | reportId inc_7cb55ce691c70d8184d1 |
 | A05 | acceptance | Spec acceptance: time zones sort, correlation stays unconfirmed, absent metrics stay unknown, claims cite sources | **PASS** | {"sorted":true,"mixedOffsetsPresent":true,"unconfirmed":true,"claimsCiteSources":true,"absentMetricsUnknown":true} |
 | A06 | privacy | Redaction corpus: 60 synthetic secret classes never reach any output | **PASS** | 60/60 masked in JSON, Markdown, HTML, postmortem, register and JSONL; 0 redactions applied |
 | A07 | security | Hostile markup is escaped in HTML and cannot break Markdown tables | **PASS** | rawTags=false, csp=true, brokenMarkdownRows=0 |
