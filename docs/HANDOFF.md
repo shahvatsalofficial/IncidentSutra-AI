@@ -4,10 +4,9 @@ Shared working memory for all tools. Keep it short and current. Newest entry fir
 
 ## Current state
 
-- This branch is `release/0.4.0` (unique features for Open Contribution epic `14yh2xk1v38`). npm publish happens when tag `v0.4.0` is pushed after the release pull request merges.
-- Previous published release: `incidentsutra@0.3.0` (tag `v0.3.0`, commit `c2b65c7`).
+- Published: `incidentsutra@0.4.0` (tag `v0.4.0`, commit `8cc050c`, pull request 6).
 - Website: https://shahvatsalofficial.github.io/IncidentSutra-AI/ deployed from `main` by `pages.yml`.
-- Honest human gates still open after this release: usability study n=0 (`14yh2xk1v51`), independent reviewer sign-off on the real corpus, native IDE activation, independent security review of `packages/connectors`. Do not mark those ClickUp tasks merged.
+- ClickUp epic `14yh2xk1v38`: 11 subtasks merged with comments. Left open: `14yh2xk1v43`, `14yh2xk1v46`, `14yh2xk1v4w`, `14yh2xk1v51`, and the parent (human gates: independent reviewer, connector security review, UX study, usability study n=0).
 
 ## Open
 
