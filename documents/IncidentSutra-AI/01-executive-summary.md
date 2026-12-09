@@ -23,7 +23,7 @@ IncidentSutra AI is a command-line tool and a set of 20 agent skills. You give i
 | Names one probable cause | Keeps several unconfirmed causes and refuses to confirm any |
 | Hides gaps | Reports gaps as `unknown` |
 | Needs cloud and keys | Offline, zero dependencies, no API key |
-| Can act on production | Cannot: no network or process execution in product code |
+| Can act on production | Cannot. No process execution. `connect --execute` is a read-only query you ask for, off unless that flag is set |
 | Claims accuracy | Publishes limits; benchmark labelled synthetic and self-authored |
 
 <!-- flow:quick -->
@@ -48,7 +48,7 @@ IncidentSutra AI is a command-line tool and a set of 20 agent skills. You give i
 
 ## Status and limits
 
-Shipped: file-based analysis, reports, digest verification, optional Ed25519 detached signatures, audit, benchmark, loopback API, skill installer. Planned: live connectors (Prometheus, Loki, Grafana, Sentry, OTel), calibrated scoring, team server, Sigstore keyless signing, verified IDE activation. It is not a production incident controller and not an automatic root-cause engine.
+Shipped: file-based analysis, reports, digest verification, optional Ed25519 detached signatures, an in-toto-style statement, audit, benchmark, a 30-case synthetic public-incident replay with no reviewer sign-off, loopback API, skill installer, triage, and a disconfirmation ledger. Opt-in: Prometheus, Loki, and Sentry queries, dry-run unless `connect --execute`, tested with a local mock only. Planned: Grafana, CloudWatch, Elasticsearch, OTel Collector, calibrated scoring, team server, Sigstore keyless signing, verified IDE activation, a usability study (protocol published, n=0). It is not a production incident controller and not an automatic root-cause engine.
 
 ## Decision guidance
 

@@ -62,7 +62,7 @@ Every hypothesis: `status: unconfirmed`, `confidence: undetermined`, `reviewStat
 
 <!-- svg:hypothesis -->
 
-Other derived data: observed `metricSeries` (first, last, min, max), `alertStorms` (5 or more signals within 5 minutes), quality notes (offsets, precisions, clock skew **unassessed**), gaps (`missing_metrics`, `missing_incident_signals`, `missing_traces`, `missing_changes`, `invalid_records`, `mixed_time_offsets`, `skipped_inputs`).
+Other derived data: observed `metricSeries` (first, last, min, max), `alertStorms` (5 or more signals within 5 minutes), quality notes (offsets, precisions, clock skew **unassessed** unless a parent/child span or a cross-host request/response pair exists, in which case the field is `estimated bounds`), gaps (`missing_metrics`, `missing_incident_signals`, `missing_traces`, `missing_changes`, `invalid_records`, `mixed_time_offsets`, `skipped_inputs`). Every hypothesis carries a stable `ruleId` from `packages/core/rules/CHANGELOG.md`.
 
 ## Acceptance criteria (from the product brief) and where they are tested
 

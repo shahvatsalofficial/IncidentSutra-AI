@@ -62,12 +62,16 @@ function walk(dir, out = []) {
   for (const n of readdirSync(dir)) { const f = path.join(dir, n); if (statSync(f).isDirectory()) walk(f, out); else if (f.endsWith('.mjs')) out.push(f); }
   return out;
 }
-test('product code never spawns processes, opens outbound sockets or evaluates dynamic code', () => {
+test('product code never spawns processes or evaluates dynamic code; HTTP stays in the server and the opt-in connector', () => {
+  const connector = path.join('packages', 'connectors', 'client.mjs');
   const bad = [];
   for (const f of walk('packages').filter(x => !x.endsWith(path.join('core', 'audit.mjs')))) {
     const src = readFileSync(f, 'utf8');
-    for (const re of [/child_process/, /node:net['"]/, /node:https/, /\bfetch\s*\(/, /\beval\s*\(/, /new Function\s*\(/]) if (re.test(src)) bad.push(`${f}: ${re}`);
-    if (/node:http['"]/.test(src) && !f.endsWith(path.join('server', 'index.mjs'))) bad.push(`${f}: http`);
+    const optIn = f.endsWith(connector);
+    for (const re of [/child_process/, /node:net['"]/, /node:https/, /\bfetch\s*\(/, /\beval\s*\(/, /new Function\s*\(/]) {
+      if (re.test(src) && !(optIn && re.source === 'node:https')) bad.push(`${f}: ${re}`);
+    }
+    if (/node:http['"]/.test(src) && !f.endsWith(path.join('server', 'index.mjs')) && !optIn) bad.push(`${f}: http`);
   }
   assert.deepEqual(bad, []);
 });

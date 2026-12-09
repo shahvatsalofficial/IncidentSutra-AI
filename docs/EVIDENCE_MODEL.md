@@ -1,4 +1,4 @@
-# Evidence model (v0.3.0)
+# Evidence model (v0.4.0)
 
 Every event is observed **only from user-supplied input**. Four classes are first-class in the report (`claims`):
 

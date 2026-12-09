@@ -4,9 +4,9 @@ Command: `node --test`
 
 | Total | Pass | Fail | Skipped | Exit code |
 | --- | --- | --- | --- | --- |
-| 297 | 297 | 0 | 0 | 0 |
+| 309 | 309 | 0 | 0 | 0 |
 
-Environment: Node v24.15.0, win32/x64, commit `61a52fa`.
+Environment: Node v24.15.0, win32/x64, commit `c2b65c7`.
 
 Skips: Two symlink tests return early when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.
 
@@ -184,6 +184,18 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 - PASS — generated skills are in sync with scripts/build-skills.mjs
 - PASS — plugin manifest version matches package.json
 - PASS — compatibility matrix never marks host activation as tested without evidence
+- PASS — twelve stack commands are syntax-checked templates
+- PASS — readiness is a checklist fraction
+- PASS — ledger is a hash chain and never confirms a cause
+- PASS — real corpus is synthetic, scored, and unsigned by a reviewer
+- PASS — redaction policy, pseudonym and share-safe copy
+- PASS — clock bounds only when pairs exist
+- PASS — blast radius, alert grouping and burn rate
+- PASS — exports keep owners as TODO and comparison HTML is escaped
+- PASS — explain, triage, suggestions, completion, skills and token mode
+- PASS — connectors stay dry-run and refuse private targets
+- PASS — local API pages, limits and logs without payloads
+- PASS — CLI surface for triage, ledger, corpus, skills and connect
 - PASS — redacts bearer token
 - PASS — redacts password kv
 - PASS — redacts authorization header
@@ -256,7 +268,7 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 - PASS — no secret from the corpus reaches JSON, Markdown, HTML or postmortem outputs
 - PASS — prompt-injection payloads change nothing and verify cleanly
 - PASS — hostile markup is escaped in HTML
-- PASS — product code never spawns processes, opens outbound sockets or evaluates dynamic code
+- PASS — product code never spawns processes or evaluates dynamic code; HTTP stays in the server and the opt-in connector
 - PASS — policy file denies network, exec, remote writes and auto-mitigation
 - PASS — package has zero dependencies
 - PASS — requires a strong token

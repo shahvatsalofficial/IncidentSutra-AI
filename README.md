@@ -22,7 +22,7 @@
   <img src="https://img.shields.io/badge/node-%3E%3D20-339933.svg" alt="Node >=20">
 </p>
 
-<p align="center"><strong>Website:</strong> <a href="https://shahvatsalofficial.github.io/IncidentSutra-AI/">shahvatsalofficial.github.io/IncidentSutra-AI</a> · Created and maintained by <strong>Vatsal Shah</strong> (<a href="https://github.com/shahvatsalofficial">@shahvatsalofficial</a>). No API key, no network, no telemetry, no dependencies.</p>
+<p align="center"><strong>Website:</strong> <a href="https://shahvatsalofficial.github.io/IncidentSutra-AI/">shahvatsalofficial.github.io/IncidentSutra-AI</a> · Created and maintained by <strong>Vatsal Shah</strong> (<a href="https://github.com/shahvatsalofficial">@shahvatsalofficial</a>). No API key and no telemetry on the default path. `connect --execute` is opt-in. No runtime dependencies.</p>
 
 ---
 
@@ -60,7 +60,7 @@ Everything below is reproducible with one command. Numbers come from real runs, 
 
 | Evidence | Result | Reproduce |
 |---|---|---|
-| Automated tests (`node:test`) | 297 pass, 0 fail on Node 24 / Windows ([test-results](documents/IncidentSutra-AI/test-results.md)) | `npm test` |
+| Automated tests (`node:test`) | 309 pass, 0 fail on Node 24 / Windows ([test-results](documents/IncidentSutra-AI/test-results.md)) | `npm test` |
 | Automated self-audit | 20 checks, see [audit report](documents/IncidentSutra-AI/evidence/audit/audit-report.html) | `npx incidentsutra audit --out audit` |
 | Synthetic benchmark | 26 incident case families, see [07-independent-audit](documents/IncidentSutra-AI/07-independent-audit.md) | `npx incidentsutra benchmark` |
 | Redaction corpus | 14 synthetic secret classes, none leak into any output | audit check A06 |
@@ -70,7 +70,7 @@ Everything below is reproducible with one command. Numbers come from real runs, 
 | Dependencies | 0 runtime, 0 dev | `npm ls` |
 | CI matrix | Ubuntu and Windows on Node 20, 22, 24; macOS on Node 24 | [Actions](https://github.com/shahvatsalofficial/IncidentSutra-AI/actions) |
 
-**Honest limits of that proof.** The audit is an automated *self*-audit, not a third-party certification. Benchmark labels are synthetic and written by the author, so they show internal consistency, not real-world accuracy. No real production telemetry or live connector has been tested. Native skill activation in each IDE is untested. See [`documents/IncidentSutra-AI/07-independent-audit.md`](documents/IncidentSutra-AI/07-independent-audit.md) for the full reviewer-style write-up, including defects found and fixed.
+**Honest limits of that proof.** The audit is an automated *self*-audit, not a third-party certification. Benchmark labels are synthetic and written by the author, so they show internal consistency, not real-world accuracy. The 30-case public-incident replay is also synthetic, and no independent reviewer has signed it. Connector tests use a local mock. No production endpoint has been called. Native skill activation in each IDE is untested. A usability study has not been run (n=0). See [`documents/IncidentSutra-AI/07-independent-audit.md`](documents/IncidentSutra-AI/07-independent-audit.md).
 
 ## Commands
 
@@ -84,10 +84,21 @@ incidentsutra audit     [--out <dir>]                 automated self-audit (JSON
 incidentsutra benchmark [--out <dir>]                 26-case synthetic benchmark
 incidentsutra skills list | install --host claude|cursor|antigravity|codex|gemini|copilot|agents --project <dir>
 incidentsutra serve     --report <json> [--port 0]    loopback, bearer-token, GET-only
-incidentsutra doctor | --version
+incidentsutra doctor [--bench] | --version
+incidentsutra collect [--input <file|dir>]
+incidentsutra check record --hypothesis <id> --check <name> --result supports|contradicts|inconclusive --ledger <file>
+incidentsutra triage --input <file|dir> [--out <dir>] [--format text|json] [--no-color]
+incidentsutra explain <rule-or-id> --report <incident-report.json>
+incidentsutra export --report <json> --to github-issue|jira|confluence|notion|plain
+incidentsutra blast --input <file|dir>
+incidentsutra connect --kind prometheus|loki|sentry --base-url <https-url> [--query <text>] [--execute]
+incidentsutra completion bash|zsh|fish|powershell
+incidentsutra skills doctor | update | uninstall --host <host> --project <dir>
 ```
 
-Exit codes: `0` ok · `1` usage or runtime error · `2` verification, audit or benchmark failed.
+`analyze --ledger <file>` adds a "What we ruled out" section. `compare --format html` prints a diff page. `redact --share-safe` needs `--report`, `--policy`, `--key`, and `--out`. `sign` also writes an `.intoto.json` statement. `benchmark --corpus real` adds the public-incident replay. `verify --identity` exits 2: Sigstore keyless verify is not in this tool.
+
+Exit codes: `0` ok · `1` usage or runtime error · `2` verification, audit or benchmark failed. The CLI prints no ANSI color. `NO_COLOR` and `--no-color` are accepted. An unknown command suggests the nearest name when it is close.
 
 ## Input format
 
@@ -123,7 +134,7 @@ Roles are instructions, not 20 running models. 13 are backed by CLI behaviour; 7
 
 ## Security, privacy and legal
 
-- **Local only.** No network calls, no telemetry, no process execution in product code (enforced by audit check A09). Your data stays on your machine unless you share the output.
+- **Offline unless you opt in.** `analyze`, `triage`, `benchmark`, and `serve` do not open a socket. `connect` prints the query and stops unless you pass `--execute`. That path lives in `packages/connectors`, refuses private and metadata addresses, does not follow redirects, and reads the token from the environment. `policies/default.json` still sets `"network": false`. A09 allows HTTP only in the loopback server and that connector file.
 - **Untrusted input.** Logs, runbooks and tickets are treated as data. Hostile text is escaped in HTML and Markdown and cannot change decisions.
 - **Redaction is best effort.** It masks bearer tokens, JWTs, private keys, URL userinfo (including a password that contains `@`), `KEY=value` and quoted JSON values, the provider patterns in `packages/core/rules/secrets.json`, a high-entropy token next to a secret keyword, emails, IPv4, IPv6, MAC addresses, issuer-valid Luhn card numbers, US SSN/phone. Hidden Unicode is shown as `<U+XXXX>`. It does **not** catch personal names, street addresses, secrets with no keyword and low entropy, non-US IDs, or secrets split across fields. `--keep-network-ids` leaves IP and MAC addresses visible. **Sanitize exports upstream.**
 - **Not a certification.** Output is advisory evidence for humans. It is not legal, compliance, security or SRE advice, and not a substitute for your incident commander.
@@ -132,8 +143,9 @@ Roles are instructions, not 20 running models. 13 are backed by CLI behaviour; 7
 
 ## Status
 
-Working and tested: ingestion, UTC timeline, rule-based hypotheses, reports, verification, redaction, audit, benchmark, loopback API, skill installer.
-Not implemented: live observability connectors (Prometheus, Loki, Grafana, Sentry, OTel Collector), LLM inference, calibrated confidence scoring, multi-tenant server, Sigstore keyless signing, verified native activation in every IDE. Optional Ed25519 detached signatures are implemented (`sign`, `verify --require-signature`). A matching digest without that signature is `intact-but-unsigned`. See [ROADMAP.md](ROADMAP.md) and [`docs/STATUS.md`](docs/STATUS.md). This is not a production incident controller and not an automatic root-cause engine.
+Working and tested: ingestion, UTC timeline, rule-based hypotheses with stable rule ids, reports, verification, redaction plus an optional share-safe policy, audit, the 26-case benchmark, a 30-case synthetic public-incident replay with no reviewer sign-off, the loopback API, and the skill installer.
+Opt-in and tested against a mock, not against a production endpoint: Prometheus, Loki, and Sentry queries via `connect`. Dry-run is the default.
+Not implemented: Grafana, CloudWatch, Elasticsearch, and OTel Collector connectors; LLM inference; calibrated confidence; a multi-tenant server; Sigstore keyless signing; verified native activation in every IDE; a usability study (the protocol is published, n=0). Optional Ed25519 detached signatures are implemented (`sign`, `verify --require-signature`). A matching digest without that signature is `intact-but-unsigned`. See [ROADMAP.md](ROADMAP.md) and [`docs/STATUS.md`](docs/STATUS.md). This is not a production incident controller and not an automatic root-cause engine.
 
 ## Documentation
 
@@ -143,8 +155,8 @@ Full documents live in [`documents/IncidentSutra-AI`](documents/IncidentSutra-AI
 ## FAQ
 
 **Is this an AI that finds the root cause?** No. It builds evidence and *competing* explanations and refuses to confirm any. Confidence stays `undetermined`.
-**Does it need an API key or internet?** No.
-**Can it connect to Prometheus, Loki or Datadog?** Not yet. You export sanitized data; connectors are on the roadmap with a read-only design.
+**Does it need an API key or internet?** Not for analyze, triage, benchmark, or the loopback API. `connect --execute` is the exception: it sends the query you asked for and reads a token from the environment.
+**Can it connect to Prometheus, Loki or Datadog?** Prometheus, Loki, and Sentry have a dry-run query builder. `--execute` is opt-in and tested only against a local mock. Datadog, Grafana, CloudWatch, and Elasticsearch are not built. You can still export sanitized data and analyze it offline.
 **How is this different from an observability platform?** It does not collect or store telemetry. It reasons carefully about an exported slice and shows what is unknown.
 **Which Node versions?** 20, 22 and 24.
 **Why was my value masked?** The text matched a secret keyword (`password`, `token`, `secret`, `api_key`, a `_KEY` suffix), a known provider prefix, a URL userinfo, an issuer-valid card, or a high-entropy token sitting next to a keyword. Order ids that are not issuer-valid stay visible. Names and street addresses are not masked.

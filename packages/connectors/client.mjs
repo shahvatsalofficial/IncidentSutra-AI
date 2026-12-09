@@ -1,0 +1,64 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Vatsal Shah
+// Opt-in read-only HTTP. Dry-run is the default. Credentials stay in the environment.
+import http from 'node:http';
+import https from 'node:https';
+import {lookup as dnsLookup} from 'node:dns/promises';
+import {buildQuery} from './queries.mjs';
+
+export function isLoopback(address) {
+  const a = String(address).toLowerCase().replace(/^\[|\]$/g, '');
+  return a === '::1' || a === '0:0:0:0:0:0:0:1' || /^127\./.test(a);
+}
+
+export function isPrivateAddress(address) {
+  const a = String(address).toLowerCase().replace(/^\[|\]$/g, '');
+  if (isLoopback(a) || a === '0.0.0.0' || a.startsWith('0.')) return true;
+  if (a.startsWith('10.') || a.startsWith('192.168.') || a.startsWith('169.254.')) return true;
+  const m = /^172\.(\d+)\./.exec(a);
+  if (m && Number(m[1]) >= 16 && Number(m[1]) <= 31) return true;
+  if (a === '::1' || a.startsWith('fe80:') || a.startsWith('fc') || a.startsWith('fd')) return true;
+  return false;
+}
+
+export async function assertPublicUrl(raw, {allowLoopback = false, lookupFn = dnsLookup} = {}) {
+  const u = new URL(raw);
+  if (u.username || u.password) throw new Error('credentials in URL denied');
+  const host = u.hostname.replace(/^\[|\]$/g, '');
+  if (host === '169.254.169.254' || host.endsWith('.metadata.google.internal') || host === 'metadata.google.internal') throw new Error('metadata address denied');
+  if (u.protocol !== 'https:' && !(allowLoopback && u.protocol === 'http:' && (host === '127.0.0.1' || host === 'localhost'))) throw new Error('TLS required');
+  const addrs = await lookupFn(host, {all: true, verbatim: true});
+  if (!addrs.length) throw new Error('DNS returned no address');
+  for (const a of addrs) {
+    if (isPrivateAddress(a.address) && !(allowLoopback && isLoopback(a.address))) throw new Error('private address denied');
+  }
+  return addrs.map(a => a.address);
+}
+
+function requestOnce(url, headers, {timeoutMs, maxBytes}) {
+  const u = new URL(url);
+  const lib = u.protocol === 'https:' ? https : http;
+  return new Promise((resolve, reject) => {
+    const req = lib.request(url, {method: 'GET', headers, timeout: timeoutMs, rejectUnauthorized: true}, res => {
+      if (res.statusCode >= 300 && res.statusCode < 400) { res.resume(); reject(new Error('redirects are not followed')); return; }
+      const chunks = []; let size = 0;
+      res.on('data', c => { size += c.length; if (size > maxBytes) { req.destroy(); reject(new Error('response exceeded the size budget')); return; } chunks.push(c); });
+      res.on('end', () => resolve({status: res.statusCode, bytes: size, body: Buffer.concat(chunks).toString('utf8')}));
+    });
+    req.on('timeout', () => { req.destroy(); reject(new Error('query exceeded the time budget')); });
+    req.on('error', reject);
+    req.end();
+  });
+}
+
+export async function runConnector(kind, opts, {dryRun = true, allowLoopback = false, lookupFn, env = process.env} = {}) {
+  const query = buildQuery(kind, opts);
+  const recorded = {kind: query.kind, url: query.url, query: query.query, credentialEnv: query.credentialEnv, executed: false};
+  if (dryRun) return {dryRun: true, ...recorded};
+  await assertPublicUrl(query.url, {allowLoopback, lookupFn});
+  const token = env[query.credentialEnv];
+  if (!token) throw new Error(`Set ${query.credentialEnv} in the environment. It is not read from a file.`);
+  const headers = {Authorization: `Bearer ${token}`, Accept: 'application/json'};
+  const res = await requestOnce(query.url, headers, {timeoutMs: opts.timeoutMs ?? 5000, maxBytes: opts.maxBytes ?? 1_000_000});
+  return {dryRun: false, ...recorded, executed: true, status: res.status, bytes: res.bytes};
+}

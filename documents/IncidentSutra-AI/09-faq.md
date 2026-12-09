@@ -6,7 +6,7 @@
 
 **Does it find the root cause?** No. It lists plausible, falsifiable explanations with counter-evidence. Every status stays `unconfirmed` and confidence `undetermined`.
 
-**Does it need an API key, account or internet?** No.
+**Does it need an API key, account or internet?** Not for analyze, triage, benchmark, or the loopback API. `connect --execute` reads a token from the environment and sends the query you named.
 
 **Why is confidence never a percentage?** No calibrated scoring exists. Inventing a number would be false precision.
 
@@ -26,7 +26,7 @@
 
 ## Safety and privacy
 
-**Can it change production?** No. Product code has no network client or process execution (audit A09).
+**Can it change production?** No. It does not spawn processes, and it does not write to production. The only network client is `packages/connectors`, used by `connect --execute` for a read-only query. Audit A09 keeps HTTP inside that file and the loopback server.
 
 **Does it send my data anywhere?** No.
 
@@ -56,4 +56,4 @@
 
 **How do I report a vulnerability?** GitHub private advisory; see `SECURITY.md`.
 
-**What is planned?** Read-only Prometheus or Loki adapter, OTel ingest, calibrated scoring, accessible console, team server. See `ROADMAP.md`. None is built.
+**What is planned?** Grafana, CloudWatch, Elasticsearch, and OTel Collector connectors, calibrated scoring, an accessible console, and a team server. See `ROADMAP.md`. Prometheus, Loki, and Sentry queries exist as `connect` and stay dry-run unless you pass `--execute`. That path has not been aimed at a production endpoint.

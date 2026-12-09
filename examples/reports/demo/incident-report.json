@@ -4,8 +4,8 @@
   "creator": "Vatsal Shah",
   "tool": {
     "name": "incidentsutra",
-    "version": "0.3.0",
-    "ruleVersion": "2026.12-r3"
+    "version": "0.4.0",
+    "ruleVersion": "2026.12-r4"
   },
   "mode": "offline-read-only",
   "synthetic": true,
@@ -592,6 +592,7 @@
   "hypotheses": [
     {
       "id": "hyp_4f0d88817683",
+      "ruleId": "R-CHG-001",
       "title": "Change \"checkout-2.7.0\" may be related to checkout errors",
       "kind": "temporal-correlation",
       "family": "deployment-change",
@@ -672,6 +673,7 @@
     },
     {
       "id": "hyp_951d637a6951",
+      "ruleId": "R-CHG-001",
       "title": "Change \"checkout-2.7.1\" may be related to checkout errors",
       "kind": "temporal-correlation",
       "family": "deployment-change",
@@ -760,6 +762,7 @@
     },
     {
       "id": "hyp_7b5a183bbf5c",
+      "ruleId": "R-DEP-001",
       "title": "Dependency or third-party failure may be affecting checkout",
       "kind": "dependency-failure",
       "family": "dependency-or-third-party",
@@ -829,6 +832,7 @@
     },
     {
       "id": "hyp_85505f56946e",
+      "ruleId": "R-ALT-001",
       "title": "Independent service or dependency problem affecting checkout",
       "kind": "alternative-explanation",
       "family": "other-or-unmodeled",
@@ -889,6 +893,7 @@
     },
     {
       "id": "hyp_7a9f837a7a63",
+      "ruleId": "R-UNK-001",
       "title": "Root cause remains undetermined",
       "kind": "insufficient-evidence",
       "family": "unknown",
@@ -1152,5 +1157,5 @@
     "confidence": "undetermined (no calibrated scoring)",
     "timestampPolicy": "explicit timezone required; normalized to UTC; sub-millisecond precision kept in timestampNs"
   },
-  "reportId": "inc_f556033fb3785b403992"
+  "reportId": "inc_375c243d5674de58dada"
 }

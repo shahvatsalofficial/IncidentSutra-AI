@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.4.0 — 2026-12-10
+
+- `collect` prints 12 copy-paste stack templates and a readiness checklist. The score is a fraction of checks met. It is not a probability.
+- `check record` appends a hash-chained disconfirmation ledger. `analyze --ledger` lists checks that came back `contradicts`. Nothing is auto-confirmed.
+- `benchmark --corpus real` replays 30 synthetic reconstructions of public incidents and reports cause-in-top-k, false-confidence, and unknown-honesty. `reviewerSignOff` is null. No independent reviewer has signed the corpus.
+- Redaction accepts `.incidentsutra/redaction.json`: extra patterns, field allow and deny, a service keep-list, and HMAC pseudonyms (`user_` plus 8 hex chars). `redact --share-safe` writes a vendor-safe copy and a coverage count. This is not a guarantee that every secret is found.
+- `sign` also writes an in-toto-style statement. The release workflow checks a CycloneDX SBOM with an empty component list, because the package has no runtime dependencies. Sigstore keyless signing is not implemented. `verify --identity` fails closed and says so.
+- `connect` can build Prometheus, Loki, and Sentry queries. Dry-run is the default. `--execute` is opt-in, refuses private and metadata addresses, does not follow redirects, and reads the token from the environment. `policies/default.json` still has `"network": false`. `doctor` still lists live connectors under `notImplemented` for the default offline path.
+- `blast` groups alerts, names a first-affected service, and computes a burn rate only when an SLO target is in the events.
+- `export` writes GitHub, Jira, Confluence, Notion, and plain drafts. Owner and due stay `TODO`.
+- `doctor --bench` times a 2,000-line sample and states the ceiling: the report keeps at most `--max-events`. It does not load 1,000,000 events into the report.
+- `skills doctor`, `skills update`, and `skills uninstall` refuse to overwrite a file you edited. Native IDE activation is still not tested.
+- `triage` prints a short plain summary. `--no-color` and `NO_COLOR` are accepted. Unknown commands suggest a near match. `completion` prints bash, zsh, fish, and PowerShell scripts. No usability study with unfamiliar people has been run.
+- Hypotheses carry stable rule ids (`R-CHG-001` and the rest in `packages/core/rules/CHANGELOG.md`). `explain` prints the rule, the matched evidence, and what would make the hypothesis go away.
+- Clock skew stays `unassessed` unless a parent/child span or a cross-host request/response pair is present. Then the report says `estimated bounds`. That is not a clock correction.
+- `serve` accepts `--token-file` and `--print-token`, rate-limits, pages `/v1/events`, sends an ETag, and serves `/openapi.json`. The access log has no payloads.
+- A study protocol is in the docs. Results are n=0. The study has not been conducted.
+
 ## 0.3.0 — 2026-12-08 — trust and correctness
 
 - Redaction now masks env-style names (`AWS_SECRET_ACCESS_KEY=`), quoted and JSON values, URL userinfo when the password contains `@`, connection-string passwords, and the provider patterns in `packages/core/rules/secrets.json`. A high-entropy token next to a secret keyword is masked. IPv6 and MAC addresses are masked unless `--keep-network-ids`.

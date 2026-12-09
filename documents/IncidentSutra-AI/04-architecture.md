@@ -3,7 +3,7 @@
 ## Principles
 
 1. **Observed, inferred, unknown, not run** are separate types, not prose style.
-2. **Offline and read-only by construction**: product code has no network client, no process spawn, no eval.
+2. **Offline by default**: no process spawn and no eval. The only HTTP client is `packages/connectors/client.mjs`, and the CLI calls it only for `connect --execute`.
 3. **Deterministic**: same input, same bytes.
 4. **Humans decide**: the decision field is fixed to `HUMAN_REVIEW_REQUIRED`.
 5. **Untrusted input**: logs, runbooks and tickets are data.
@@ -74,7 +74,7 @@ Per affected service: candidate changes within the window (up to 3), then depend
 
 ## Future architecture (not built)
 
-Adapter boundary for read-only Prometheus or Loki queries with bounded ranges, allowlisted endpoints, TLS verification, redirect and SSRF controls and audit events; calibrated scoring against an independently labelled benchmark; authenticated team server with RBAC and retention. Each requires a threat-model update before code.
+`packages/connectors` builds Prometheus, Loki, and Sentry queries. Dry-run is the default. `--execute` checks the address, refuses redirects, and caps time and bytes. Threat model T12 records the residual risk: the tests use a local mock, and no independent security review is on file. Grafana, CloudWatch, Elasticsearch, calibrated scoring, and an authenticated team server are still not built.
 
 ## Decisions
 

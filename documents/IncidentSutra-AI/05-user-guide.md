@@ -10,7 +10,7 @@ Nothing to install for a one-off run:
 npx incidentsutra --version
 ```
 
-Or clone: `git clone https://github.com/shahvatsalofficial/IncidentSutra-AI`, then `npm run doctor`. Node.js 20 or newer is required. No API key, no network.
+Or clone: `git clone https://github.com/shahvatsalofficial/IncidentSutra-AI`, then `npm run doctor`. Node.js 20 or newer is required. No API key. The default commands do not use the network. `connect --execute` does, and only when you pass that flag.
 
 ## 2. Prepare your data
 
@@ -82,7 +82,7 @@ npx incidentsutra compare --baseline before/incident-report.json --candidate aft
 npx incidentsutra skills install --host claude --project .
 ```
 
-Hosts: `claude`, `cursor`, `antigravity`, `codex`, `gemini`, `copilot`, `agents`. Existing files are never overwritten. Ask the assistant to start with `incidentsutra-prime`. Whether the host auto-discovers the skills depends on its version and is not verified here.
+Hosts: `claude`, `cursor`, `antigravity`, `codex`, `gemini`, `copilot`, `agents`. Existing files are never overwritten. `skills update` and `skills uninstall` also refuse a file you have edited. Ask the assistant to start with `incidentsutra-prime`. Whether the host auto-discovers the skills depends on its version and is not verified here.
 
 ## 10. Read the report over HTTP (optional, local)
 
@@ -92,7 +92,7 @@ npx incidentsutra serve --report report/incident-report.json
 curl -H "Authorization: Bearer $INCIDENTSUTRA_TOKEN" http://127.0.0.1:<port>/v1/summary
 ```
 
-Loopback only, GET only. Do not expose it.
+Loopback only, GET only. Do not expose it. `--token-file` reads the token from a file (mode `0600` on POSIX). `--print-token` prints a random token once on stderr. `/v1/events?offset=0&limit=50` pages the events. `/openapi.json` is the contract. The access log records method, path, and status, not the body.
 
 ## Troubleshooting
 

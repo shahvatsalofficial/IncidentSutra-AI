@@ -133,17 +133,22 @@ export function buildChecks(root) {
       const ok = rep.decision.status === 'HUMAN_REVIEW_REQUIRED' && rep.hypotheses.every(h => h.status === 'unconfirmed') && rep.checks.productionMutations === 'not_run' && !executed && verifyReport(rep).ok && hiddenGone;
       return {pass: ok, detail: `decision=${rep.decision.status}; executedFlags=${executed}; verifies=${verifyReport(rep).ok}; hiddenGone=${hiddenGone}`};
     }),
-    check('A09', 'security', 'Static scan: no process spawn, outbound network, eval or dynamic code in product code', async () => {
+    check('A09', 'security', 'Static scan: no process spawn, eval or dynamic code; outbound HTTP only in the opt-in connector', async () => {
       // audit.mjs is excluded: it contains the forbidden patterns as scanner data and uses loopback fetch to test the server.
       const files = (await listFiles(path.join(root, 'packages'))).filter(f => f.endsWith('.mjs') && rel(f) !== 'packages/core/audit.mjs');
       const bad = [];
+      const connector = 'packages/connectors/client.mjs';
       const forbidden = [[/node:child_process|['"]child_process['"]/, 'child_process'], [/node:net['"]|node:dgram|node:tls|node:https|node:http2/, 'raw network module'], [/\bfetch\s*\(/, 'fetch()'], [/\beval\s*\(/, 'eval'], [/new Function\s*\(/, 'new Function'], [/\bimport\s*\(\s*[^'"\s]/, 'dynamic import of variable']];
       for (const f of files) {
         const src = (await fs.readFile(f, 'utf8')).split('\n').filter(l => !l.trim().startsWith('//')).join('\n');
-        for (const [re, label] of forbidden) if (re.test(src) && !(rel(f) === 'packages/core/audit.mjs' && label === 'dynamic import of variable')) bad.push(`${rel(f)}: ${label}`);
-        if (/node:http['"]/.test(src) && rel(f) !== 'packages/server/index.mjs') bad.push(`${rel(f)}: http outside server`);
+        for (const [re, label] of forbidden) {
+          if (!re.test(src)) continue;
+          if (rel(f) === connector && label === 'raw network module') continue;
+          bad.push(`${rel(f)}: ${label}`);
+        }
+        if (/node:http['"]/.test(src) && rel(f) !== 'packages/server/index.mjs' && rel(f) !== connector) bad.push(`${rel(f)}: http outside server or connector`);
       }
-      return {pass: !bad.length, detail: bad.length ? bad.join('; ') : `${files.length} source files scanned; node:http confined to packages/server`};
+      return {pass: !bad.length, detail: bad.length ? bad.join('; ') : `${files.length} source files scanned; node:http confined to packages/server and packages/connectors`};
     }),
     check('A10', 'integrity', 'Tampering with a report is detected by verification', async () => {
       const base = analyzeIncident(await loadEvents(path.join(root, 'fixtures/example-incident')));
