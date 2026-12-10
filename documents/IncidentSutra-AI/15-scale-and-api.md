@@ -30,4 +30,4 @@
 
 A long URI is rejected. A response over the byte budget is rejected. Repeat calls in the same second are rate-limited. `If-None-Match` returns 304. The access log is method, path, and status. It does not include the payload. Do not put this port on a public interface.
 
-`connect --kind prometheus|loki|sentry` is separate from `serve`. Without `--execute` it prints the query and does not open a socket.
+`connect --kind prometheus|loki|sentry|cloudwatch|elasticsearch|opensearch|grafana` is separate from `serve`. Without `--execute` it prints the query and does not open a socket. CloudWatch, Elasticsearch, OpenSearch, and Grafana use simplified GET paths, not the vendor POST APIs.

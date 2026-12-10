@@ -48,7 +48,7 @@ IncidentSutra AI is a command-line tool and a set of 20 agent skills. You give i
 
 ## Status and limits
 
-Shipped: file-based analysis, reports, digest verification, optional Ed25519 detached signatures, an in-toto-style statement, audit, benchmark, a 30-case synthetic public-incident replay with no reviewer sign-off, loopback API, skill installer, triage, and a disconfirmation ledger. Opt-in: Prometheus, Loki, and Sentry queries, dry-run unless `connect --execute`, tested with a local mock only. Planned: Grafana, CloudWatch, Elasticsearch, OTel Collector, calibrated scoring, team server, Sigstore keyless signing, verified IDE activation, a usability study (protocol published, n=0). It is not a production incident controller and not an automatic root-cause engine.
+Shipped: file-based analysis, reports, digest verification, optional Ed25519 detached signatures, an in-toto-style statement, audit, benchmark, a 30-case synthetic public-incident replay with no reviewer sign-off, loopback API, skill installer, triage, and a disconfirmation ledger. Opt-in: Prometheus, Loki, Sentry, CloudWatch, Elasticsearch, OpenSearch, and Grafana query URLs, dry-run unless `connect --execute`, tested with a local mock only. The last four use simplified GET paths, not the vendor POST APIs. No independent security review is on file. Planned: OTel Collector, calibrated scoring, team server, Sigstore keyless signing, verified IDE activation, a usability study (protocol published, n=0). It is not a production incident controller and not an automatic root-cause engine.
 
 ## Decision guidance
 

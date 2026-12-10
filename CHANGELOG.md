@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0 — 2026-12-10
+
+- `connect` can also build CloudWatch, Elasticsearch, OpenSearch, and Grafana query URLs. Those four are simplified GET paths, not the vendor POST APIs. Dry-run stays the default. `--execute` is still mock-tested only. No independent security review is recorded.
+- `triage` writes `triage: reading input` and `triage: summary ready` to stderr. Stdout stays the summary or JSON. `<command> --help` prints a short example for `analyze`, `triage`, `connect`, and `benchmark`. The secrets-watch note says SHA-256.
+- Docs add the 30-case replay table (`18-real-incidents`). A fresh run scored cause-in-list 21 of 30, false-confidence 0, unknown-honesty 1. `reviewerSignOff` is null. No independent reviewer has signed the corpus.
+- Docs add an unused study-consent template and a results page (`19-what-we-learned`) that records sample size 0. The usability study has not been run. There is no top-10 finding list from users.
+- New tests: `tests/connectors-kinds.test.mjs` and `tests/triage-snapshot.test.mjs`.
+
 ## 0.5.0 — 2026-12-10
 
 - **IncidentSutra Intel (`incidentsutra.intel.v1`):** signed offline knowledge packs (`intel build|sign|verify|import|status|update`) with detached Ed25519 signatures, rollback protection, staleness gates, and fail-closed licence/provenance manifests (`THIRD_PARTY_NOTICES.md` per pack). Intel output is always labelled external and dated, never mixed with Observed evidence.

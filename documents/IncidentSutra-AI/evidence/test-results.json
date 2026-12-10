@@ -2,16 +2,16 @@
   "schema": "incidentsutra.test-evidence/v1",
   "command": "node --test",
   "exitCode": 0,
-  "total": 342,
-  "pass": 342,
+  "total": 349,
+  "pass": 349,
   "fail": 0,
   "skipped": 0,
-  "durationMs": 53276,
+  "durationMs": 74790,
   "environment": {
     "node": "v24.15.0",
     "platform": "win32",
     "arch": "x64",
-    "commit": "588d550"
+    "commit": "ec4c0e6"
   },
   "skippedReason": "Two symlink tests return early when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.",
   "cases": [
@@ -313,6 +313,18 @@
     },
     {
       "name": "serve requires a strong token and a valid report",
+      "status": "pass"
+    },
+    {
+      "name": "new connector kinds build dry-run URLs and refuse oversized or embedded credentials",
+      "status": "pass"
+    },
+    {
+      "name": "unknown connector kind still names prometheus and the new kinds",
+      "status": "pass"
+    },
+    {
+      "name": "query builders reject a missing or non-http base URL",
       "status": "pass"
     },
     {
@@ -1197,6 +1209,22 @@
     },
     {
       "name": "sets hardening headers",
+      "status": "pass"
+    },
+    {
+      "name": "triageText matches the golden summary for two events",
+      "status": "pass"
+    },
+    {
+      "name": "triage --help exits 0 and prints an example",
+      "status": "pass"
+    },
+    {
+      "name": "help <command> prints an example for analyze, connect and benchmark",
+      "status": "pass"
+    },
+    {
+      "name": "unknown help falls through to the global usage",
       "status": "pass"
     },
     {

@@ -1,6 +1,6 @@
 # Blameless postmortem — DRAFT for human review
 
-> Generated from report `inc_c8890faf62e503fb5727`. Sections marked **TODO (human)** need the incident team. No individual blame; focus on systems and conditions.
+> Generated from report `inc_2683b32b8bb3520a926d`. Sections marked **TODO (human)** need the incident team. No individual blame; focus on systems and conditions.
 
 ## Summary
 
