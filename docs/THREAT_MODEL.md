@@ -1,4 +1,4 @@
-# Threat model (v0.4.1)
+# Threat model (v0.5.0)
 
 Scope: the local CLI, the report generators, the loopback API, and the opt-in connector package. A team server does not exist. `connect` does not run unless `--execute` is passed.
 

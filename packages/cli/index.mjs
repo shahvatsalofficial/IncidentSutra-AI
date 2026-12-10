@@ -15,8 +15,15 @@ import {startServer} from '../server/index.mjs';
 import {TOOL} from '../core/meta.mjs';
 import {STACKS, stackSyntaxOk, readiness, appendLedger, verifyLedger, ruledOut, runRealCorpus, shareSafe, provenanceStatement, scaleCeiling, blastRadius, exportReport, compareHtml, explainHypothesis, triageText, suggest, completionScript, skillAction, tokenFileAllowed, EXIT_CODES} from '../core/release040.mjs';
 import {runConnector} from '../connectors/client.mjs';
+import {buildPack, packBytes, signPack, verifyPack, importPack, loadStored, thirdPartyNotices, DEFAULT_MAX_AGE_DAYS} from '../intel/pack.mjs';
+import {ingestSource, mergeRecords} from '../intel/sources.mjs';
+import {runIntel} from '../intel/analysis.mjs';
+import {detectStack, matchAdvisories, checkEol} from '../intel/stack.mjs';
+import {scanPath, scanGitLog, publishCheck, runbooksFor, rawSecrets, PROVIDERS} from '../intel/secrets.mjs';
+import {brief, watchDigest, digestMarkdown, ask, serveStdio} from '../intel/assistant.mjs';
+import {updateIntel, leakWatch} from '../intel/network.mjs';
 
-const COMMANDS = ['doctor', 'analyze', 'verify', 'sign', 'compare', 'redact', 'audit', 'benchmark', 'skills', 'serve', 'collect', 'check', 'triage', 'explain', 'export', 'connect', 'completion', 'blast'];
+const COMMANDS = ['doctor', 'analyze', 'verify', 'sign', 'compare', 'redact', 'audit', 'benchmark', 'skills', 'serve', 'collect', 'check', 'triage', 'explain', 'export', 'connect', 'completion', 'blast', 'intel', 'stack', 'secrets', 'publish-check', 'brief', 'watch', 'ask', 'mcp'];
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const args = process.argv.slice(2);
@@ -48,6 +55,17 @@ Usage:
   incidentsutra connect --kind prometheus|loki|sentry --base-url <https-url> [--query <text>] [--execute]
   incidentsutra completion bash|zsh|fish|powershell
   incidentsutra blast --input <file-or-folder>
+  incidentsutra analyze ... [--intel <pack.json|store>] [--intel-key <public.pem>] [--require-signed-intel] [--security]
+  incidentsutra intel build --manifest <file> --out <pack.json> | sign --pack <pack> --key <private.pem> | verify --pack <pack> [--key <public.pem>] [--require-signature]
+  incidentsutra intel import --pack <pack> [--store <dir>] [--key <public.pem>] [--require-signature] [--force] | status [--store <dir>] [--max-age-days 14]
+  incidentsutra intel update --allow-network --url <https-url> --key <public.pem> [--store <dir>]
+  incidentsutra stack --input <file-or-folder> [--intel <pack>]
+  incidentsutra secrets scan --input <path> [--git-log <file>] | watch --input <path> --allow-network --endpoint <https-url>
+  incidentsutra publish-check --input <path> [--git-log <file>]      exits 2 when a key is found
+  incidentsutra brief --report <report.json> [--intel <pack>] [--previous <pack>]
+  incidentsutra watch --old <pack> --new <pack> [--report <report.json>] [--out <directory>]
+  incidentsutra ask "<question>" --intel <pack> [--report <report.json>]
+  incidentsutra mcp --report <report.json> [--intel <pack>]          read-only MCP server on stdio
   incidentsutra --version
 
 Examples:
@@ -103,6 +121,101 @@ async function installSkills(host, project) {
   console.log(JSON.stringify({host, project: abs, installed: count, directory: HOSTS[host]}, null, 2));
 }
 
+const storeDir = () => path.resolve(value('--store', process.env.INCIDENTSUTRA_INTEL_DIR ?? '.incidentsutra/intel'));
+async function publicKeyArg(key) { return key ? fs.readFile(path.resolve(key), 'utf8') : ''; }
+// Loads and verifies a pack. A bad digest, or a bad signature against a supplied key, stops the run.
+async function loadPackArg(arg) {
+  const publicPem = await publicKeyArg(value('--intel-key', value('--key')));
+  const maxAgeDays = intOpt('--max-age-days', DEFAULT_MAX_AGE_DAYS, 1, 3650);
+  const requireSignature = flag('--require-signed-intel') || flag('--require-signature');
+  let result, pack;
+  if (arg === 'store') {
+    result = await loadStored(storeDir(), {publicPem, requireSignature, maxAgeDays});
+    pack = result.pack;
+  } else {
+    const file = path.resolve(arg), bytes = await fs.readFile(file);
+    let signature = '';
+    try { signature = await fs.readFile(value('--signature', file + '.sig'), 'utf8'); } catch { signature = ''; }
+    result = verifyPack(bytes, {signature, publicPem, requireSignature, maxAgeDays});
+    pack = result.ok ? JSON.parse(bytes.toString('utf8')) : null;
+  }
+  if (!result.ok) throw new Error(`Intel pack failed verification: ${result.issues.slice(0, 3).join('; ')}`);
+  if (result.stale) console.error(`IncidentSutra warning: Intel pack as of ${result.meta.asOf} is ${result.meta.ageDays} days old (limit ${maxAgeDays}). Advisories and end-of-life data may be out of date.`);
+  if (result.meta.synthetic) console.error('IncidentSutra warning: this Intel pack contains synthetic example records. Do not use it as real incident history.');
+  return {pack, meta: {...result.meta, trust: result.trust}, result};
+}
+
+async function intelCommand() {
+  const action = args[1];
+  if (action === 'build') {
+    const manifestPath = path.resolve(value('--manifest') ?? ''), out = value('--out');
+    if (!value('--manifest') || !out) throw new Error('--manifest and --out are required');
+    const manifest = JSON.parse(await fs.readFile(manifestPath, 'utf8'));
+    const parts = [], sources = [];
+    for (const d of manifest.sources ?? []) {
+      const file = path.resolve(path.dirname(manifestPath), String(d.file ?? ''));
+      if (!contained(path.dirname(manifestPath), file)) throw new Error(`Source file escapes the manifest directory: ${d.id}`);
+      const ingested = ingestSource(d, await fs.readFile(file));
+      sources.push(ingested.source); parts.push(ingested.records);
+    }
+    const pack = buildPack({version: manifest.version, asOf: manifest.asOf, builtAt: manifest.builtAt ?? manifest.asOf, synthetic: manifest.synthetic, sources, records: mergeRecords(parts), builder: {name: TOOL.cli, version: TOOL.version}});
+    const outPath = path.resolve(out);
+    await fs.mkdir(path.dirname(outPath), {recursive: true});
+    await fs.writeFile(outPath, packBytes(pack));
+    await fs.writeFile(path.join(path.dirname(outPath), 'THIRD_PARTY_NOTICES.md'), thirdPartyNotices(pack));
+    return console.log(JSON.stringify({pack: outPath, version: pack.version, asOf: pack.asOf, records: Object.fromEntries(Object.entries(pack.records).map(([k, v]) => [k, v.length])), notices: path.join(path.dirname(outPath), 'THIRD_PARTY_NOTICES.md')}, null, 2));
+  }
+  if (action === 'sign') {
+    const packPath = path.resolve(value('--pack') ?? ''), key = value('--key');
+    if (!value('--pack') || !key) throw new Error('--pack and --key are required');
+    const bytes = await fs.readFile(packPath);
+    if (!verifyPack(bytes).ok) throw new Error('Refusing to sign a pack that fails verification');
+    await writePrivate(path.dirname(packPath), path.basename(packPath) + '.sig', signPack(bytes, await fs.readFile(path.resolve(key))) + '\n');
+    return console.log(JSON.stringify({signature: packPath + '.sig', note: 'Detached Ed25519 over the exact pack bytes. You choose which public key to trust.'}, null, 2));
+  }
+  if (action === 'verify') {
+    if (!value('--pack')) throw new Error('--pack is required');
+    const {meta, result} = await loadPackArg(value('--pack')).catch(e => ({meta: null, result: {ok: false, trust: 'unverified', issues: [e.message]}}));
+    console.log(JSON.stringify({ok: result.ok, trust: result.trust, issues: result.issues, stale: result.stale ?? false, meta}, null, 2));
+    if (!result.ok) process.exitCode = 2;
+    return;
+  }
+  if (action === 'import') {
+    if (!value('--pack')) throw new Error('--pack is required');
+    const file = path.resolve(value('--pack')), bytes = await fs.readFile(file);
+    let signature = '';
+    try { signature = await fs.readFile(value('--signature', file + '.sig'), 'utf8'); } catch { signature = ''; }
+    const res = await importPack(storeDir(), bytes, {signature, publicPem: await publicKeyArg(value('--key')), requireSignature: flag('--require-signature'), force: flag('--force')});
+    console.log(JSON.stringify({imported: res.imported, trust: res.trust, issues: res.issues, store: res.store ?? null, meta: res.meta}, null, 2));
+    if (!res.imported) process.exitCode = 2;
+    return;
+  }
+  if (action === 'status') {
+    const maxAgeDays = intOpt('--max-age-days', DEFAULT_MAX_AGE_DAYS, 1, 3650);
+    let res;
+    try { res = await loadStored(storeDir(), {publicPem: await publicKeyArg(value('--key')), maxAgeDays}); } catch (e) { res = {ok: false, issues: [e.code === 'ENOENT' ? 'No pack imported yet. Run intel import.' : e.message]}; }
+    console.log(JSON.stringify({ok: res.ok, trust: res.trust ?? 'unverified', stale: res.stale ?? null, maxAgeDays, meta: res.meta ?? null, issues: res.issues}, null, 2));
+    if (!res.ok || res.stale) process.exitCode = 2;
+    return;
+  }
+  if (action === 'update') {
+    const res = await updateIntel({url: value('--url') ?? '', publicPem: await publicKeyArg(value('--key')), store: storeDir(), allowNetwork: flag('--allow-network'), allowLoopback: process.env.INCIDENTSUTRA_ALLOW_LOOPBACK === '1', allowHosts: process.env.INCIDENTSUTRA_ALLOW_LOOPBACK === '1' ? ['127.0.0.1', 'localhost', 'shahvatsalofficial.github.io'] : undefined, force: flag('--force')});
+    console.log(JSON.stringify({imported: res.imported, trust: res.trust, issues: res.issues, meta: res.meta}, null, 2));
+    if (!res.imported) process.exitCode = 2;
+    return;
+  }
+  throw new Error('Choose intel build, sign, verify, import, status or update');
+}
+
+async function secretsInput() {
+  const input = value('--input'), gitLog = value('--git-log');
+  if (!input && !gitLog) throw new Error('--input or --git-log is required');
+  let findings = [], files = 0, skipped = 0;
+  if (input) { const r = await scanPath(input); findings = r.findings; files = r.files; skipped = r.skipped; }
+  if (gitLog) findings.push(...scanGitLog(await fs.readFile(path.resolve(gitLog), 'utf8'), {}));
+  return {findings, files, skipped};
+}
+
 async function main() {
   if (command === '--version' || command === '-v' || command === 'version') return console.log(TOOL.version);
   if (command === 'help' || flag('--help') || flag('-h')) return usage();
@@ -110,7 +223,7 @@ async function main() {
     const body = {
       name: TOOL.name, version: TOOL.version, ruleVersion: TOOL.ruleVersion, runtime: process.version, offline: true, aiApiKeyRequired: false, platform: process.platform,
       capabilities: ['json/jsonl/csv/log and OTLP logs, metrics and spans', 'strict RFC3339 plus opt-in epoch, Apache and syslog time', 'competing hypotheses with contradictions', 'read-only diagnostics catalogue (never executed)', 'MD, HTML, JSON and postmortem reports', 'report digest verification, source re-hash, optional Ed25519 detached signature', 'redaction preview', 'automated self-audit', '26-case synthetic benchmark', 'read-only loopback API', '20 project-local Agent Skills'],
-      notImplemented: ['live observability connectors', 'LLM inference', 'production remediation', 'multi-tenant server', 'Sigstore keyless signing', 'verified native activation in every IDE'],
+      notImplemented: ['live observability connectors', 'LLM inference', 'production remediation', 'multi-tenant server', 'Sigstore keyless signing', 'verified native activation in every IDE', 'live secret verification (--verify-live)', 'official hosted signed intel pack'],
       optionalPackages: ['packages/connectors (dry-run unless connect --execute)']
     };
     if (flag('--bench')) {
@@ -143,7 +256,12 @@ async function main() {
       time: timeOpts(),
       keepNetworkIds: flag('--keep-network-ids')
     });
-    const report = analyzeIncident(data, {windowMinutes: wm, synthetic: flag('--synthetic'), ruledOut: ledgerRuled});
+    let intel;
+    if (value('--intel') || flag('--security')) {
+      const loaded = value('--intel') ? await loadPackArg(value('--intel')) : {pack: null, meta: null};
+      intel = runIntel(data, {pack: loaded.pack, meta: loaded.meta, security: flag('--security')});
+    }
+    const report = analyzeIncident(data, {windowMinutes: wm, synthetic: flag('--synthetic'), ruledOut: ledgerRuled, intel});
     const output = await prepareOut(path.resolve(out), {force: flag('--force')});
     const umaskOk = flag('--umask-ok');
     const write = (name, content) => writePrivate(output, name, content, {umaskOk});
@@ -350,6 +468,69 @@ async function main() {
     if (!kind || !baseUrl) throw new Error('--kind and --base-url are required');
     const result = await runConnector(kind, {baseUrl, query: value('--query'), org: value('--org'), project: value('--project'), timeoutMs: 5000, maxBytes: 1_000_000}, {dryRun: !flag('--execute'), allowLoopback: process.env.INCIDENTSUTRA_ALLOW_LOOPBACK === '1'});
     return console.log(JSON.stringify(result, null, 2));
+  }
+  if (command === 'intel') return intelCommand();
+  if (command === 'stack') {
+    const input = value('--input'); if (!input) throw new Error('--input is required');
+    const data = await loadEvents(input, {time: timeOpts()});
+    const stack = detectStack(data.events), body = {label: 'observed', ...stack};
+    if (value('--intel')) {
+      const {pack, meta} = await loadPackArg(value('--intel'));
+      body.pack = {version: meta.version, asOf: meta.asOf, trust: meta.trust};
+      body.advisories = matchAdvisories(stack.components, pack);
+      body.endOfLife = checkEol(stack.components, pack, data.events.at(-1).timestamp);
+    }
+    return console.log(JSON.stringify(body, null, 2));
+  }
+  if (command === 'secrets') {
+    if (args[1] === 'scan') {
+      const r = await secretsInput();
+      return console.log(JSON.stringify({files: r.files, skipped: r.skipped, found: r.findings.length, findings: r.findings, runbooks: runbooksFor(r.findings), providersCovered: PROVIDERS.length, note: 'No secret value is printed. Findings show provider, location, first 4 and last 2 characters, and a hash prefix.'}, null, 2));
+    }
+    if (args[1] === 'watch') {
+      const input = value('--input'); if (!input) throw new Error('--input is required');
+      const texts = [];
+      const st = await fs.stat(path.resolve(input));
+      if (st.isFile()) texts.push(await fs.readFile(path.resolve(input), 'utf8'));
+      else throw new Error('secrets watch takes one file');
+      const found = texts.flatMap(t => rawSecrets(t));
+      const res = await leakWatch(found, {endpoint: value('--endpoint'), allowNetwork: flag('--allow-network'), allowLoopback: process.env.INCIDENTSUTRA_ALLOW_LOOPBACK === '1'});
+      return console.log(JSON.stringify({checked: res.length, leaked: res.filter(r => r.leaked).length, results: res, sent: 'Only the first 5 hex characters of a SHA-1 per secret. The secret never leaves this machine.'}, null, 2));
+    }
+    throw new Error('Choose secrets scan or secrets watch');
+  }
+  if (command === 'publish-check') {
+    const r = await secretsInput(), res = publishCheck(r.findings);
+    console.log(JSON.stringify({ok: res.ok, found: res.found, examplesIgnored: res.examplesIgnored, filesScanned: r.files, findings: res.findings, runbooks: res.runbooks}, null, 2));
+    if (!res.ok) process.exitCode = 2;
+    return;
+  }
+  if (command === 'brief') {
+    const report = await json(value('--report') ?? '');
+    const pack = value('--intel') ? (await loadPackArg(value('--intel'))).pack : null;
+    const previous = value('--previous') ? (await loadPackArg(value('--previous'))).pack : null;
+    return console.log(JSON.stringify(brief(report, pack, {previous}), null, 2));
+  }
+  if (command === 'watch') {
+    if (!value('--old') || !value('--new')) throw new Error('--old and --new are required');
+    const oldPack = (await loadPackArg(value('--old'))).pack, newPack = (await loadPackArg(value('--new'))).pack;
+    const report = value('--report') ? await json(value('--report')) : null;
+    const digest = watchDigest(oldPack, newPack, report);
+    if (value('--out')) { const d = await prepareOut(path.resolve(value('--out')), {force: flag('--force')}); await writePrivate(d, `intel-digest-${newPack.asOf.slice(0, 10)}.md`, digestMarkdown(digest), {umaskOk: flag('--umask-ok')}); }
+    return console.log(JSON.stringify(digest, null, 2));
+  }
+  if (command === 'ask') {
+    const question = args[1];
+    if (!question || question.startsWith('--')) throw new Error('Give a question in quotes');
+    const pack = value('--intel') ? (await loadPackArg(value('--intel'))).pack : null;
+    const report = value('--report') ? await json(value('--report')) : null;
+    return console.log(JSON.stringify(ask(question.slice(0, 300), pack, report), null, 2));
+  }
+  if (command === 'mcp') {
+    const report = await json(value('--report') ?? '');
+    const pack = value('--intel') ? (await loadPackArg(value('--intel'))).pack : null;
+    serveStdio({report, pack, version: TOOL.version}, process.stdin, process.stdout);
+    return;
   }
   if (command === 'completion') return console.log(completionScript(args[1]));
   if (command === 'blast') {

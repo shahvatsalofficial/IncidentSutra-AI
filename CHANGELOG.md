@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.5.0 — 2026-12-10
+
+- **IncidentSutra Intel (`incidentsutra.intel.v1`):** signed offline knowledge packs (`intel build|sign|verify|import|status|update`) with detached Ed25519 signatures, rollback protection, staleness gates, and fail-closed licence/provenance manifests (`THIRD_PARTY_NOTICES.md` per pack). Intel output is always labelled external and dated, never mixed with Observed evidence.
+- **Stack fingerprinting (`stack`):** 66 deterministic rules with false-positive guards, version-range advisory matching (`R-ADV-001`, always labelled `possible`), and CISA KEV links.
+- **Cloud and provider correlation:** AWS/Azure/GCP audit-log indicators, Kubernetes pod failure reasons, multi-region and multi-cloud warnings, and provider incident overlap (`R-PRV-001`, separated as "observed" vs "provider said").
+- **Exposed-key detection (`secrets scan|watch`, `publish-check`):** 58 provider detectors (22 core + 36 extended), GitHub/npm CRC32-base62 checksum validation, entropy and example filtering, git-log patch scanning, provider runbooks, `publish-check` exit code 2 on real keys, and opt-in k-anonymity leak watch. Secrets are never printed. `--verify-live` is not implemented.
+- **Security-incident mode (`analyze --security`):** 30 data-driven rules in `rules/security/*.json` mapped to MITRE ATT&CK ids, "Could this be a security incident?" fork with preserve-evidence guidance (`R-SEC-001`, indicator only — never "breach confirmed").
+- **End-of-life and version drift:** UTC calendar-day EOL math across time zones, upgrade targets, and factual wording ("no longer receives fixes", never claiming a vulnerability).
+- **Assistants and read-only MCP (`brief`, `watch`, `ask`, `mcp`):** newline-delimited JSON-RPC 2.0 stdio MCP server (`2024-11-05`) with 6 read-only tools, 16,000-char output caps, and untrusted-data markers.
+- **Brand kit and GitHub Actions:** synced Drive brand icons (`favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512-maskable.png`, `social-card.png`), added composite `publish-check` GitHub Action and scheduled `intel-pack.yml` workflow.
+
 ## 0.4.1 — 2026-12-10 — connector hardening
 
 - `connect --execute` now connects only to the address that passed the SSRF check. A second DNS answer cannot swap it (DNS rebinding).

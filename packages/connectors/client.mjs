@@ -68,6 +68,18 @@ function requestOnce(url, headers, {timeoutMs, maxBytes, pinned}) {
   });
 }
 
+// Pull-only GET for Intel packs and leak-watch ranges. Same SSRF checks and pinning as the connectors.
+// The host must be on the caller's fixed allowlist. No request body, no cookies, no credentials.
+export async function fetchAllowed(raw, {allowHosts, allowLoopback = false, lookupFn, timeoutMs = 10_000, maxBytes = 64 * 1024 * 1024} = {}) {
+  if (!Array.isArray(allowHosts) || !allowHosts.length) throw new Error('A host allowlist is required');
+  const u = new URL(raw);
+  if (!allowHosts.includes(u.hostname)) throw new Error(`Host ${u.hostname} is not on the allowlist`);
+  const pinned = await assertPublicUrl(raw, {allowLoopback, lookupFn});
+  const res = await requestOnce(raw, {Accept: 'application/json, text/plain', 'User-Agent': 'incidentsutra-intel'}, {timeoutMs, maxBytes, pinned});
+  if (res.status !== 200) throw new Error(`Unexpected HTTP status ${res.status}`);
+  return res;
+}
+
 export async function runConnector(kind, opts, {dryRun = true, allowLoopback = false, lookupFn, env = process.env} = {}) {
   const query = buildQuery(kind, opts);
   const recorded = {kind: query.kind, url: query.url, query: query.query, credentialEnv: query.credentialEnv, executed: false};

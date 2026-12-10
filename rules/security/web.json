@@ -1,0 +1,162 @@
+[
+ {
+  "id": "S-WEB-001",
+  "title": "SQL injection probe in a request",
+  "attack": {
+   "id": "T1190",
+   "tactic": "Initial Access"
+  },
+  "kind": "match",
+  "match": "\\bunion\\b[^\\n]{0,10}\\bselect\\b|\\bor\\b ?1 ?= ?1|\\bsleep\\(\\d+\\)|\\bwaitfor delay\\b|\\bbenchmark\\(\\d+|'--|%27%20or",
+  "minCount": 1,
+  "windowSec": 0,
+  "groupBy": null,
+  "distinct": null,
+  "requiredFields": [],
+  "falsePositives": "Security scanners you run on purpose; developers testing.",
+  "next": [
+   "Check whether the response codes were 200 or 5xx for these requests",
+   "Check the database error log for the same minutes"
+  ]
+ },
+ {
+  "id": "S-WEB-002",
+  "title": "Script injection probe in a request",
+  "attack": {
+   "id": "T1190",
+   "tactic": "Initial Access"
+  },
+  "kind": "match",
+  "match": "<script\\b|%3cscript|javascript:|onerror ?=|onload ?=",
+  "minCount": 1,
+  "windowSec": 0,
+  "groupBy": null,
+  "distinct": null,
+  "requiredFields": [],
+  "falsePositives": "Content that legitimately contains markup; test traffic.",
+  "next": [
+   "See whether the payload was stored or echoed in a response",
+   "Check the content-security policy header on the page"
+  ]
+ },
+ {
+  "id": "S-WEB-003",
+  "title": "Server-side request forgery probe",
+  "attack": {
+   "id": "T1190",
+   "tactic": "Initial Access"
+  },
+  "kind": "match",
+  "match": "(?:url|uri|redirect|callback|fetch|target)=[^&\\s]{0,40}(?:169\\.254\\.169\\.254|localhost|127\\.0\\.0\\.1|metadata\\.google\\.internal|\\[::1\\])",
+  "minCount": 1,
+  "windowSec": 0,
+  "groupBy": null,
+  "distinct": null,
+  "requiredFields": [],
+  "falsePositives": "Internal health checks that call themselves.",
+  "next": [
+   "Check outbound connections from the app to metadata and internal addresses",
+   "Check whether the app role credentials were used from a new place"
+  ]
+ },
+ {
+  "id": "S-WEB-004",
+  "title": "Path traversal probe",
+  "attack": {
+   "id": "T1083",
+   "tactic": "Discovery"
+  },
+  "kind": "match",
+  "match": "(?:\\.\\./){2,}|%2e%2e%2f|\\.\\.\\\\|/etc/passwd|\\bwin\\.ini\\b|\\bboot\\.ini\\b",
+  "minCount": 1,
+  "windowSec": 0,
+  "groupBy": null,
+  "distinct": null,
+  "requiredFields": [],
+  "falsePositives": "Scanners; broken relative links in a client.",
+  "next": [
+   "Check the response size for those requests",
+   "Check whether the file read succeeded"
+  ]
+ },
+ {
+  "id": "S-WEB-005",
+  "title": "Log4Shell-style JNDI lookup string",
+  "attack": {
+   "id": "T1190",
+   "tactic": "Initial Access"
+  },
+  "kind": "match",
+  "match": "\\$\\{(?:jndi|\\$\\{|lower|upper)[^}]{0,60}(?:ldap|rmi|dns|ldaps|iiop)",
+  "minCount": 1,
+  "windowSec": 0,
+  "groupBy": null,
+  "distinct": null,
+  "requiredFields": [],
+  "falsePositives": "Vulnerability scanners you run.",
+  "next": [
+   "Check the logging library version in use",
+   "Check outbound LDAP or DNS from the host to unusual names"
+  ]
+ },
+ {
+  "id": "S-WEB-006",
+  "title": "Possible web shell request",
+  "attack": {
+   "id": "T1505.003",
+   "tactic": "Persistence"
+  },
+  "kind": "match",
+  "match": "(?:c99|r57|b374k|wso|china ?chopper|webshell)\\.(?:php|jsp|aspx?)|\\bcmd=(?:whoami|id|ls|cat|dir)\\b|\\bshell\\.(?:php|jsp|aspx?)\\?",
+  "minCount": 1,
+  "windowSec": 0,
+  "groupBy": null,
+  "distinct": null,
+  "requiredFields": [],
+  "falsePositives": "Security training files.",
+  "next": [
+   "List new or changed files in web-served directories",
+   "Compare file hashes with the last known release"
+  ]
+ },
+ {
+  "id": "S-WEB-007",
+  "title": "Command injection probe",
+  "attack": {
+   "id": "T1059",
+   "tactic": "Execution"
+  },
+  "kind": "match",
+  "match": "(?:;|\\||&&|%3b|%7c)\\s?(?:cat|ls|id|whoami|wget|curl|nc|bash|sh)\\b[^\\n]{0,60}",
+  "minCount": 1,
+  "windowSec": 0,
+  "groupBy": null,
+  "distinct": null,
+  "requiredFields": [],
+  "falsePositives": "Legitimate shell scripts that log command lines.",
+  "next": [
+   "Check process creation logs on the host at the same time",
+   "Check outbound connections that followed"
+  ]
+ },
+ {
+  "id": "S-WEB-008",
+  "title": "Known scanner user agent",
+  "attack": {
+   "id": "T1595",
+   "tactic": "Reconnaissance"
+  },
+  "kind": "match",
+  "match": "sqlmap|nikto|nmap|masscan|acunetix|nessus|wpscan|dirbuster|gobuster|zgrab",
+  "minCount": 1,
+  "windowSec": 0,
+  "groupBy": null,
+  "distinct": null,
+  "requiredFields": [],
+  "falsePositives": "Your own scheduled security scans.",
+  "next": [
+   "Confirm whether you run scans from this address",
+   "Check the rate of requests from the same source"
+  ]
+ }
+]

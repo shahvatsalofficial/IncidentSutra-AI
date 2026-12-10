@@ -1,4 +1,5 @@
 import {escapeHtml as h, mdCell, page} from './theme.mjs';
+import {intelMarkdown, intelHtml} from './intel.mjs';
 
 const list = a => (a && a.length ? a.join(', ') : 'none');
 
@@ -59,6 +60,7 @@ export function toMarkdown(report) {
   }
   if (report.alertStorms?.length) L.push('## Alert storms', '', ...report.alertStorms.map(a => `- ${a.count} signals between ${a.start} and ${a.end} (${a.services.join(', ')})`), '');
   if (report.metricSeries?.length) L.push('## Observed metric series', '', '| Series | Points | First | Last | Min | Max |', '|---|---|---|---|---|---|', ...report.metricSeries.map(m => `| ${mdCell(m.name)} | ${m.points} | ${m.first.value} | ${m.last.value} | ${m.min} | ${m.max} |`), '');
+  L.push(...intelMarkdown(report));
   L.push('## Evidence gaps (unknown)', '', ...(report.gaps.length ? report.gaps.map(g => `- **${g.kind}**: ${g.message}`) : ['- none detected by the built-in checks']), '');
   L.push('## Ingestion quality and privacy', '',
     `- Files: ${report.sources.length}; rejected records: ${report.ingestionErrors.length}; skipped inputs: ${report.skippedInputs.length}; duplicate records dropped: ${report.duplicatesDropped.length}`,
@@ -116,6 +118,7 @@ ${report.synthetic ? '<div class="banner" role="note">SYNTHETIC DATA — this re
 <section id="hypotheses"><h2>Competing hypotheses</h2><p>None is confirmed. Each lists what would have to be true, what contradicts it, and read-only checks that would discriminate between them.</p>${hyps}</section>
 ${report.alertStorms.length ? `<section><h2>Alert storms</h2><ul>${report.alertStorms.map(a => `<li>${a.count} signals from ${h(a.start)} to ${h(a.end)} (${h(a.services.join(', '))})</li>`).join('')}</ul></section>` : ''}
 <section><h2>Observed metric series</h2>${metrics}</section>
+${intelHtml(report)}
 <section id="gaps"><h2>Evidence gaps</h2><ul>${gaps}</ul></section>
 ${Array.isArray(report.ruledOut) ? `<section id="ruled-out"><h2>What we ruled out</h2>${report.ruledOut.length ? `<ul>${report.ruledOut.map(r => `<li>${h(r.hypothesis)} via ${h(r.check)}. ${h(r.note)}</li>`).join('')}</ul>` : '<p>No contradicted checks in the ledger.</p>'}</section>` : ''}
 <section id="quality"><h2>Ingestion quality &amp; privacy</h2><ul><li>Files ${report.sources.length}; rejected records ${report.ingestionErrors.length}; skipped inputs ${report.skippedInputs.length}; duplicate records dropped ${report.duplicatesDropped.length}</li><li>UTC offsets: ${h(Object.entries(report.quality.utcOffsets).map(([k, v]) => `${k}×${v}`).join(', ') || 'n/a')} · precisions: ${h(Object.entries(report.quality.timePrecisions).map(([k, v]) => `${k}×${v}`).join(', ') || 'n/a')}</li><li>Clock skew: ${h(report.quality.clockSkew)}. ${h(report.quality.note)}</li><li>Redactions applied: ${report.privacy.redactions}. ${h(report.privacy.policy)}.</li></ul>${report.ingestionErrors.length ? `<h3>Rejected records</h3><ul>${report.ingestionErrors.slice(0, 20).map(e => `<li>${h(e.file)}#${e.record}: ${h(e.error)}</li>`).join('')}</ul>` : ''}</section>
