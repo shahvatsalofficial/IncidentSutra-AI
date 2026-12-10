@@ -1,0 +1,82 @@
+[
+ {
+  "id": "S-EVA-001",
+  "title": "Logging or audit service stopped",
+  "attack": {
+   "id": "T1562.001",
+   "tactic": "Defense Evasion"
+  },
+  "kind": "match",
+  "match": "(?:auditd|rsyslog|syslog|eventlog)[^\\n]{0,30}(?:stopped|disabled|stop-service)|Stop-Service[^\\n]{0,20}eventlog|logging (?:was )?disabled",
+  "minCount": 1,
+  "windowSec": 0,
+  "groupBy": null,
+  "distinct": null,
+  "requiredFields": [],
+  "falsePositives": "Maintenance windows.",
+  "next": [
+   "Check for a maintenance ticket",
+   "Check when logging resumed and what is missing in between"
+  ]
+ },
+ {
+  "id": "S-EVA-002",
+  "title": "Command history or event log cleared",
+  "attack": {
+   "id": "T1070",
+   "tactic": "Defense Evasion"
+  },
+  "kind": "match",
+  "match": "history -c|unset HISTFILE|HISTSIZE=0|Clear-EventLog|wevtutil cl|event log (?:was )?cleared",
+  "minCount": 1,
+  "windowSec": 0,
+  "groupBy": null,
+  "distinct": null,
+  "requiredFields": [],
+  "falsePositives": "Rare; some cleanup scripts.",
+  "next": [
+   "Identify the account",
+   "Look for copies in your central log store"
+  ]
+ },
+ {
+  "id": "S-EVA-003",
+  "title": "Log files removed",
+  "attack": {
+   "id": "T1070.002",
+   "tactic": "Defense Evasion"
+  },
+  "kind": "match",
+  "match": "\\brm\\b[^\\n]{0,20}/var/log|\\bshred\\b[^\\n]{0,20}/var/log|truncate[^\\n]{0,20}/var/log",
+  "minCount": 1,
+  "windowSec": 0,
+  "groupBy": null,
+  "distinct": null,
+  "requiredFields": [],
+  "falsePositives": "Disk cleanup jobs.",
+  "next": [
+   "Check log shipping up to that time",
+   "Check the account that ran it"
+  ]
+ },
+ {
+  "id": "S-EVA-004",
+  "title": "Host security control turned off",
+  "attack": {
+   "id": "T1562.004",
+   "tactic": "Defense Evasion"
+  },
+  "kind": "match",
+  "match": "setenforce 0|ufw disable|systemctl stop (?:firewalld|apparmor)|Set-MpPreference[^\\n]{0,30}-DisableRealtimeMonitoring|netsh advfirewall set allprofiles state off",
+  "minCount": 1,
+  "windowSec": 0,
+  "groupBy": null,
+  "distinct": null,
+  "requiredFields": [],
+  "falsePositives": "Troubleshooting by operators.",
+  "next": [
+   "Check whether it was turned back on",
+   "Check what happened on the host while it was off"
+  ]
+ }
+]

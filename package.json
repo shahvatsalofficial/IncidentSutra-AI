@@ -1,8 +1,8 @@
 {
   "name": "incidentsutra",
-  "version": "0.4.1",
-  "description": "IncidentSutra AI: offline, read-only incident evidence CLI. Builds auditable UTC timelines and competing hypotheses from logs, metrics and deployments, with MD/HTML/JSON reports, an automated audit and 20 portable agent skills for Claude Code, Cursor, Codex, Gemini CLI and Copilot.",
-  "keywords": ["incident-response", "sre", "postmortem", "observability", "root-cause-analysis", "timeline", "opentelemetry", "on-call", "blameless", "agent-skills", "claude-code", "cursor", "codex", "gemini-cli", "copilot", "ai-agents", "offline", "privacy", "cli"],
+  "version": "0.5.0",
+  "description": "IncidentSutra AI: offline, read-only incident evidence and Intel CLI. Builds auditable UTC timelines, competing hypotheses, stack fingerprints, EOL/advisory/provider checks, exposed-key scans, security-incident indicators, and a read-only MCP server, with 20 portable agent skills.",
+  "keywords": ["incident-response", "sre", "postmortem", "observability", "root-cause-analysis", "timeline", "opentelemetry", "on-call", "blameless", "intel", "cve", "kev", "eol", "secret-scanning", "mcp", "agent-skills", "claude-code", "cursor", "codex", "gemini-cli", "copilot", "ai-agents", "offline", "privacy", "cli"],
   "license": "Apache-2.0",
   "author": "Vatsal Shah <https://github.com/shahvatsalofficial>",
   "homepage": "https://github.com/shahvatsalofficial/IncidentSutra-AI#readme",

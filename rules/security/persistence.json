@@ -1,0 +1,82 @@
+[
+ {
+  "id": "S-PER-001",
+  "title": "Scheduled job created",
+  "attack": {
+   "id": "T1053",
+   "tactic": "Persistence"
+  },
+  "kind": "match",
+  "match": "\\bcrontab -[el]|schtasks(?:\\.exe)? /create|New-ScheduledTask",
+  "minCount": 1,
+  "windowSec": 0,
+  "groupBy": null,
+  "distinct": null,
+  "requiredFields": [],
+  "falsePositives": "Normal operations changes.",
+  "next": [
+   "Match the job to a change record",
+   "Read the job command"
+  ]
+ },
+ {
+  "id": "S-PER-002",
+  "title": "SSH key added",
+  "attack": {
+   "id": "T1098.004",
+   "tactic": "Persistence"
+  },
+  "kind": "match",
+  "match": "authorized_keys|ssh-(?:rsa|ed25519) [A-Za-z0-9+/]{20,}[^\\n]{0,30}added",
+  "minCount": 1,
+  "windowSec": 0,
+  "groupBy": null,
+  "distinct": null,
+  "requiredFields": [],
+  "falsePositives": "A new engineer joining.",
+  "next": [
+   "Compare the key fingerprint with known staff keys",
+   "Check logins using that key"
+  ]
+ },
+ {
+  "id": "S-PER-003",
+  "title": "Service or unit enabled",
+  "attack": {
+   "id": "T1543",
+   "tactic": "Persistence"
+  },
+  "kind": "match",
+  "match": "systemctl enable|\\bsc(?:\\.exe)? create|New-Service",
+  "minCount": 1,
+  "windowSec": 0,
+  "groupBy": null,
+  "distinct": null,
+  "requiredFields": [],
+  "falsePositives": "Deployments that install services.",
+  "next": [
+   "Match to a release",
+   "Read the unit file"
+  ]
+ },
+ {
+  "id": "S-PER-004",
+  "title": "Startup entry added",
+  "attack": {
+   "id": "T1547",
+   "tactic": "Persistence"
+  },
+  "kind": "match",
+  "match": "CurrentVersion\\\\Run|\\\\Startup\\\\|launchctl load|/etc/rc\\.local",
+  "minCount": 1,
+  "windowSec": 0,
+  "groupBy": null,
+  "distinct": null,
+  "requiredFields": [],
+  "falsePositives": "Installer behaviour.",
+  "next": [
+   "Find the installing process",
+   "Check the file location and signature"
+  ]
+ }
+]

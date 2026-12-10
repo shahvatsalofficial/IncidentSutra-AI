@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Vatsal Shah
+name: IncidentSutra Publish Check
+description: Scan a repository or directory for exposed credentials before publishing (exits 2 on real findings).
+inputs:
+  path:
+    description: Directory or file to scan
+    required: false
+    default: "."
+  node-version:
+    description: Node.js version to use
+    required: false
+    default: "22"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version: ${{ inputs.node-version }}
+    - name: Run incidentsutra publish-check
+      shell: bash
+      env:
+        SCAN_PATH: ${{ inputs.path }}
+      run: npx --yes incidentsutra publish-check --path "$SCAN_PATH"

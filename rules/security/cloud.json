@@ -1,0 +1,62 @@
+[
+ {
+  "id": "S-CLD-001",
+  "title": "Highest-privilege role granted",
+  "attack": {
+   "id": "T1098.003",
+   "tactic": "Privilege Escalation"
+  },
+  "kind": "match",
+  "match": "AdministratorAccess|roles/owner|\\bOwner\\b role|Global Administrator|iam:\\*",
+  "minCount": 1,
+  "windowSec": 0,
+  "groupBy": null,
+  "distinct": null,
+  "requiredFields": [],
+  "falsePositives": "Planned onboarding of platform staff.",
+  "next": [
+   "Match the grant to a ticket",
+   "List actions taken with the new permission"
+  ]
+ },
+ {
+  "id": "S-CLD-002",
+  "title": "Bulk secret reads",
+  "attack": {
+   "id": "T1555",
+   "tactic": "Credential Access"
+  },
+  "kind": "match",
+  "match": "\\b(?:GetSecretValue|AccessSecretVersion|secrets/get|ListSecrets)\\b",
+  "minCount": 20,
+  "windowSec": 600,
+  "groupBy": null,
+  "distinct": null,
+  "requiredFields": [],
+  "falsePositives": "A deploy that loads many secrets at start.",
+  "next": [
+   "Check which principal read them",
+   "Check whether the principal normally reads secrets"
+  ]
+ },
+ {
+  "id": "S-CLD-003",
+  "title": "Storage snapshot or image shared",
+  "attack": {
+   "id": "T1537",
+   "tactic": "Exfiltration"
+  },
+  "kind": "match",
+  "match": "\\b(?:ModifySnapshotAttribute|ModifyImageAttribute|snapshots\\.setIamPolicy)\\b",
+  "minCount": 1,
+  "windowSec": 0,
+  "groupBy": null,
+  "distinct": null,
+  "requiredFields": [],
+  "falsePositives": "Copying images between your own accounts.",
+  "next": [
+   "Check the target account id is yours",
+   "Check who ran the call and from where"
+  ]
+ }
+]

@@ -122,6 +122,67 @@ OTLP `resourceLogs`, `resourceMetrics` (gauge, sum, histogram) and `resourceSpan
 
 Output directories are created mode `0700` and files `0600` on Linux and macOS. Windows does not rewrite ACLs. A non-empty `--out` needs `--force`. A symlinked output path is refused.
 
+## Intel: know the latest without Googling
+
+IncidentSutra Intel adds **signed, offline knowledge packs** (`incidentsutra.intel.v1`) so you can check advisories, end-of-life dates, and provider incidents without sending logs to the internet:
+
+```bash
+npx incidentsutra intel verify --pack examples/intel/sample-pack.json --key examples/intel/sample-pack.pub.pem --require-signature
+npx incidentsutra analyze --input fixtures/intel-demo --out report --intel examples/intel/sample-pack.json --security --synthetic
+```
+
+- **Observed vs Intel:** every report separates **Observed in your logs** from **Intel (external, dated)** and shows the pack age.
+- **Air-gapped friendly:** `intel import` installs a pack from USB or an internal artifact store with rollback and staleness checks. Only `intel update` (opt-in `--allow-network`, allowlisted host, mandatory Ed25519 signature) opens a socket.
+
+### Stack seen in your data (66+ rules)
+
+`incidentsutra stack --input <path>` detects 66 runtimes, frameworks, databases, proxies, queues, and orchestrators (Node.js, Python, Java, Go, Rust, .NET, PHP, Ruby, Express, Next.js, Django, Flask, Spring, Laravel, Nginx, HAProxy, Envoy, PostgreSQL, MySQL, MongoDB, Redis, Elasticsearch, Kafka, Pulsar, Kubernetes, etcd, TiDB, InfluxDB, and more). A product name mentioned inside a message is never treated as a version. Advisory matches (`R-ADV-001`) are always labelled **possible** with the exact version-range test shown.
+
+### Cloud ready
+
+Detects AWS, Azure, and GCP environments, multi-region and multi-cloud spread, 15 audit-log indicators (IAM, KMS, CloudTrail, Azure RBAC, GCP IAM), and 7 Kubernetes pod failure reasons (`CrashLoopBackOff`, `OOMKilled`, `ImagePullBackOff`, `FailedScheduling`, etc.). Provider incident overlap (`R-PRV-001`) always separates what was **observed** from what the **provider said**.
+
+### Leaked a key? 60-second guide
+
+```bash
+npx incidentsutra publish-check --path .
+npx incidentsutra secrets scan --path .
+```
+
+- Scans with **58 provider detectors** (AWS, GitHub, Stripe, Slack, OpenAI, Anthropic, Google, npm, Twilio, SendGrid, Mailgun, Cloudflare, Supabase, private keys, and more).
+- Validates GitHub and npm CRC32-base62 checksums, filters low-entropy noise and `EXAMPLE` placeholders, and **never prints a secret** (only `first4***last2` and a SHA-256 prefix).
+- `publish-check` exits `2` on real findings for pre-commit or CI gates, and prints provider-specific audit and revocation runbooks.
+- Optional k-anonymity leak watch (`secrets watch --allow-network --endpoint <https-url>`) sends only the first 5 hex characters of SHA-1. `--verify-live` is not implemented.
+
+### Reliability vs security
+
+Pass `--security` to `analyze` to run **30 data-driven rules** in `rules/security/*.json` mapped to MITRE ATT&CK technique ids (auth, web, cloud, exfil, persistence, evasion). When indicators appear, the report adds a **"Could this be a security incident?"** fork (`R-SEC-001`) with preserve-evidence guidance. Findings are **indicators only** — never "breach confirmed".
+
+### Version health (end-of-life drift)
+
+When an Intel pack is loaded, `stack` and `analyze` calculate UTC calendar days since end-of-life and show upgrade targets. Output states **"no longer receives fixes"** and never claims a component is vulnerable from its EOL date alone.
+
+### Use with AI assistants (read-only MCP server)
+
+`incidentsutra mcp --pack <pack.json>` exposes 6 read-only tools (`stack`, `advisories`, `eol`, `provider_incidents`, `explain_hypothesis`, `redaction_status`) over stdio JSON-RPC 2.0 (`2024-11-05`) with a 16,000-character output cap and `dataIsUntrusted: true` on every response. Also available from the CLI: `brief`, `watch`, and `ask`.
+
+Copy-paste MCP config (Claude Desktop / Claude Code / Cursor — Codex, Gemini CLI, and Copilot MCP integration is **not** tested in CI):
+
+```json
+{
+  "mcpServers": {
+    "incidentsutra": {
+      "command": "npx",
+      "args": ["-y", "incidentsutra", "mcp", "--pack", "examples/intel/sample-pack.json"]
+    }
+  }
+}
+```
+
+### Where the data comes from and under which licence
+
+Every Intel pack carries a fail-closed provenance manifest: source URL, SPDX licence (`CC0-1.0`, `CC-BY-4.0`, `MIT`, `Apache-2.0`, `US-Gov-Public-Domain`, or `LicenseRef-Author-Synthetic`), retrieval date, SHA-256 of the raw bytes, and attribution. The pack builder refuses any source without an allowed licence and generates `THIRD_PARTY_NOTICES.md` per pack.
+
 ## Agent Skills for your AI coding tool
 
 20 role-specific skills (timeline builder, change detector, hypothesis tester, evidence ledger, privacy guardian, postmortem writer and more) install **project-locally** and never overwrite existing files:

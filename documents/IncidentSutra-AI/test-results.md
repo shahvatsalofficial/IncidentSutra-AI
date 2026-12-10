@@ -4,9 +4,9 @@ Command: `node --test`
 
 | Total | Pass | Fail | Skipped | Exit code |
 | --- | --- | --- | --- | --- |
-| 309 | 309 | 0 | 0 | 0 |
+| 342 | 342 | 0 | 0 | 0 |
 
-Environment: Node v24.15.0, win32/x64, commit `fa4a818`.
+Environment: Node v24.15.0, win32/x64, commit `588d550`.
 
 Skips: Two symlink tests return early when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.
 
@@ -151,6 +151,36 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 - PASS — missing input path fails clearly
 - PASS — skips nested symlinks and records them
 - PASS — rejects a symlink given directly as input
+- PASS — version parsing and comparison are strict and ordered
+- PASS — date maths uses UTC days and cannot change with the host time zone
+- PASS — pack builder fails closed on licence, source and record problems
+- PASS — verification detects tampering, bad signatures and stale packs
+- PASS — import refuses an older pack, keeps the signature and loads back
+- PASS — notices list every source, licence and hash
+- PASS — source adapters keep facts only and leave out unknown end dates
+- PASS — there are at least 60 fingerprint rules and each one has a fixture
+- PASS — a product name in prose is not a version and not a detection
+- PASS — advisory range test shows its work and links to the exploited list
+- PASS — end-of-life wording never claims a vulnerability
+- PASS — cloud environment, audit indicators, kubernetes events and provider overlap
+- PASS — thirty security rules fire on their fixtures and never claim a breach
+- PASS — every detector has a fixture, is found, and its secret never appears in any output
+- PASS — checksums, entropy and examples separate real keys from noise
+- PASS — git history scan reads added lines only and reports the commit
+- PASS — path scan skips symlinks, binaries and big files, and finds seeded keys
+- PASS — runbooks are read-only and cover provider specifics
+- PASS — k-anonymity sends five characters only
+- PASS — security fork, intel section and hypotheses stay hedged
+- PASS — hostile text in pack and report is escaped and never executed
+- PASS — ask quotes the pack or says it is not there
+- PASS — brief and watch summarise without network
+- PASS — MCP server is read-only, bounded and protocol conformant
+- PASS — stdio framing handles parse errors, partial lines and oversized input
+- PASS — update needs the flag, a key, an allowed host and a good signature
+- PASS — leak watch sends five characters and nothing else
+- PASS — CLI builds, signs, verifies, imports, reports status and refuses bad input
+- PASS — CLI analyze with a pack, stack, ask, brief, watch and the MCP server end to end
+- PASS — CLI secrets scan and publish-check exit 2 on a key and 0 on clean input
 - PASS — benchmark has 26 case families, each with expectations
 - PASS — every benchmark case passes
 - PASS — benchmark detects a deliberately wrong expectation
@@ -304,6 +334,9 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 - PASS — codeql.yml: actions are pinned to a full commit or exact image version
 - PASS — codeql.yml: declares permissions, avoids risky triggers and does not keep git credentials
 - PASS — codeql.yml: every job has a time limit
+- PASS — intel-pack.yml: actions are pinned to a full commit or exact image version
+- PASS — intel-pack.yml: declares permissions, avoids risky triggers and does not keep git credentials
+- PASS — intel-pack.yml: every job has a time limit
 - PASS — pages.yml: actions are pinned to a full commit or exact image version
 - PASS — pages.yml: declares permissions, avoids risky triggers and does not keep git credentials
 - PASS — pages.yml: every job has a time limit

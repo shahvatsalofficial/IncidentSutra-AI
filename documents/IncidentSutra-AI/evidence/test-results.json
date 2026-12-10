@@ -2,16 +2,16 @@
   "schema": "incidentsutra.test-evidence/v1",
   "command": "node --test",
   "exitCode": 0,
-  "total": 309,
-  "pass": 309,
+  "total": 342,
+  "pass": 342,
   "fail": 0,
   "skipped": 0,
-  "durationMs": 73288,
+  "durationMs": 53276,
   "environment": {
     "node": "v24.15.0",
     "platform": "win32",
     "arch": "x64",
-    "commit": "fa4a818"
+    "commit": "588d550"
   },
   "skippedReason": "Two symlink tests return early when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.",
   "cases": [
@@ -561,6 +561,126 @@
     },
     {
       "name": "rejects a symlink given directly as input",
+      "status": "pass"
+    },
+    {
+      "name": "version parsing and comparison are strict and ordered",
+      "status": "pass"
+    },
+    {
+      "name": "date maths uses UTC days and cannot change with the host time zone",
+      "status": "pass"
+    },
+    {
+      "name": "pack builder fails closed on licence, source and record problems",
+      "status": "pass"
+    },
+    {
+      "name": "verification detects tampering, bad signatures and stale packs",
+      "status": "pass"
+    },
+    {
+      "name": "import refuses an older pack, keeps the signature and loads back",
+      "status": "pass"
+    },
+    {
+      "name": "notices list every source, licence and hash",
+      "status": "pass"
+    },
+    {
+      "name": "source adapters keep facts only and leave out unknown end dates",
+      "status": "pass"
+    },
+    {
+      "name": "there are at least 60 fingerprint rules and each one has a fixture",
+      "status": "pass"
+    },
+    {
+      "name": "a product name in prose is not a version and not a detection",
+      "status": "pass"
+    },
+    {
+      "name": "advisory range test shows its work and links to the exploited list",
+      "status": "pass"
+    },
+    {
+      "name": "end-of-life wording never claims a vulnerability",
+      "status": "pass"
+    },
+    {
+      "name": "cloud environment, audit indicators, kubernetes events and provider overlap",
+      "status": "pass"
+    },
+    {
+      "name": "thirty security rules fire on their fixtures and never claim a breach",
+      "status": "pass"
+    },
+    {
+      "name": "every detector has a fixture, is found, and its secret never appears in any output",
+      "status": "pass"
+    },
+    {
+      "name": "checksums, entropy and examples separate real keys from noise",
+      "status": "pass"
+    },
+    {
+      "name": "git history scan reads added lines only and reports the commit",
+      "status": "pass"
+    },
+    {
+      "name": "path scan skips symlinks, binaries and big files, and finds seeded keys",
+      "status": "pass"
+    },
+    {
+      "name": "runbooks are read-only and cover provider specifics",
+      "status": "pass"
+    },
+    {
+      "name": "k-anonymity sends five characters only",
+      "status": "pass"
+    },
+    {
+      "name": "security fork, intel section and hypotheses stay hedged",
+      "status": "pass"
+    },
+    {
+      "name": "hostile text in pack and report is escaped and never executed",
+      "status": "pass"
+    },
+    {
+      "name": "ask quotes the pack or says it is not there",
+      "status": "pass"
+    },
+    {
+      "name": "brief and watch summarise without network",
+      "status": "pass"
+    },
+    {
+      "name": "MCP server is read-only, bounded and protocol conformant",
+      "status": "pass"
+    },
+    {
+      "name": "stdio framing handles parse errors, partial lines and oversized input",
+      "status": "pass"
+    },
+    {
+      "name": "update needs the flag, a key, an allowed host and a good signature",
+      "status": "pass"
+    },
+    {
+      "name": "leak watch sends five characters and nothing else",
+      "status": "pass"
+    },
+    {
+      "name": "CLI builds, signs, verifies, imports, reports status and refuses bad input",
+      "status": "pass"
+    },
+    {
+      "name": "CLI analyze with a pack, stack, ask, brief, watch and the MCP server end to end",
+      "status": "pass"
+    },
+    {
+      "name": "CLI secrets scan and publish-check exit 2 on a key and 0 on clean input",
       "status": "pass"
     },
     {
@@ -1173,6 +1293,18 @@
     },
     {
       "name": "codeql.yml: every job has a time limit",
+      "status": "pass"
+    },
+    {
+      "name": "intel-pack.yml: actions are pinned to a full commit or exact image version",
+      "status": "pass"
+    },
+    {
+      "name": "intel-pack.yml: declares permissions, avoids risky triggers and does not keep git credentials",
+      "status": "pass"
+    },
+    {
+      "name": "intel-pack.yml: every job has a time limit",
       "status": "pass"
     },
     {

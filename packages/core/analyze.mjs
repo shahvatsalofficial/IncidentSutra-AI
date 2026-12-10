@@ -1,6 +1,7 @@
 import {sha256, loadEvents} from './ingest.mjs';
 import {TOOL, REPORT_SCHEMA, LEGACY_REPORT_SCHEMAS} from './meta.mjs';
 import {assessClock} from './clock.mjs';
+import {intelHypotheses} from '../intel/analysis.mjs';
 export {toMarkdown, toHTML, toPostmortem, toHypothesisRegister} from '../reporter/index.mjs';
 
 const has = (e, terms) => terms.some(t => e.type.includes(t) || e.severity.includes(t));
@@ -42,13 +43,23 @@ const DIAG = {
     {description: 'Check traffic volume, capacity headroom and external provider notices', permission: 'read:metrics', cost: 'low', expected: 'Traffic spike or provider incident coincident with onset'},
     {description: 'Collect affected-service SLO and error-budget data', permission: 'read:metrics', cost: 'low', expected: 'Quantifies impact and onset'}
   ],
+  security: [
+    {description: 'Preserve evidence first (snapshots, copied logs), then ask your security contact to review the indicators listed in the Intel section', permission: 'read:logs', cost: 'medium', expected: 'An owner confirms or explains each indicator'},
+    {description: 'Check identity-provider and host logs for the accounts and sources named in the indicators', permission: 'read:logs', cost: 'medium', expected: 'Matching activity, or a documented innocent cause'}
+  ],
+  provider: [
+    {description: 'Read the provider status page for the incident listed in the Intel section and compare its times with your onset', permission: 'read:public', cost: 'low', expected: 'Provider impact begins at or before your onset'}
+  ],
+  advisory: [
+    {description: 'Read the advisory text and check whether the vulnerable feature is enabled in your deployment', permission: 'read:source-control', cost: 'low', expected: 'Feature disabled or code path unreachable, or reachable and needing a patch'}
+  ],
   unknown: [
     {description: 'Collect error and alert data and identify affected services and SLO impact', permission: 'read:metrics', cost: 'low', expected: 'Enough signal to form a testable explanation'}
   ]
 };
 const diag = (hid, key) => DIAG[key].map((d, i) => ({id: `${hid}_chk${i + 1}`, class: 'read-only', executed: false, rollback: 'not applicable (read-only)', ...d}));
 
-const RULE_IDS = {'temporal-correlation': 'R-CHG-001', 'dependency-failure': 'R-DEP-001', 'resource-saturation': 'R-SAT-001', 'datastore-issue': 'R-DS-001', 'latent-defect': 'R-LAT-001', 'alternative-explanation': 'R-ALT-001', 'insufficient-evidence': 'R-UNK-001'};
+const RULE_IDS = {'temporal-correlation': 'R-CHG-001', 'dependency-failure': 'R-DEP-001', 'resource-saturation': 'R-SAT-001', 'datastore-issue': 'R-DS-001', 'latent-defect': 'R-LAT-001', 'alternative-explanation': 'R-ALT-001', 'insufficient-evidence': 'R-UNK-001', 'security-indicator': 'R-SEC-001', 'provider-incident': 'R-PRV-001', 'known-advisory': 'R-ADV-001'};
 
 function hypo({kind, family, title, service, reason, mustBeTrue, supporting, contradicting, disconfirming, gaps, diagKey, seed, contradictions = []}) {
   const id = 'hyp_' + sha256(`${kind}:${service}:${seed ?? ''}`).slice(0, 12);
@@ -164,6 +175,9 @@ export function analyzeIncident(data, opts = {}) {
       supporting: ids(si, 5), contradicting: ids(near, 5), disconfirming: ['Evidence tying the errors to a specific supplied change'], gaps: ['Traffic, capacity and external provider status not supplied'], diagKey: 'generic'
     }));
   }
+  for (const h of opts.intel ? intelHypotheses(opts.intel) : []) {
+    hypotheses.push(hypo({kind: h.kind, family: h.family, title: h.title, service: services[0] ?? 'unknown', reason: h.reason, mustBeTrue: h.mustBeTrue, supporting: h.evidence, contradicting: [], disconfirming: h.disconfirming, gaps: h.gaps, diagKey: h.diagKey, seed: h.seed ?? h.kind}));
+  }
   hypotheses.push(hypo({
     kind: 'insufficient-evidence', family: 'unknown', service: services.join(',') || 'unknown', seed: 'unknown',
     title: 'Root cause remains undetermined',
@@ -215,6 +229,7 @@ export function analyzeIncident(data, opts = {}) {
     methodology: {correlationWindowMinutes: windowMinutes, causalInference: 'none', confidence: 'undetermined (no calibrated scoring)', timestampPolicy: 'explicit timezone required; normalized to UTC; sub-millisecond precision kept in timestampNs'}
   };
   if (Array.isArray(opts.ruledOut)) core.ruledOut = opts.ruledOut;
+  if (opts.intel) core.intel = opts.intel;
   return {...core, reportId: 'inc_' + sha256(JSON.stringify(core)).slice(0, 20)};
 }
 

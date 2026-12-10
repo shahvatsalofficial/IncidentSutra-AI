@@ -1,0 +1,82 @@
+[
+ {
+  "id": "S-EXF-001",
+  "title": "Very large export or bulk read",
+  "attack": {
+   "id": "T1530",
+   "tactic": "Collection"
+  },
+  "kind": "match",
+  "match": "(?:exported?|downloaded?|read|returned)[^\\n]{0,20}\\b\\d{6,}\\b ?(?:rows|records)|\\bbulk (?:export|download)\\b",
+  "minCount": 1,
+  "windowSec": 0,
+  "groupBy": null,
+  "distinct": null,
+  "requiredFields": [],
+  "falsePositives": "Planned reporting or backup jobs.",
+  "next": [
+   "Check the requesting account and job name",
+   "Check the size against the normal range"
+  ]
+ },
+ {
+  "id": "S-EXF-002",
+  "title": "Unusually large outbound transfer",
+  "attack": {
+   "id": "T1048",
+   "tactic": "Exfiltration"
+  },
+  "kind": "match",
+  "match": "(?:bytes_out|egress_bytes|bytes_sent|BytesOut)\\W{0,4}\\d{9,}",
+  "minCount": 1,
+  "windowSec": 0,
+  "groupBy": null,
+  "distinct": null,
+  "requiredFields": [],
+  "falsePositives": "Backups, software updates, media delivery.",
+  "next": [
+   "Identify the destination address and owner",
+   "Compare with the same hour in earlier days"
+  ]
+ },
+ {
+  "id": "S-EXF-003",
+  "title": "Very long DNS name",
+  "attack": {
+   "id": "T1071.004",
+   "tactic": "Command and Control"
+  },
+  "kind": "match",
+  "match": "(?:dns|query|lookup)[^\\n]{0,40}\\b[a-z0-9]{50,}\\.[a-z]{2,}\\b",
+  "minCount": 1,
+  "windowSec": 0,
+  "groupBy": null,
+  "distinct": null,
+  "requiredFields": [],
+  "falsePositives": "Some CDN and tracking domains use long labels.",
+  "next": [
+   "Check how many distinct long names one host asked for",
+   "Check whether the same domain repeats with different labels"
+  ]
+ },
+ {
+  "id": "S-EXF-004",
+  "title": "Archive created then uploaded",
+  "attack": {
+   "id": "T1560",
+   "tactic": "Collection"
+  },
+  "kind": "match",
+  "match": "\\b(?:tar|zip|7z|rar)\\b[^\\n]{0,80}\\b(?:curl|wget|scp|rclone|aws s3 cp|gsutil cp)\\b",
+  "minCount": 1,
+  "windowSec": 0,
+  "groupBy": null,
+  "distinct": null,
+  "requiredFields": [],
+  "falsePositives": "A backup script.",
+  "next": [
+   "Find the script owner",
+   "Check where the upload went"
+  ]
+ }
+]
