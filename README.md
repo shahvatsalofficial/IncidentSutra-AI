@@ -29,8 +29,21 @@
 ## Try it in 30 seconds
 
 ```bash
+npx incidentsutra triage --input fixtures/example-incident --no-color
 npx incidentsutra analyze --input fixtures/example-incident --out report --synthetic
 npx incidentsutra verify  --report report/incident-report.json
+```
+
+`triage` prints a short plain summary on the terminal. `analyze` writes the HTML report. The two-event snapshot used in tests looks like this:
+
+```text
+Time: 2026-06-01T03:00:00.000Z -> 2026-06-01T03:01:00.000Z
+Services: checkout
+Events: 2. Changes: 0.
+Top hypotheses (unconfirmed):
+- R-LAT-001 Pre-existing defect or coincidental alert noise for checkout.
+Gaps: missing_metrics, missing_traces, missing_changes
+No cause is confirmed.
 ```
 
 Open `report/incident-report.html` in a browser. Prefer a checkout? `git clone https://github.com/shahvatsalofficial/IncidentSutra-AI && cd IncidentSutra-AI && npm run demo`.
@@ -60,9 +73,10 @@ Everything below is reproducible with one command. Numbers come from real runs, 
 
 | Evidence | Result | Reproduce |
 |---|---|---|
-| Automated tests (`node:test`) | 309 pass, 0 fail on Node 24 / Windows ([test-results](documents/IncidentSutra-AI/test-results.md)) | `npm test` |
+| Automated tests (`node:test`) | 349 pass, 0 fail on Node 24 / Windows ([test-results](documents/IncidentSutra-AI/test-results.md)) | `npm test` |
 | Automated self-audit | 20 checks, see [audit report](documents/IncidentSutra-AI/evidence/audit/audit-report.html) | `npx incidentsutra audit --out audit` |
 | Synthetic benchmark | 26 incident case families, see [07-independent-audit](documents/IncidentSutra-AI/07-independent-audit.md) | `npx incidentsutra benchmark` |
+| Real-incident replay | Cause in the hypothesis list for 21 of 30 synthetic cases. False-confidence rate 0. Unknown-honesty rate 1. `reviewerSignOff` is null. No independent reviewer has signed the corpus. Table: [18-real-incidents](documents/IncidentSutra-AI/18-real-incidents.md) | `npx incidentsutra benchmark --corpus real` |
 | Redaction corpus | 14 synthetic secret classes, none leak into any output | audit check A06 |
 | Prompt-injection corpus | 6 hostile payloads change nothing | audit check A08 |
 | Tamper detection | 6 of 6 mutations caught by `verify` | audit check A10 |
@@ -81,7 +95,7 @@ incidentsutra sign      --report <incident-report.json> --key private.pem
 incidentsutra compare   --baseline <a.json> --candidate <b.json>
 incidentsutra redact    --input <file|dir>            counts of masked values, never the values
 incidentsutra audit     [--out <dir>]                 automated self-audit (JSON, MD, HTML)
-incidentsutra benchmark [--out <dir>]                 26-case synthetic benchmark
+incidentsutra benchmark [--out <dir>] [--corpus real]  26-case synthetic benchmark; --corpus real adds the 30-case replay
 incidentsutra skills list | install --host claude|cursor|antigravity|codex|gemini|copilot|agents --project <dir>
 incidentsutra serve     --report <json> [--port 0]    loopback, bearer-token, GET-only
 incidentsutra doctor [--bench] | --version
@@ -91,7 +105,7 @@ incidentsutra triage --input <file|dir> [--out <dir>] [--format text|json] [--no
 incidentsutra explain <rule-or-id> --report <incident-report.json>
 incidentsutra export --report <json> --to github-issue|jira|confluence|notion|plain
 incidentsutra blast --input <file|dir>
-incidentsutra connect --kind prometheus|loki|sentry --base-url <https-url> [--query <text>] [--execute]
+incidentsutra connect --kind prometheus|loki|sentry|cloudwatch|elasticsearch|opensearch|grafana --base-url <https-url> [--query <text>] [--execute]
 incidentsutra completion bash|zsh|fish|powershell
 incidentsutra skills doctor | update | uninstall --host <host> --project <dir>
 ```
@@ -206,7 +220,7 @@ Roles are instructions, not 20 running models. 13 are backed by CLI behaviour; 7
 
 Working and tested: ingestion, UTC timeline, rule-based hypotheses with stable rule ids, reports, verification, redaction plus an optional share-safe policy, audit, the 26-case benchmark, a 30-case synthetic public-incident replay with no reviewer sign-off, the loopback API, and the skill installer.
 Opt-in and tested against a mock, not against a production endpoint: Prometheus, Loki, and Sentry queries via `connect`. Dry-run is the default.
-Not implemented: Grafana, CloudWatch, Elasticsearch, and OTel Collector connectors; LLM inference; calibrated confidence; a multi-tenant server; Sigstore keyless signing; verified native activation in every IDE; a usability study (the protocol is published, n=0). Optional Ed25519 detached signatures are implemented (`sign`, `verify --require-signature`). A matching digest without that signature is `intact-but-unsigned`. See [ROADMAP.md](ROADMAP.md) and [`docs/STATUS.md`](docs/STATUS.md). This is not a production incident controller and not an automatic root-cause engine.
+Not implemented: OTel Collector connectors; LLM inference; calibrated confidence; a multi-tenant server; Sigstore keyless signing; verified native activation in every IDE; a usability study (the protocol is published, n=0). CloudWatch, Elasticsearch, OpenSearch, and Grafana have simplified GET query URLs only, not the vendor POST APIs. Optional Ed25519 detached signatures are implemented (`sign`, `verify --require-signature`). A matching digest without that signature is `intact-but-unsigned`. See [ROADMAP.md](ROADMAP.md) and [`docs/STATUS.md`](docs/STATUS.md). This is not a production incident controller and not an automatic root-cause engine.
 
 ## Documentation
 
@@ -217,7 +231,7 @@ Full documents live in [`documents/IncidentSutra-AI`](documents/IncidentSutra-AI
 
 **Is this an AI that finds the root cause?** No. It builds evidence and *competing* explanations and refuses to confirm any. Confidence stays `undetermined`.
 **Does it need an API key or internet?** Not for analyze, triage, benchmark, or the loopback API. `connect --execute` is the exception: it sends the query you asked for and reads a token from the environment.
-**Can it connect to Prometheus, Loki or Datadog?** Prometheus, Loki, and Sentry have a dry-run query builder. `--execute` is opt-in and tested only against a local mock. Datadog, Grafana, CloudWatch, and Elasticsearch are not built. You can still export sanitized data and analyze it offline.
+**Can it connect to Prometheus, Loki or Datadog?** Prometheus, Loki, Sentry, CloudWatch, Elasticsearch, OpenSearch, and Grafana have a dry-run query builder. `--execute` is opt-in and tested only against a local mock. CloudWatch, Elasticsearch, OpenSearch, and Grafana use simplified GET paths, not the vendor POST APIs. Datadog is not built. You can still export sanitized data and analyze it offline.
 **How is this different from an observability platform?** It does not collect or store telemetry. It reasons carefully about an exported slice and shows what is unknown.
 **Which Node versions?** 20, 22 and 24.
 **Why was my value masked?** The text matched a secret keyword (`password`, `token`, `secret`, `api_key`, a `_KEY` suffix), a known provider prefix, a URL userinfo, an issuer-valid card, or a high-entropy token sitting next to a keyword. Order ids that are not issuer-valid stay visible. Names and street addresses are not masked.

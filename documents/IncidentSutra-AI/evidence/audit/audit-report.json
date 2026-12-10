@@ -2,7 +2,7 @@
   "schema": "incidentsutra.audit.v1",
   "tool": {
     "name": "incidentsutra",
-    "version": "0.5.0",
+    "version": "0.6.0",
     "ruleVersion": "2026.12-r4"
   },
   "nature": "automated self-audit by the project; not a third-party certification",
@@ -51,7 +51,7 @@
       "area": "determinism",
       "title": "Identical input produces an identical report ID and bytes",
       "status": "pass",
-      "detail": "reportId inc_f9ef7dd780e6a80fd820",
+      "detail": "reportId inc_e9c783c3a43fa398d08f",
       "evidence": []
     },
     {
@@ -149,7 +149,7 @@
       "area": "legal",
       "title": "Documentation does not overclaim (security, accuracy, compliance, readiness)",
       "status": "pass",
-      "detail": "195 documents scanned; no unqualified overclaims",
+      "detail": "202 documents scanned; no unqualified overclaims",
       "evidence": []
     },
     {

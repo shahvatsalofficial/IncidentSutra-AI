@@ -52,7 +52,7 @@ Usage:
   incidentsutra triage --input <file-or-folder> [--out <directory>] [--format text|json] [--no-color]
   incidentsutra explain <hypothesis-id-or-rule> --report <incident-report.json>
   incidentsutra export --report <incident-report.json> --to github-issue|jira|confluence|notion|plain
-  incidentsutra connect --kind prometheus|loki|sentry --base-url <https-url> [--query <text>] [--execute]
+  incidentsutra connect --kind prometheus|loki|sentry|cloudwatch|elasticsearch|opensearch|grafana --base-url <https-url> [--query <text>] [--execute]
   incidentsutra completion bash|zsh|fish|powershell
   incidentsutra blast --input <file-or-folder>
   incidentsutra analyze ... [--intel <pack.json|store>] [--intel-key <public.pem>] [--require-signed-intel] [--security]
@@ -78,6 +78,34 @@ Color: this CLI prints no ANSI color. NO_COLOR and --no-color are accepted.
 Default path is offline. connect opens a socket only with --execute. Sigstore keyless signing is not in this tool.
 Did you mean: unknown commands suggest the nearest command when the edit distance is under 3.`);
 }
+
+const COMMAND_EXAMPLES = {
+  analyze: `analyze — read exported logs and write a report
+
+Example:
+  incidentsutra analyze --input ./logs --out ./out`,
+  triage: `triage — one-screen summary for a 3 a.m. page
+
+Example:
+  incidentsutra triage --input ./logs`,
+  connect: `connect — build a read-only query (dry-run unless --execute)
+
+Example:
+  incidentsutra connect --kind prometheus --base-url https://prom.example --query up
+  incidentsutra connect --kind grafana --base-url https://grafana.example --query up`,
+  benchmark: `benchmark — run the 26-case synthetic benchmark
+
+Example:
+  incidentsutra benchmark --out ./bench`
+};
+
+function commandExample(name) {
+  const block = COMMAND_EXAMPLES[name];
+  if (!block) return false;
+  console.log(block);
+  return true;
+}
+
 const json = async file => JSON.parse(await fs.readFile(path.resolve(file), 'utf8'));
 const contained = (root, target) => { const r = path.relative(root, target); return !r.startsWith('..') && !path.isAbsolute(r); };
 function intOpt(key, dflt, min, max) {
@@ -218,6 +246,8 @@ async function secretsInput() {
 
 async function main() {
   if (command === '--version' || command === '-v' || command === 'version') return console.log(TOOL.version);
+  if (command === 'help' && args[1] && commandExample(args[1])) return;
+  if (flag('--help') && commandExample(command)) return;
   if (command === 'help' || flag('--help') || flag('-h')) return usage();
   if (command === 'doctor') {
     const body = {
@@ -437,6 +467,7 @@ async function main() {
   }
   if (command === 'triage') {
     const input = value('--input'); if (!input) throw new Error('--input is required');
+    console.error('triage: reading input');
     const data = await loadEvents(input, {time: timeOpts(), maxEvents: intOpt('--max-events', MAX_EVENTS, 1, 1_000_000)});
     const report = analyzeIncident(data, {synthetic: flag('--synthetic')});
     let htmlPath = '';
@@ -447,8 +478,10 @@ async function main() {
       await writePrivate(output, 'incident-report.json', JSON.stringify(report, null, 2) + '\n', {umaskOk: flag('--umask-ok')});
       htmlPath = path.join(output, 'incident-report.html');
     }
-    if (value('--format', 'text') === 'json') return console.log(JSON.stringify({summary: report.summary, hypotheses: report.hypotheses.slice(0, 3).map(h => ({ruleId: h.ruleId, title: h.title, status: h.status})), gaps: report.gaps.map(g => g.kind), html: htmlPath}, null, 2));
+    const summary = {summary: report.summary, hypotheses: report.hypotheses.slice(0, 3).map(h => ({ruleId: h.ruleId, title: h.title, status: h.status})), gaps: report.gaps.map(g => g.kind), html: htmlPath};
     const text = triageText(report, htmlPath);
+    console.error('triage: summary ready');
+    if (value('--format', 'text') === 'json') return console.log(JSON.stringify(summary, null, 2));
     if (flag('--no-color') || process.env.NO_COLOR) return console.log(text.replace(/\u001b\[[0-9;]*m/g, ''));
     return console.log(text);
   }
@@ -495,7 +528,7 @@ async function main() {
       else throw new Error('secrets watch takes one file');
       const found = texts.flatMap(t => rawSecrets(t));
       const res = await leakWatch(found, {endpoint: value('--endpoint'), allowNetwork: flag('--allow-network'), allowLoopback: process.env.INCIDENTSUTRA_ALLOW_LOOPBACK === '1'});
-      return console.log(JSON.stringify({checked: res.length, leaked: res.filter(r => r.leaked).length, results: res, sent: 'Only the first 5 hex characters of a SHA-1 per secret. The secret never leaves this machine.'}, null, 2));
+      return console.log(JSON.stringify({checked: res.length, leaked: res.filter(r => r.leaked).length, results: res, sent: 'Only the first 5 hex characters of a SHA-256 per secret. The secret never leaves this machine.'}, null, 2));
     }
     throw new Error('Choose secrets scan or secrets watch');
   }

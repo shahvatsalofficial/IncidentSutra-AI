@@ -32,7 +32,7 @@ const GROUPS = [
   ['Start here', ['01-executive-summary', '11-visual-guide', '05-user-guide', '10-real-world-scenarios']],
   ['Reference', ['02-functional-spec', '03-technical-spec', '08-agent-catalog', '12-glossary']],
   ['Design and trust', ['04-architecture', '06-security-privacy-legal', '07-independent-audit', 'test-results']],
-  ['This release', ['13-collect-and-readiness', '14-investigation-loop', '15-scale-and-api', '16-study-protocol', '17-intel']],
+  ['This release', ['13-collect-and-readiness', '14-investigation-loop', '15-scale-and-api', '16-study-protocol', '17-intel', '18-real-incidents', '19-what-we-learned', 'study-consent']],
   ['Help', ['09-faq', 'README']]
 ];
 const ORDER = GROUPS.flatMap(g => g[1]);

@@ -56,4 +56,4 @@
 
 **How do I report a vulnerability?** GitHub private advisory; see `SECURITY.md`.
 
-**What is planned?** Grafana, CloudWatch, Elasticsearch, and OTel Collector connectors, calibrated scoring, an accessible console, and a team server. See `ROADMAP.md`. Prometheus, Loki, and Sentry queries exist as `connect` and stay dry-run unless you pass `--execute`. That path has not been aimed at a production endpoint.
+**What is planned?** OTel Collector connectors, calibrated scoring, an accessible console, and a team server. See `ROADMAP.md`. Prometheus, Loki, Sentry, CloudWatch, Elasticsearch, OpenSearch, and Grafana have `connect` query URLs and stay dry-run unless you pass `--execute`. That path has not been aimed at a production endpoint. CloudWatch, Elasticsearch, OpenSearch, and Grafana use simplified GET paths, not the vendor POST APIs.

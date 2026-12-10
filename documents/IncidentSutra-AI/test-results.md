@@ -4,9 +4,9 @@ Command: `node --test`
 
 | Total | Pass | Fail | Skipped | Exit code |
 | --- | --- | --- | --- | --- |
-| 342 | 342 | 0 | 0 | 0 |
+| 349 | 349 | 0 | 0 | 0 |
 
-Environment: Node v24.15.0, win32/x64, commit `588d550`.
+Environment: Node v24.15.0, win32/x64, commit `ec4c0e6`.
 
 Skips: Two symlink tests return early when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.
 
@@ -89,6 +89,9 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 - PASS — skill installer installs 20 skills project-locally for copilot
 - PASS — skill installer refuses to overwrite
 - PASS — serve requires a strong token and a valid report
+- PASS — new connector kinds build dry-run URLs and refuse oversized or embedded credentials
+- PASS — unknown connector kind still names prometheus and the new kinds
+- PASS — query builders reject a missing or non-http base URL
 - PASS — scenario 1: errors before the release are counter-evidence
 - PASS — scenario 2: converted offset puts the deploy first
 - PASS — scenario 3: dependency raised, no change hypothesis against search
@@ -310,6 +313,10 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 - PASS — does not expose arbitrary or traversal paths
 - PASS — rejects forged Host headers (DNS rebinding)
 - PASS — sets hardening headers
+- PASS — triageText matches the golden summary for two events
+- PASS — triage --help exits 0 and prints an example
+- PASS — help  command  prints an example for analyze, connect and benchmark
+- PASS — unknown help falls through to the global usage
 - PASS — env-style secret names are masked
 - PASS — url userinfo keeps the host when the password contains @
 - PASS — quoted and JSON secret values are masked, including phrases

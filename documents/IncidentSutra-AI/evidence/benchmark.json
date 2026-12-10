@@ -11,7 +11,7 @@
       "family": "deploy-then-errors",
       "title": "Errors begin after a deployment",
       "events": 2,
-      "durationMs": 22,
+      "durationMs": 29,
       "checks": [
         {
           "name": "temporal-correlation hypothesis present",
@@ -75,7 +75,7 @@
       "family": "midnight-rollover",
       "title": "Offset crosses the UTC date line",
       "events": 2,
-      "durationMs": 0,
+      "durationMs": 1,
       "checks": [
         {
           "name": "01:00+05:30 equals 19:30Z on the previous UTC day",
@@ -89,7 +89,7 @@
       "family": "no-metrics",
       "title": "No metrics supplied",
       "events": 1,
-      "durationMs": 1,
+      "durationMs": 0,
       "checks": [
         {
           "name": "missing_metrics gap is unknown",
@@ -103,7 +103,7 @@
       "family": "no-traces",
       "title": "No trace IDs supplied",
       "events": 1,
-      "durationMs": 0,
+      "durationMs": 1,
       "checks": [
         {
           "name": "missing_traces gap present",
@@ -191,7 +191,7 @@
       "family": "identical-timestamps",
       "title": "Identical timestamps keep a stable order",
       "events": 2,
-      "durationMs": 0,
+      "durationMs": 1,
       "checks": [
         {
           "name": "order is deterministic across runs",
@@ -233,7 +233,7 @@
       "family": "multi-service",
       "title": "Two services fail",
       "events": 2,
-      "durationMs": 0,
+      "durationMs": 1,
       "checks": [
         {
           "name": "alternative explanation per service",
@@ -247,7 +247,7 @@
       "family": "otel-nanoseconds",
       "title": "Nanosecond OTel timestamps keep sub-ms order",
       "events": 2,
-      "durationMs": 2,
+      "durationMs": 1,
       "checks": [
         {
           "name": "earlier nanosecond sorts first",
@@ -305,7 +305,7 @@
       "family": "unicode-service",
       "title": "Unicode and emoji service names",
       "events": 1,
-      "durationMs": 0,
+      "durationMs": 1,
       "checks": [
         {
           "name": "report verifies",
@@ -337,7 +337,7 @@
       "family": "severity-only",
       "title": "Critical severity without error type",
       "events": 1,
-      "durationMs": 0,
+      "durationMs": 1,
       "checks": [
         {
           "name": "counted as an error/alert signal",
@@ -351,7 +351,7 @@
       "family": "volume",
       "title": "2000 events analyse within budget",
       "events": 2000,
-      "durationMs": 96,
+      "durationMs": 131,
       "checks": [
         {
           "name": "report verifies",

@@ -74,7 +74,7 @@ Per affected service: candidate changes within the window (up to 3), then depend
 
 ## Future architecture (not built)
 
-`packages/connectors` builds Prometheus, Loki, and Sentry queries. Dry-run is the default. `--execute` checks the address, refuses redirects, and caps time and bytes. Threat model T12 records the residual risk: the tests use a local mock, and no independent security review is on file. Grafana, CloudWatch, Elasticsearch, calibrated scoring, and an authenticated team server are still not built.
+`packages/connectors` builds Prometheus, Loki, Sentry, CloudWatch, Elasticsearch, OpenSearch, and Grafana query URLs. Dry-run is the default. `--execute` checks the address, refuses redirects, and caps time and bytes. Threat model T12 records the residual risk: the tests use a local mock, and no independent security review is on file. The CloudWatch, Elasticsearch, OpenSearch, and Grafana paths are simplified GET URLs, not the vendor POST APIs. Calibrated scoring and an authenticated team server are still not built.
 
 ## Decisions
 

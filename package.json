@@ -1,6 +1,6 @@
 {
   "name": "incidentsutra",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "IncidentSutra AI: offline, read-only incident evidence and Intel CLI. Builds auditable UTC timelines, competing hypotheses, stack fingerprints, EOL/advisory/provider checks, exposed-key scans, security-incident indicators, and a read-only MCP server, with 20 portable agent skills.",
   "keywords": ["incident-response", "sre", "postmortem", "observability", "root-cause-analysis", "timeline", "opentelemetry", "on-call", "blameless", "intel", "cve", "kev", "eol", "secret-scanning", "mcp", "agent-skills", "claude-code", "cursor", "codex", "gemini-cli", "copilot", "ai-agents", "offline", "privacy", "cli"],
   "license": "Apache-2.0",
