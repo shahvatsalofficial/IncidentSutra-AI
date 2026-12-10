@@ -156,14 +156,11 @@ const SKIP_DIRS = new Set(['node_modules', '.git']);
 export async function scanPath(target, {maxFiles = 5000, maxBytes = 5_000_000} = {}) {
   const root = path.resolve(target), findings = [];
   let files = 0, skipped = 0;
-  async function visit(p) {
+  async function readOne(p) {
     if (files >= maxFiles) return;
-    const st = await fs.lstat(p);
-    if (st.isSymbolicLink()) { skipped++; return; }
-    if (st.isDirectory()) { for (const name of (await fs.readdir(p)).sort()) if (!SKIP_DIRS.has(name)) await visit(path.join(p, name)); return; }
-    if (!st.isFile() || st.size > maxBytes) { skipped++; return; }
+    let fh;
+    try { fh = await fs.open(p, fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW ?? 0)); } catch { skipped++; return; }
     let buf;
-    const fh = await fs.open(p, 'r');
     try {
       const fst = await fh.stat();
       if (!fst.isFile() || fst.size > maxBytes) { skipped++; return; }
@@ -176,7 +173,19 @@ export async function scanPath(target, {maxFiles = 5000, maxBytes = 5_000_000} =
     const rel = path.relative(root, p) || path.basename(p);
     findings.push(...scanText(buf.toString('utf8'), {file: rel.split(path.sep).join('/')}));
   }
-  await visit(root);
+  async function visitDir(dir) {
+    const entries = (await fs.readdir(dir, {withFileTypes: true})).sort((a, b) => a.name.localeCompare(b.name));
+    for (const ent of entries) {
+      if (files >= maxFiles) return;
+      if (SKIP_DIRS.has(ent.name)) continue;
+      if (ent.isSymbolicLink()) { skipped++; continue; }
+      const full = path.join(dir, ent.name);
+      if (ent.isDirectory()) await visitDir(full);
+      else if (ent.isFile()) await readOne(full);
+      else skipped++;
+    }
+  }
+  try { await visitDir(root); } catch (e) { if (e?.code === 'ENOTDIR') await readOne(root); else throw e; }
   return {files, skipped, findings};
 }
 
