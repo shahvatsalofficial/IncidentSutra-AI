@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import {PassThrough} from 'node:stream';
 import {spawnSync} from 'node:child_process';
-import {mkdir, writeFile, readFile, symlink} from 'node:fs/promises';
+import {mkdir, writeFile, readFile} from 'node:fs/promises';
 import path from 'node:path';
 import {generateKeyPairSync} from 'node:crypto';
 import {cli, withTmp, trySymlink} from './helpers.mjs';
@@ -416,7 +416,7 @@ test('runbooks are read-only and cover provider specifics', () => {
 test('k-anonymity sends five characters only', () => {
   const {prefix, suffix} = kAnonParts('hello');
   assert.equal(prefix.length, 5);
-  assert.equal(prefix + suffix, 'AAF4C61DDCC5E8A2DABEDE0F3B482CD9AEA9434D');
+  assert.equal(prefix + suffix, '2CF24DBA5FB0A30E26E83B2AC5B9E29E1B161E5C1FA7425E73043362938B9824');
   assert.deepEqual(leakMatch(`ABCDE:3\r\n${suffix}:42\r\n`, suffix), {leaked: true, count: 42});
   assert.deepEqual(leakMatch(`${suffix.toLowerCase()}`, suffix), {leaked: true, count: 1});
   assert.deepEqual(leakMatch('ABCDE:3', suffix), {leaked: false, count: 0});
@@ -444,7 +444,7 @@ test('security fork, intel section and hypotheses stay hedged', () => {
   assert.ok(report.hypotheses.every(h => h.status === 'unconfirmed'));
   assert.doesNotMatch(JSON.stringify(report.hypotheses.filter(h => h.ruleId.match(/SEC|PRV|ADV/))), /breach confirmed|is vulnerable/i);
   const md = toMarkdown(report), html = toHTML(report);
-  for (const s of ['Intel (external, dated)', 'Stack seen in your data (observed)', 'Possible advisory matches (Intel)', 'Could this be a security incident?', 'Version health (Intel)']) assert.match(md, new RegExp(s.replace(/[()]/g, '\\$&')), s);
+  for (const s of ['Intel (external, dated)', 'Stack seen in your data (observed)', 'Possible advisory matches (Intel)', 'Could this be a security incident?', 'Version health (Intel)']) assert.ok(md.includes(s), s);
   assert.match(html, /id="intel"/);
   assert.match(html, /Could this be a security incident\?/);
   assert.match(toMarkdown(analyzeIncident({events}, {intel: none})), /No Intel pack was supplied/);

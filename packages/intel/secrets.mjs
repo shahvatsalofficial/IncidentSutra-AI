@@ -162,7 +162,15 @@ export async function scanPath(target, {maxFiles = 5000, maxBytes = 5_000_000} =
     if (st.isSymbolicLink()) { skipped++; return; }
     if (st.isDirectory()) { for (const name of (await fs.readdir(p)).sort()) if (!SKIP_DIRS.has(name)) await visit(path.join(p, name)); return; }
     if (!st.isFile() || st.size > maxBytes) { skipped++; return; }
-    const buf = await fs.readFile(p);
+    let buf;
+    const fh = await fs.open(p, 'r');
+    try {
+      const fst = await fh.stat();
+      if (!fst.isFile() || fst.size > maxBytes) { skipped++; return; }
+      buf = await fh.readFile();
+    } finally {
+      await fh.close();
+    }
     if (buf.subarray(0, 4096).includes(0)) { skipped++; return; }
     files++;
     const rel = path.relative(root, p) || path.basename(p);
@@ -207,9 +215,9 @@ export function publishCheck(findings) {
   return {ok: real.length === 0, found: real.length, examplesIgnored: findings.length - real.length, findings: real, runbooks: real.length ? runbooksFor(real) : []};
 }
 
-// k-anonymity: only the first 5 hex characters of the SHA-1 leave the machine. Same shape as the HIBP range API.
+// k-anonymity: only the first 5 hex characters of the SHA-256 leave the machine.
 export function kAnonParts(secret) {
-  const h = createHash('sha1').update(secret).digest('hex').toUpperCase();
+  const h = createHash('sha256').update(secret).digest('hex').toUpperCase();
   return {prefix: h.slice(0, 5), suffix: h.slice(5)};
 }
 export function leakMatch(rangeBody, suffix) {

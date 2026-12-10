@@ -152,7 +152,7 @@ npx incidentsutra secrets scan --path .
 - Scans with **58 provider detectors** (AWS, GitHub, Stripe, Slack, OpenAI, Anthropic, Google, npm, Twilio, SendGrid, Mailgun, Cloudflare, Supabase, private keys, and more).
 - Validates GitHub and npm CRC32-base62 checksums, filters low-entropy noise and `EXAMPLE` placeholders, and **never prints a secret** (only `first4***last2` and a SHA-256 prefix).
 - `publish-check` exits `2` on real findings for pre-commit or CI gates, and prints provider-specific audit and revocation runbooks.
-- Optional k-anonymity leak watch (`secrets watch --allow-network --endpoint <https-url>`) sends only the first 5 hex characters of SHA-1. `--verify-live` is not implemented.
+- Optional k-anonymity leak watch (`secrets watch --allow-network --endpoint <https-url>`) sends only the first 5 hex characters of SHA-256. `--verify-live` is not implemented.
 
 ### Reliability vs security
 

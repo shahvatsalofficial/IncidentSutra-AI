@@ -31,7 +31,7 @@ Every Intel pack (`incidentsutra.intel.v1`) records its `asOf` date, SHA-256 dig
 2. Review only the masked prefix (`first4***last2`) and SHA-256 prefix — IncidentSutra never prints a secret.
 3. Follow the provider runbook printed by `secrets scan`: audit access logs for the exposure window, revoke the credential, and issue a narrower replacement.
 4. For git history, pipe a `git log -p` dump into `incidentsutra secrets scan --git-log <file>`.
-5. Opt-in k-anonymity leak watch (`secrets watch --allow-network --endpoint <https-url>`) sends only the first 5 hex characters of SHA-1. `--verify-live` is not implemented.
+5. Opt-in k-anonymity leak watch (`secrets watch --allow-network --endpoint <https-url>`) sends only the first 5 hex characters of SHA-256. `--verify-live` is not implemented.
 
 ## Is it a breach? (decision tree)
 
