@@ -155,10 +155,10 @@ const directive = (kind, name) => {
 };
 
 // ---------- shell ----------
-const favicon = 'assets/favicon.svg';
+const icons = '<link rel="icon" href="assets/favicon.ico" sizes="any"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">';
 const logo = '<img class="logo" src="assets/logo.svg" width="34" height="34" alt=""><span class="brand-name">Incident<b>Sutra</b> AI</span>';
 const themeInit = "try{var t=localStorage.getItem('incidentsutra-theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}";
-const head = ({title, desc, canon, extra = ''}) => `<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="keywords" content="incident response, SRE, on-call, postmortem, root cause analysis, incident timeline, OpenTelemetry, agent skills, Claude Code, Cursor, Codex, Gemini CLI, Copilot"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#0A5A88"><meta name="author" content="Vatsal Shah"><link rel="canonical" href="${canon}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="IncidentSutra AI"><meta property="og:url" content="${canon}"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="${SITE}/assets/github-social-preview.png"><meta name="twitter:image" content="${SITE}/assets/github-social-preview.png"><link rel="icon" href="${favicon}"><script>${themeInit}</script><link rel="stylesheet" href="assets/site.css">${extra}</head>`;
+const head = ({title, desc, canon, extra = ''}) => `<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="keywords" content="incident response, SRE, on-call, postmortem, root cause analysis, incident timeline, OpenTelemetry, agent skills, Claude Code, Cursor, Codex, Gemini CLI, Copilot"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#0A5A88"><meta name="author" content="Vatsal Shah"><link rel="canonical" href="${canon}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="IncidentSutra AI"><meta property="og:url" content="${canon}"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="${SITE}/assets/github-social-preview.png"><meta name="twitter:image" content="${SITE}/assets/github-social-preview.png">${icons}<script>${themeInit}</script><link rel="stylesheet" href="assets/site.css">${extra}</head>`;
 const NAV = [['05-user-guide', 'Guide'], ['10-real-world-scenarios', 'Scenarios'], ['11-visual-guide', 'Visuals'], ['04-architecture', 'Architecture'], ['07-independent-audit', 'Proof']];
 const topbar = (home, cur) => `<header class="topbar"><div class="topbar-in"><button class="icon-btn menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">${ic('menu')}</button><a class="brand" href="${home ? '#top' : 'index.html'}">${logo}<span class="ver">v${V}</span></a><nav class="topnav" aria-label="Primary">${NAV.map(([s, t]) => `<a href="${s}.html"${cur === s ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav><div class="search" role="search">${ic('search', 18)}<label class="sr" for="q">Search the documentation</label><input id="q" type="search" placeholder="Search docs" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="results"><kbd aria-hidden="true">/</kbd><ul id="results" role="listbox" hidden></ul></div><a class="icon-btn gh" href="${GH}" rel="noopener" aria-label="IncidentSutra AI on GitHub">${ic('code')}</a><button class="icon-btn theme-btn" type="button" aria-pressed="false" aria-label="Switch to dark theme"><svg class="ic i-sun" width="20" height="20" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic i-moon" width="20" height="20" aria-hidden="true"><use href="#i-moon"/></svg></button></div></header>`;
 const col = (title, links) => `<div><p class="foot-title">${title}</p><ul>${links.map(([u, t]) => `<li><a href="${u}"${/^http/.test(u) ? ' rel="noopener"' : ''}>${t}</a></li>`).join('')}</ul></div>`;
@@ -189,13 +189,23 @@ const demo = scn['deploy-blamed'];
 const mock = `<div class="mock" role="img" aria-label="Sample report: errors began before the release, so the report lists counter-evidence"><div class="mock-bar"><i></i><i></i><i></i><span>incident-report.html</span></div><div class="mock-in"><div class="mock-head"><b>orders: errors rising</b><span class="pill warn">HUMAN REVIEW</span></div><div class="mock-cards"><div><b>${demo.summary.count}</b><span>observed</span></div><div><b>${demo.hypotheses.length}</b><span>hypotheses</span></div><div><b>${demo.contradictions.length}</b><span>against</span></div></div><ul class="mock-list"><li><span class="pill bad">10:02</span> first error: before the release</li><li><span class="pill ok">10:06</span> release 4.2.0 rolled out</li><li><span class="pill warn">verdict</span> cause unconfirmed; pre-existing defect also possible</li></ul></div></div>`;
 const feats = [['clock', 'An auditable timeline', 'Strict time zones, nanoseconds kept, every line traced to a file, record and SHA-256.'], ['layers', 'Competing explanations', 'Change, dependency, saturation, datastore, latent defect and unknown, side by side.'], ['eye', 'Counter-evidence first', 'Errors that started before a release are shown against it, not hidden.'], ['file', 'Reports people can read', 'Single-file HTML, Markdown, JSON and a blameless postmortem draft.'], ['lock', 'Stays on your machine', 'No network, no API key, no telemetry, no dependencies, nothing executed.'], ['shield', 'Checks itself', `${audit.counts.total} automated checks, written as HTML, Markdown and JSON.`]];
 const faqs = [['Does it find the root cause?', 'No. It lists explanations you can disprove, with evidence for and against. Every one stays unconfirmed.'], ['Does it need an API key or internet?', 'No. It uses only Node.js built-ins.'], ['Can it change production?', 'There is no code path for it: no network client and no process execution in product code.'], ['Is my data safe?', 'It never leaves your machine unless you share it. Masking is best effort, so sanitize exports first.'], ['Is the audit a certification?', 'No. It is a self-audit that anyone can rerun.'], ['Can I use it commercially?', 'Yes, under Apache-2.0, provided as is.']];
-const INSTALL = 'npx incidentsutra doctor';
+const INSTALL = 'npx incidentsutra triage --input fixtures/example-incident --no-color';
+const triageSample = `<pre class="code"><code>Time: 2026-06-01T03:00:00.000Z -&gt; 2026-06-01T03:01:00.000Z
+Services: checkout
+Events: 2. Changes: 0.
+Top hypotheses (unconfirmed):
+- R-LAT-001 Pre-existing defect or coincidental alert noise for checkout. Disconfirm: No prior occurrences of the signature (not run)
+- R-ALT-001 Independent service or dependency problem affecting checkout. Disconfirm: Evidence tying the errors to a specific supplied change
+Gaps: missing_metrics, missing_traces, missing_changes
+Export next: incidentsutra export --to github-issue
+HTML: pass --out to write incident-report.html
+No cause is confirmed.</code></pre>`;
 const install = (cls = '') => `<div class="install ${cls}"><span class="prompt" aria-hidden="true">$</span><code>${INSTALL}</code><button class="copy-inline" type="button" aria-label="Copy command">${ic('copy', 16)}<span>Copy</span></button></div>`;
 const sec = (alt, kicker, title, sub, body) => `<section class="sec${alt ? ' alt' : ''}"><div class="wrap"><p class="kicker">${kicker}</p><h2>${title}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}${body}</div></section>`;
 const homeDesc = 'Offline, read-only incident investigation CLI: auditable UTC timelines, competing root-cause hypotheses with counter-evidence, blameless postmortems, HTML, Markdown and JSON reports, and 20 agent skills.';
 const LD = JSON.stringify({'@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'IncidentSutra AI', applicationCategory: 'DeveloperApplication', operatingSystem: 'Windows, macOS, Linux (Node.js 20+)', softwareVersion: V, license: 'https://www.apache.org/licenses/LICENSE-2.0', author: {'@type': 'Person', name: 'Vatsal Shah', url: 'https://github.com/shahvatsalofficial'}, url: SITE + '/', codeRepository: GH, description: homeDesc, offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'}});
 outputs.set('index.html', `${head({title: 'IncidentSutra AI · Offline incident evidence and root-cause reasoning CLI', desc: homeDesc, canon: `${SITE}/`, extra: `<script type="application/ld+json">${LD}</script>`})}<body class="home-page" id="top"><a class="skip" href="#main">Skip to content</a>${sprite}${topbar(true, '')}<main id="main">
-<section class="hero"><div class="wrap hero-grid"><div><img class="brand-mark" src="assets/logo.svg" width="72" height="72" alt="IncidentSutra AI"><p class="badge"><span class="dot"></span>v${V} · Apache-2.0 · zero dependencies</p><h1>Find what <span class="grad">really happened</span>, not the first guess.</h1><p class="lead">IncidentSutra AI turns exported logs, alerts, metrics and deployments into an auditable timeline, several competing explanations with the evidence against each, and a blameless postmortem draft. Offline. Read-only. Honest about what it does not know.</p><div class="cta"><a class="btn primary" href="05-user-guide.html">Get started ${ic('arrow', 18)}</a><a class="btn" href="10-real-world-scenarios.html">See real scenarios</a></div>${install()}<ul class="facts"><li>Node 20+</li><li>No API key</li><li>No network</li><li>HTML · MD · JSON</li></ul></div><div class="hero-art">${mock}</div></div></section>
+<section class="hero"><div class="wrap hero-grid"><div><img class="brand-wordmark light-only" src="assets/logo-horizontal-light.svg" width="320" height="69" alt="IncidentSutra AI"><img class="brand-wordmark dark-only" src="assets/logo-horizontal-dark.svg" width="320" height="69" alt="IncidentSutra AI"><p class="badge"><span class="dot"></span>v${V} · Apache-2.0 · zero dependencies</p><h1>Find what <span class="grad">really happened</span>, not the first guess.</h1><p class="lead">IncidentSutra AI turns exported logs, alerts, metrics and deployments into an auditable timeline, several competing explanations with the evidence against each, and a blameless postmortem draft. Offline. Read-only. Honest about what it does not know.</p><div class="cta"><a class="btn primary" href="05-user-guide.html">Get started ${ic('arrow', 18)}</a><a class="btn" href="10-real-world-scenarios.html">See real scenarios</a></div>${install()}${triageSample}<ul class="facts"><li>Node 20+</li><li>No API key</li><li>No network</li><li>HTML · MD · JSON</li></ul></div><div class="hero-art">${mock}</div></div></section>
 <section class="statband" aria-label="Key facts"><div class="wrap"><ul><li><b>${tests.pass}</b><span>tests passing</span></li><li><b>${audit.counts.pass}/${audit.counts.total}</b><span>audit checks pass</span></li><li><b>${bench.casesPassed}</b><span>synthetic cases</span></li><li><b>${skills}</b><span>agent skills</span></li><li><b>0</b><span>dependencies</span></li></ul></div></section>
 ${sec(false, 'The problem', 'The first story of an outage is easy to believe', 'A recent deploy, mixed time zones and missing data all push a team toward one explanation. IncidentSutra keeps the alternatives and the gaps visible.', `<div class="feat-grid">${feats.map(([i, t, d]) => `<div class="feat"><div class="feat-ic">${ic(i, 22)}</div><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>`)}
 ${sec(true, 'How it works', 'From exported files to a human decision', 'Six steps. Only the last one decides anything, and it is yours.', `${diagram('pipeline')}${directive('flow', 'oncall')}`)}
@@ -216,20 +226,34 @@ outputs.set('assets/site.js', read('site/site.js'));
 for (const name of ['logo.svg', 'favicon.svg', 'logo-horizontal-light.svg', 'logo-horizontal-dark.svg']) {
   outputs.set(`assets/${name}`, read(`assets/${name}`));
 }
-const previewName = 'github-social-preview.png';
-const previewSrc = path.join(root, 'assets', previewName);
-const previewDest = path.join(DIR, 'assets', previewName);
+const binaryAssets = ['github-social-preview.png', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512-maskable.png', 'social-card.png'];
+outputs.set('site.webmanifest', `${JSON.stringify({
+  name: 'IncidentSutra AI',
+  short_name: 'IncidentSutra',
+  icons: [
+    {src: 'assets/icon-192.png', sizes: '192x192', type: 'image/png'},
+    {src: 'assets/icon-512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable'}
+  ],
+  theme_color: '#0A5A88',
+  background_color: '#F5FAFD',
+  display: 'standalone',
+  start_url: './'
+}, null, 2)}\n`);
 const urls = ['', ...pages.map(p => p.slug + '.html'), ...SCENARIOS.map(([n]) => `evidence/scenarios/${n}.html`), 'evidence/samples/incident-report.html', 'evidence/audit/audit-report.html'];
 outputs.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 outputs.set('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 
 const stale = [];
-if (check) {
-  const same = fs.existsSync(previewDest) && fs.readFileSync(previewSrc).equals(fs.readFileSync(previewDest));
-  if (!same) stale.push(`assets/${previewName}`);
-} else {
-  fs.mkdirSync(path.dirname(previewDest), {recursive: true});
-  fs.copyFileSync(previewSrc, previewDest);
+for (const name of binaryAssets) {
+  const src = path.join(root, 'assets', name);
+  const dest = path.join(DIR, 'assets', name);
+  if (check) {
+    const same = fs.existsSync(dest) && fs.readFileSync(src).equals(fs.readFileSync(dest));
+    if (!same) stale.push(`assets/${name}`);
+  } else {
+    fs.mkdirSync(path.dirname(dest), {recursive: true});
+    fs.copyFileSync(src, dest);
+  }
 }
 for (const [rel, content] of outputs) {
   const f = path.join(DIR, rel);
