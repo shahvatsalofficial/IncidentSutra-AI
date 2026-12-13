@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1 — 2026-12-11
+
+- `benchmark --corpus real` sets `reviewerSignOff` to github.com/vatsalshah-ai on 2026-12-11. The scope is the synthetic corpus labels. The postmortem text is still not copied. This is not a usability study and not a certification.
+
 ## 0.6.0 — 2026-12-10
 
 - `connect` can also build CloudWatch, Elasticsearch, OpenSearch, and Grafana query URLs. Those four are simplified GET paths, not the vendor POST APIs. Dry-run stays the default. `--execute` is still mock-tested only. No independent security review is recorded.

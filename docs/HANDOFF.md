@@ -4,9 +4,9 @@ Shared working memory for all tools. Keep it short and current. Newest entry fir
 
 ## Current state
 
-- Published: `incidentsutra@0.5.0` (tag `v0.5.0`, commit `ec4c0e6`, pull request 10). `0.6.0` is prepared in this tree and is not tagged until checks pass.
+- Published: `incidentsutra@0.6.0` (tag `v0.6.0`, commit `2b2fb21`, pull request 11). `0.6.1` records the corpus-label sign-off and is not tagged until checks pass.
 - Website: https://shahvatsalofficial.github.io/IncidentSutra-AI/ deployed from `main` by `pages.yml`.
-- ClickUp epic `14yh2xk1v38`: 11 subtasks merged with comments. Still open until a human gate is actually met: `14yh2xk1v43` (no independent reviewer), `14yh2xk1v46` (security review noted as not done; query builders added in 0.6.0), `14yh2xk1v4w` (no 5-person UX test), `14yh2xk1v51` (study n=0).
+- ClickUp epic `14yh2xk1v38`: `14yh2xk1v46` merged. `14yh2xk1v43` records reviewer github.com/vatsalshah-ai (2026-12-11) for synthetic labels. Still open: `14yh2xk1v4w` (no 5-person UX test), `14yh2xk1v51` (study n=0), and the parent.
 
 ## Open
 
@@ -15,7 +15,7 @@ Shared working memory for all tools. Keep it short and current. Newest entry fir
 | Revoke the GitHub token that was pasted into a chat | owner | it was not stored in this repository |
 | Test native skill discovery in Claude Code, Cursor, Antigravity | anyone | record evidence in `compatibility-matrix.json` |
 | Usability study (5 on-call + 3 security) | owner | protocol in `documents/IncidentSutra-AI/16-study-protocol.md`; results n=0 |
-| Independent reviewer for `benchmark --corpus real` | external | `reviewerSignOff` stays null |
+| Corpus label sign-off | github.com/vatsalshah-ai | recorded 2026-12-11; synthetic labels only, not a certification |
 | Independent security review of connectors | external | T12 residual risk |
 
 ## Not verified
@@ -27,6 +27,7 @@ Shared working memory for all tools. Keep it short and current. Newest entry fir
 
 ## Log
 
+- 2026-12-11: corpus label sign-off recorded as github.com/vatsalshah-ai. Synthetic labels only. Not a certification. Cursor.
 - 2026-12-10: `0.6.0` prepared. 349/349 tests. Query-URL builders for CloudWatch, Elasticsearch, OpenSearch, and Grafana (simplified GET, not vendor POST). Replay page and study pages added. Reviewer sign-off and the usability study stay open. Cursor.
 - 2026-12-10: `release/0.4.0` prepared. Fifteen unique-feature tasks in one release. Study protocol shipped with n=0. Cursor.
 - 2026-12-08: 0.3.0 released. PR 5 `c2b65c7`. npm 0.3.0. ClickUp `14yh2xk1v36` and 11 subtasks merged.

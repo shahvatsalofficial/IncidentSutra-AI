@@ -6,7 +6,7 @@ Command: `node --test`
 | --- | --- | --- | --- | --- |
 | 349 | 349 | 0 | 0 | 0 |
 
-Environment: Node v24.15.0, win32/x64, commit `ec4c0e6`.
+Environment: Node v24.15.0, win32/x64, commit `2b2fb21`.
 
 Skips: Two symlink tests return early when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.
 
@@ -220,7 +220,7 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 - PASS — twelve stack commands are syntax-checked templates
 - PASS — readiness is a checklist fraction
 - PASS — ledger is a hash chain and never confirms a cause
-- PASS — real corpus is synthetic, scored, and unsigned by a reviewer
+- PASS — real corpus is synthetic, scored, and signed for labels by vatsalshah-ai
 - PASS — redaction policy, pseudonym and share-safe copy
 - PASS — clock bounds only when pairs exist
 - PASS — blast radius, alert grouping and burn rate

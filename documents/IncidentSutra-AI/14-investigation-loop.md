@@ -8,6 +8,6 @@ Five steps. None of them confirms a cause.
 4. `export --report <json> --to github-issue|jira|confluence|notion|plain` writes a draft. Owner and due stay `TODO`. The tool does not invent a person or a date.
 5. `compare --baseline <a> --candidate <b> --format html` prints a diff of the two verified reports.
 
-`benchmark --corpus real` scores 30 synthetic reconstructions of public incidents. The JSON field `reviewerSignOff` is null. No independent reviewer has signed that corpus. The links are public summaries. The postmortem text is not copied.
+`benchmark --corpus real` scores 30 synthetic reconstructions of public incidents. `reviewerSignOff` records github.com/vatsalshah-ai on 2026-12-11 for the synthetic labels. The links are public summaries. The postmortem text is not copied. This is not a usability study and not a certification.
 
 Shell completion: `incidentsutra completion bash|zsh|fish|powershell`. Unknown commands suggest a near match and still say `Unknown command`.
