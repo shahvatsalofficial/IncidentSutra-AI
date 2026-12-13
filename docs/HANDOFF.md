@@ -4,7 +4,7 @@ Shared working memory for all tools. Keep it short and current. Newest entry fir
 
 ## Current state
 
-- Published: `incidentsutra@0.6.1` (tag `v0.6.1`, commit `9a79c29`, pull request 12, release run `49140058816`). npm `incidentsutra` version is `0.6.1`.
+- Prepared: `0.6.2`. npm stays `incidentsutra@0.6.1` until tag `v0.6.2` and `release.yml` succeed. Previous publish: tag `v0.6.1`, commit `9a79c29`, pull request 12, run `49140058816`.
 - Website: https://shahvatsalofficial.github.io/IncidentSutra-AI/ deployed from `main` by `pages.yml`.
 - ClickUp epic `14yh2xk1v38`: `14yh2xk1v46` merged. `14yh2xk1v43` records reviewer github.com/vatsalshah-ai (2026-12-11) for synthetic labels. Still open: `14yh2xk1v4w` (no 5-person UX test), `14yh2xk1v51` (study n=0), and the parent.
 
@@ -27,6 +27,7 @@ Shared working memory for all tools. Keep it short and current. Newest entry fir
 
 ## Log
 
+- 2026-12-14: `0.6.2` prepared. 350/350 tests. Pages icons, golden triage sample, full `--help` and completion. ClickUp `14yh2xk1v4w`, `14yh2xk1v51`, and parent `14yh2xk1v38` stay `contribution proposed`. No five-person UX test. Study sample size 0. Cursor.
 - 2026-12-14: Pages returned 404 for `favicon.ico` and `apple-touch-icon.png`. Site build now copies those brand files and the home page leads with the golden `triage` sample. Completion lists every command, and every command has a `--help` example. A failed command prints `Next: incidentsutra --help`. ClickUp `14yh2xk1v4w` and `14yh2xk1v51` stay open: no five-person UX test, study sample size 0. No npm tag: those two tasks are not met. Cursor.
 - 2026-12-11: `0.6.1` published. Corpus label sign-off recorded as github.com/vatsalshah-ai. Synthetic labels only. Not a certification. Cursor.
 - 2026-12-10: `0.6.0` prepared. 349/349 tests. Query-URL builders for CloudWatch, Elasticsearch, OpenSearch, and Grafana (simplified GET, not vendor POST). Replay page and study pages added. Reviewer sign-off and the usability study stay open. Cursor.

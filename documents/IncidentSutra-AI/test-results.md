@@ -4,9 +4,9 @@ Command: `node --test`
 
 | Total | Pass | Fail | Skipped | Exit code |
 | --- | --- | --- | --- | --- |
-| 349 | 349 | 0 | 0 | 0 |
+| 350 | 350 | 0 | 0 | 0 |
 
-Environment: Node v24.15.0, win32/x64, commit `2b2fb21`.
+Environment: Node v24.15.0, win32/x64, commit `6d9ad6a`.
 
 Skips: Two symlink tests return early when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.
 
@@ -98,6 +98,7 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 - PASS — scenario 4: release outside the window is not linked; datastore raised
 - PASS — scenario 5: one storm, saturation raised, secrets masked
 - PASS — scenario 6: bad timestamp rejected and gaps stay unknown
+- PASS — home and guide lead with triage, and the site publishes the brand icons
 - PASS — website is light by default with a dark toggle, search and mobile menu
 - PASS — diagram labels cannot break out of an HTML attribute
 - PASS — every wide diagram ships a narrow-screen version
