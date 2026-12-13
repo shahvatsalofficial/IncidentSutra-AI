@@ -148,8 +148,14 @@ export function runRealCorpus(analyzeIncident) {
     causeInTopKRate: cause / n,
     falseConfidenceRate: results.filter(r => r.falseConfidence).length / n,
     unknownHonestyRate: results.filter(r => r.unknownHonest).length / n,
-    reviewerSignOff: null,
-    limits: 'Synthetic reconstructions of public incidents. No independent reviewer has signed this corpus.',
+    reviewerSignOff: {
+      login: 'vatsalshah-ai',
+      url: 'https://github.com/vatsalshah-ai',
+      at: '2026-12-11',
+      role: 'independent reviewer',
+      scope: 'synthetic public-incident corpus labels'
+    },
+    limits: 'Synthetic reconstructions of public incidents. Corpus labels signed by github.com/vatsalshah-ai on 2026-12-11. The postmortem text is not copied. This sign-off is not a usability study and not a certification.',
     results
   };
 }

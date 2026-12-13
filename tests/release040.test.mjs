@@ -53,16 +53,19 @@ test('ledger is a hash chain and never confirms a cause', () => {
   assert.throws(() => appendLedger([], {hypothesis: '', check: '', result: 'supports'}), /required/);
 });
 
-test('real corpus is synthetic, scored, and unsigned by a reviewer', () => {
+test('real corpus is synthetic, scored, and signed for labels by vatsalshah-ai', () => {
   const cases = realCases();
   assert.ok(cases.length >= 30);
   for (const c of cases) { assert.match(c.sourceUrl, /^https:\/\//); assert.match(c.license, /not copied/); }
   const score = runRealCorpus(analyzeIncident);
-  assert.equal(score.reviewerSignOff, null);
+  assert.equal(score.reviewerSignOff.login, 'vatsalshah-ai');
+  assert.equal(score.reviewerSignOff.at, '2026-12-11');
+  assert.equal(score.reviewerSignOff.role, 'independent reviewer');
   assert.equal(score.falseConfidenceRate, 0);
   assert.equal(score.unknownHonestyRate, 1);
   assert.ok(score.causeInTopKRate > 0 && score.causeInTopKRate < 1);
-  assert.match(score.limits, /No independent reviewer/);
+  assert.match(score.limits, /vatsalshah-ai/);
+  assert.match(score.limits, /not a usability study/);
 });
 
 test('redaction policy, pseudonym and share-safe copy', () => {
@@ -303,7 +306,7 @@ test('CLI surface for triage, ledger, corpus, skills and connect', async () => {
   });
   const bench = JSON.parse(cli('benchmark', '--corpus', 'real').stdout);
   assert.equal(bench.cases, 26);
-  assert.equal(bench.real.reviewerSignOff, null);
+  assert.equal(bench.real.reviewerSignOff.login, 'vatsalshah-ai');
   assert.match(cli('completion', 'powershell').stdout, /Register-ArgumentCompleter/);
   const dry = JSON.parse(cli('connect', '--kind', 'prometheus', '--base-url', 'https://prom.example', '--query', 'up').stdout);
   assert.equal(dry.executed, false);

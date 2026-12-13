@@ -76,7 +76,7 @@ Everything below is reproducible with one command. Numbers come from real runs, 
 | Automated tests (`node:test`) | 349 pass, 0 fail on Node 24 / Windows ([test-results](documents/IncidentSutra-AI/test-results.md)) | `npm test` |
 | Automated self-audit | 20 checks, see [audit report](documents/IncidentSutra-AI/evidence/audit/audit-report.html) | `npx incidentsutra audit --out audit` |
 | Synthetic benchmark | 26 incident case families, see [07-independent-audit](documents/IncidentSutra-AI/07-independent-audit.md) | `npx incidentsutra benchmark` |
-| Real-incident replay | Cause in the hypothesis list for 21 of 30 synthetic cases. False-confidence rate 0. Unknown-honesty rate 1. `reviewerSignOff` is null. No independent reviewer has signed the corpus. Table: [18-real-incidents](documents/IncidentSutra-AI/18-real-incidents.md) | `npx incidentsutra benchmark --corpus real` |
+| Real-incident replay | Cause in the hypothesis list for 21 of 30 synthetic cases. False-confidence rate 0. Unknown-honesty rate 1. Reviewer [vatsalshah-ai](https://github.com/vatsalshah-ai) signed the labels on 2026-12-11. Not a usability study and not a certification. Table: [18-real-incidents](documents/IncidentSutra-AI/18-real-incidents.md) | `npx incidentsutra benchmark --corpus real` |
 | Redaction corpus | 14 synthetic secret classes, none leak into any output | audit check A06 |
 | Prompt-injection corpus | 6 hostile payloads change nothing | audit check A08 |
 | Tamper detection | 6 of 6 mutations caught by `verify` | audit check A10 |
@@ -84,7 +84,7 @@ Everything below is reproducible with one command. Numbers come from real runs, 
 | Dependencies | 0 runtime, 0 dev | `npm ls` |
 | CI matrix | Ubuntu and Windows on Node 20, 22, 24; macOS on Node 24 | [Actions](https://github.com/shahvatsalofficial/IncidentSutra-AI/actions) |
 
-**Honest limits of that proof.** The audit is an automated *self*-audit, not a third-party certification. Benchmark labels are synthetic and written by the author, so they show internal consistency, not real-world accuracy. The 30-case public-incident replay is also synthetic, and no independent reviewer has signed it. Connector tests use a local mock. No production endpoint has been called. Native skill activation in each IDE is untested. A usability study has not been run (n=0). See [`documents/IncidentSutra-AI/07-independent-audit.md`](documents/IncidentSutra-AI/07-independent-audit.md).
+**Honest limits of that proof.** The audit is an automated *self*-audit, not a third-party certification. Benchmark labels are synthetic and written by the author, so they show internal consistency, not real-world accuracy. The 30-case public-incident replay is synthetic. github.com/vatsalshah-ai signed the labels on 2026-12-11. That sign-off is not a certification. Connector tests use a local mock. No production endpoint has been called. Native skill activation in each IDE is untested. A usability study has not been run (n=0). See [`documents/IncidentSutra-AI/07-independent-audit.md`](documents/IncidentSutra-AI/07-independent-audit.md).
 
 ## Commands
 

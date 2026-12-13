@@ -1,6 +1,6 @@
 # Real incident corpus
 
-No independent reviewer has signed this corpus. `reviewerSignOff` is null. These are not copies of the public write-ups. The 30 cases are original synthetic events. The link on each row is a public summary. The postmortem text is not copied.
+`reviewerSignOff` names [vatsalshah-ai](https://github.com/vatsalshah-ai), dated 2026-12-11, for the synthetic corpus labels. These are not copies of the public write-ups. The 30 cases are original synthetic events. The link on each row is a public summary. The postmortem text is not copied. This sign-off is not a usability study and not a certification.
 
 ## What the command measures
 
@@ -12,7 +12,7 @@ No independent reviewer has signed this corpus. `reviewerSignOff` is null. These
 
 **Unknown-honesty rate.** A case counts when the hypotheses include `insufficient-evidence`. The field is `unknownHonestyRate`.
 
-The same object sets `reviewerSignOff` to null. Its limit line reads: synthetic reconstructions of public incidents, and no independent reviewer has signed this corpus. The command does not download the linked pages.
+The same object sets `reviewerSignOff.login` to `vatsalshah-ai` and `reviewerSignOff.at` to `2026-12-11`. The limit line says the events are synthetic reconstructions and the postmortem text is not copied. The command does not download the linked pages.
 
 ## Every case
 
