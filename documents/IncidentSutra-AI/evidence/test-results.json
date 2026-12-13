@@ -2,16 +2,16 @@
   "schema": "incidentsutra.test-evidence/v1",
   "command": "node --test",
   "exitCode": 0,
-  "total": 349,
-  "pass": 349,
+  "total": 350,
+  "pass": 350,
   "fail": 0,
   "skipped": 0,
-  "durationMs": 168105,
+  "durationMs": 73169,
   "environment": {
     "node": "v24.15.0",
     "platform": "win32",
     "arch": "x64",
-    "commit": "2b2fb21"
+    "commit": "6d9ad6a"
   },
   "skippedReason": "Two symlink tests return early when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.",
   "cases": [
@@ -349,6 +349,10 @@
     },
     {
       "name": "scenario 6: bad timestamp rejected and gaps stay unknown",
+      "status": "pass"
+    },
+    {
+      "name": "home and guide lead with triage, and the site publishes the brand icons",
       "status": "pass"
     },
     {

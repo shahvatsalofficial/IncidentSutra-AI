@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.6.2 — 2026-12-14
 
 - The documentation site now publishes `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, and `icon-512-maskable.png`, and every page links the icon, the Apple touch icon, and `site.webmanifest`. Those files are the same bytes as the Drive brand kit in `assets/`.
 - The home page shows the horizontal wordmark in light and dark themes. The home page, the user guide, and the README show the same two-event `triage` snapshot as `tests/triage-snapshot.test.mjs`, including the disconfirm line, the export line, and the HTML line. A five-person usability test has not been run.
