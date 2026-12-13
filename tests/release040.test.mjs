@@ -14,7 +14,7 @@ import {startServer} from '../packages/server/index.mjs';
 import {openApiSpec} from '../packages/server/openapi.mjs';
 import {buildQuery} from '../packages/connectors/queries.mjs';
 import {assertPublicUrl, isPrivateAddress, runConnector} from '../packages/connectors/client.mjs';
-import {STACKS, readiness, appendLedger, verifyLedger, ruledOut, realCases, runRealCorpus, loadPolicy, pseudonym, applyPolicyText, shareSafe, provenanceStatement, blastRadius, exportReport, compareHtml, explainHypothesis, triageText, suggest, completionScript, inspectSkill, skillAction, tokenFileAllowed} from '../packages/core/release040.mjs';
+import {STACKS, readiness, appendLedger, verifyLedger, ruledOut, realCases, runRealCorpus, loadPolicy, pseudonym, applyPolicyText, shareSafe, provenanceStatement, blastRadius, exportReport, compareHtml, explainHypothesis, triageText, suggest, completionScript, inspectSkill, skillAction, tokenFileAllowed, COMMAND_NAMES, COMMAND_EXAMPLES} from '../packages/core/release040.mjs';
 
 const ev = (over) => ({id: 'evt_a', timestamp: '2026-06-01T00:00:00.000Z', type: 'info', severity: 'info', service: 'api', message: 'ok', source: {file: 'a.jsonl', record: 0}, ...over});
 
@@ -160,7 +160,12 @@ test('explain, triage, suggestions, completion, skills and token mode', () => {
   assert.doesNotMatch(text, /\u001b/);
   assert.equal(suggest('anlyze', ['analyze', 'audit']), 'analyze');
   assert.equal(suggest('zzzzzz', ['analyze']), '');
-  for (const sh of ['bash', 'zsh', 'fish', 'powershell']) assert.match(completionScript(sh), /analyze/);
+  for (const name of COMMAND_NAMES) assert.match(COMMAND_EXAMPLES[name], /Example:\n  incidentsutra /, name);
+  for (const sh of ['bash', 'zsh', 'fish', 'powershell']) {
+    const script = completionScript(sh);
+    for (const name of COMMAND_NAMES) assert.match(script, new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), `${sh} ${name}`);
+  }
+  assert.equal(Object.keys(COMMAND_EXAMPLES).length, COMMAND_NAMES.length);
   assert.throws(() => completionScript('cmd'), /bash, zsh/);
   assert.deepEqual(inspectSkill('---\nname: a\ndescription: safe\n'), []);
   assert.ok(inspectSkill('nope').includes('missing frontmatter'));

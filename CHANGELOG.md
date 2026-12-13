@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- The documentation site now publishes `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, and `icon-512-maskable.png`, and every page links the icon, the Apple touch icon, and `site.webmanifest`. Those files are the same bytes as the Drive brand kit in `assets/`.
+- The home page shows the horizontal wordmark in light and dark themes. The home page, the user guide, and the README show the same two-event `triage` snapshot as `tests/triage-snapshot.test.mjs`, including the disconfirm line, the export line, and the HTML line. A five-person usability test has not been run.
+- Shell completion lists every command, including `blast`, `intel`, `stack`, `secrets`, `publish-check`, `brief`, `watch`, `ask`, and `mcp`. `<command> --help` prints an example for every command. A failed command prints `Next: incidentsutra --help` on stderr.
+
 ## 0.6.1 — 2026-12-11
 
 - `benchmark --corpus real` sets `reviewerSignOff` to github.com/vatsalshah-ai on 2026-12-11. The scope is the synthetic corpus labels. The postmortem text is still not copied. This is not a usability study and not a certification.

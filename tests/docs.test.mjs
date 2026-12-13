@@ -44,6 +44,22 @@ test('scenario 6: bad timestamp rejected and gaps stay unknown', async () => {
   assert.equal(r.ingestionErrors.length, 1);
   for (const k of ['missing_metrics', 'missing_traces', 'missing_changes', 'invalid_records']) assert.ok(r.gaps.some(g => g.kind === k), k);
 });
+test('home and guide lead with triage, and the site publishes the brand icons', () => {
+  const h = page('index.html');
+  assert.match(h, /npx incidentsutra triage --input fixtures\/example-incident --no-color/);
+  assert.match(h, /Disconfirm: No prior occurrences/);
+  assert.match(h, /Export next: incidentsutra export --to github-issue/);
+  assert.match(h, /No cause is confirmed\./);
+  assert.match(h, /assets\/logo-horizontal-light\.svg/);
+  assert.match(h, /assets\/logo-horizontal-dark\.svg/);
+  assert.match(h, /assets\/favicon\.ico/);
+  assert.match(h, /apple-touch-icon\.png/);
+  assert.match(h, /site\.webmanifest/);
+  assert.match(page('05-user-guide.html'), /npx incidentsutra triage --input fixtures\/example-incident --no-color/);
+  for (const name of ['favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512-maskable.png']) {
+    assert.ok(readFileSync(`documents/IncidentSutra-AI/assets/${name}`).length > 32, name);
+  }
+});
 test('website is light by default with a dark toggle, search and mobile menu', () => {
   for (const f of ['index.html', '05-user-guide.html', '10-real-world-scenarios.html']) {
     const h = page(f);

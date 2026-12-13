@@ -229,6 +229,7 @@ ol.flow>li.warn{border-color:color-mix(in srgb,var(--warn) 45%,var(--line));back
 @media (max-width:640px){.who{grid-template-columns:1fr}.mock-cards{grid-template-columns:repeat(3,1fr)}}
 .brand-name{font-size:1.05rem}
 .brand-mark{display:block;width:72px;height:72px;margin:0 0 1rem}
+.brand-wordmark{width:min(20rem,100%);height:auto;margin:0 0 1rem}
 .home-page .menu-btn{display:none!important}
 
 /* ---- IncidentSutra additions ---- */

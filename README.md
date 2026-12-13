@@ -41,8 +41,11 @@ Time: 2026-06-01T03:00:00.000Z -> 2026-06-01T03:01:00.000Z
 Services: checkout
 Events: 2. Changes: 0.
 Top hypotheses (unconfirmed):
-- R-LAT-001 Pre-existing defect or coincidental alert noise for checkout.
+- R-LAT-001 Pre-existing defect or coincidental alert noise for checkout. Disconfirm: No prior occurrences of the signature (not run)
+- R-ALT-001 Independent service or dependency problem affecting checkout. Disconfirm: Evidence tying the errors to a specific supplied change
 Gaps: missing_metrics, missing_traces, missing_changes
+Export next: incidentsutra export --to github-issue
+HTML: pass --out to write incident-report.html
 No cause is confirmed.
 ```
 

@@ -327,8 +327,119 @@ export function suggest(input, commands) {
   return best;
 }
 
+export const COMMAND_NAMES = ['doctor', 'analyze', 'verify', 'sign', 'compare', 'redact', 'audit', 'benchmark', 'skills', 'serve', 'collect', 'check', 'triage', 'explain', 'export', 'connect', 'completion', 'blast', 'intel', 'stack', 'secrets', 'publish-check', 'brief', 'watch', 'ask', 'mcp'];
+
+export const COMMAND_EXAMPLES = {
+  doctor: `doctor — show what this install can and cannot do
+
+Example:
+  incidentsutra doctor`,
+  analyze: `analyze — read exported logs and write a report
+
+Example:
+  incidentsutra analyze --input ./logs --out ./out`,
+  verify: `verify — check a report digest against its sources
+
+Example:
+  incidentsutra verify --report report/incident-report.json`,
+  sign: `sign — write a detached signature for a report you already trust
+
+Example:
+  incidentsutra sign --report report/incident-report.json --key ./key.pem`,
+  compare: `compare — diff two verified reports
+
+Example:
+  incidentsutra compare --baseline before/incident-report.json --candidate after/incident-report.json`,
+  redact: `redact — preview masking. This is not a guarantee that every secret is found
+
+Example:
+  incidentsutra redact --input ./logs`,
+  audit: `audit — run the automated self-audit
+
+Example:
+  incidentsutra audit --out ./audit`,
+  benchmark: `benchmark — run the 26-case synthetic benchmark
+
+Example:
+  incidentsutra benchmark --out ./bench`,
+  skills: `skills — list or install the 20 project-local agent skills
+
+Example:
+  incidentsutra skills install --host claude --project .`,
+  serve: `serve — read-only loopback API for one verified report
+
+Example:
+  incidentsutra serve --report report/incident-report.json`,
+  collect: `collect — print copy-paste collection commands and a readiness checklist
+
+Example:
+  incidentsutra collect
+  incidentsutra collect --input ./logs`,
+  check: `check — append one disconfirmation to the ledger
+
+Example:
+  incidentsutra check record --hypothesis H1 --check rollback --result contradicts --ledger ./ledger.json --note "errors continued"`,
+  triage: `triage — one-screen summary for a 3 a.m. page
+
+Example:
+  incidentsutra triage --input ./logs`,
+  explain: `explain — say why one hypothesis is in the report
+
+Example:
+  incidentsutra explain R-LAT-001 --report report/incident-report.json`,
+  export: `export — turn a report into a GitHub issue body or a postmortem file
+
+Example:
+  incidentsutra export --to github-issue --report report/incident-report.json`,
+  connect: `connect — build a read-only query (dry-run unless --execute)
+
+Example:
+  incidentsutra connect --kind prometheus --base-url https://prom.example --query up
+  incidentsutra connect --kind grafana --base-url https://grafana.example --query up`,
+  completion: `completion — print a shell completion script
+
+Example:
+  incidentsutra completion bash`,
+  blast: `blast — list services that share the incident window
+
+Example:
+  incidentsutra blast --input ./logs`,
+  intel: `intel — build, sign, verify, import, or update an offline knowledge pack
+
+Example:
+  incidentsutra intel status`,
+  stack: `stack — fingerprint a stack from exported evidence
+
+Example:
+  incidentsutra stack --input ./logs`,
+  secrets: `secrets — scan exported files for provider key shapes. Secrets are not printed
+
+Example:
+  incidentsutra secrets scan --input ./logs`,
+  'publish-check': `publish-check — fail if a path looks like a real key about to be published
+
+Example:
+  incidentsutra publish-check --input ./logs`,
+  brief: `brief — short JSON brief from a report and an optional intel pack
+
+Example:
+  incidentsutra brief --report report/incident-report.json`,
+  watch: `watch — diff two intel packs
+
+Example:
+  incidentsutra watch --old ./old.pack --new ./new.pack`,
+  ask: `ask — answer one question from a local report or pack. No network
+
+Example:
+  incidentsutra ask "what changed" --report report/incident-report.json`,
+  mcp: `mcp — read-only MCP server on stdin and stdout
+
+Example:
+  incidentsutra mcp --report report/incident-report.json`
+};
+
 export function completionScript(shell) {
-  const commands = 'doctor analyze verify sign compare redact audit benchmark skills serve collect check triage explain export connect completion';
+  const commands = COMMAND_NAMES.join(' ');
   if (shell === 'bash') return `complete -W "${commands}" incidentsutra\n`;
   if (shell === 'zsh') return `#compdef incidentsutra\ncompadd ${commands}\n`;
   if (shell === 'fish') return `complete -c incidentsutra -a "${commands}"\n`;

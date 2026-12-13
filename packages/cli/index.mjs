@@ -13,7 +13,7 @@ import {runAudit} from '../core/audit.mjs';
 import {auditToMarkdown, auditToHTML} from '../reporter/audit.mjs';
 import {startServer} from '../server/index.mjs';
 import {TOOL} from '../core/meta.mjs';
-import {STACKS, stackSyntaxOk, readiness, appendLedger, verifyLedger, ruledOut, runRealCorpus, shareSafe, provenanceStatement, scaleCeiling, blastRadius, exportReport, compareHtml, explainHypothesis, triageText, suggest, completionScript, skillAction, tokenFileAllowed, EXIT_CODES} from '../core/release040.mjs';
+import {STACKS, stackSyntaxOk, readiness, appendLedger, verifyLedger, ruledOut, runRealCorpus, shareSafe, provenanceStatement, scaleCeiling, blastRadius, exportReport, compareHtml, explainHypothesis, triageText, suggest, completionScript, skillAction, tokenFileAllowed, EXIT_CODES, COMMAND_NAMES, COMMAND_EXAMPLES} from '../core/release040.mjs';
 import {runConnector} from '../connectors/client.mjs';
 import {buildPack, packBytes, signPack, verifyPack, importPack, loadStored, thirdPartyNotices, DEFAULT_MAX_AGE_DAYS} from '../intel/pack.mjs';
 import {ingestSource, mergeRecords} from '../intel/sources.mjs';
@@ -23,7 +23,7 @@ import {scanPath, scanGitLog, publishCheck, runbooksFor, rawSecrets, PROVIDERS} 
 import {brief, watchDigest, digestMarkdown, ask, serveStdio} from '../intel/assistant.mjs';
 import {updateIntel, leakWatch} from '../intel/network.mjs';
 
-const COMMANDS = ['doctor', 'analyze', 'verify', 'sign', 'compare', 'redact', 'audit', 'benchmark', 'skills', 'serve', 'collect', 'check', 'triage', 'explain', 'export', 'connect', 'completion', 'blast', 'intel', 'stack', 'secrets', 'publish-check', 'brief', 'watch', 'ask', 'mcp'];
+const COMMANDS = COMMAND_NAMES;
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const args = process.argv.slice(2);
@@ -78,26 +78,6 @@ Color: this CLI prints no ANSI color. NO_COLOR and --no-color are accepted.
 Default path is offline. connect opens a socket only with --execute. Sigstore keyless signing is not in this tool.
 Did you mean: unknown commands suggest the nearest command when the edit distance is under 3.`);
 }
-
-const COMMAND_EXAMPLES = {
-  analyze: `analyze — read exported logs and write a report
-
-Example:
-  incidentsutra analyze --input ./logs --out ./out`,
-  triage: `triage — one-screen summary for a 3 a.m. page
-
-Example:
-  incidentsutra triage --input ./logs`,
-  connect: `connect — build a read-only query (dry-run unless --execute)
-
-Example:
-  incidentsutra connect --kind prometheus --base-url https://prom.example --query up
-  incidentsutra connect --kind grafana --base-url https://grafana.example --query up`,
-  benchmark: `benchmark — run the 26-case synthetic benchmark
-
-Example:
-  incidentsutra benchmark --out ./bench`
-};
 
 function commandExample(name) {
   const block = COMMAND_EXAMPLES[name];
@@ -573,4 +553,9 @@ async function main() {
   const hint = suggest(command, COMMANDS);
   throw new Error(hint ? `Unknown command "${command}". Did you mean ${hint}?` : `Unknown command "${command}"`);
 }
-main().catch(e => { console.error('IncidentSutra error:', e.message); process.exitCode = 1; });
+main().catch(e => {
+  const msg = String(e.message ?? 'unknown failure');
+  const next = msg.includes('Next:') ? '' : '\nNext: incidentsutra --help';
+  console.error(`IncidentSutra error: ${msg}${next}`);
+  process.exitCode = 1;
+});

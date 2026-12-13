@@ -10,6 +10,27 @@ Nothing to install for a one-off run:
 npx incidentsutra --version
 ```
 
+The first useful summary is one command. It prints plain text and does not write a report:
+
+```bash
+npx incidentsutra triage --input fixtures/example-incident --no-color
+```
+
+```text
+Time: 2026-06-01T03:00:00.000Z -> 2026-06-01T03:01:00.000Z
+Services: checkout
+Events: 2. Changes: 0.
+Top hypotheses (unconfirmed):
+- R-LAT-001 Pre-existing defect or coincidental alert noise for checkout. Disconfirm: No prior occurrences of the signature (not run)
+- R-ALT-001 Independent service or dependency problem affecting checkout. Disconfirm: Evidence tying the errors to a specific supplied change
+Gaps: missing_metrics, missing_traces, missing_changes
+Export next: incidentsutra export --to github-issue
+HTML: pass --out to write incident-report.html
+No cause is confirmed.
+```
+
+That sample is the two-event snapshot from the tests. It is the same text on a narrow screen and a wide one. A usability test with five people unfamiliar with the tool has not been run.
+
 Or clone: `git clone https://github.com/shahvatsalofficial/IncidentSutra-AI`, then `npm run doctor`. Node.js 20 or newer is required. No API key. The default commands do not use the network. `connect --execute` does, and only when you pass that flag.
 
 ## 2. Prepare your data
