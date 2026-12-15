@@ -4,9 +4,9 @@ Command: `node --test`
 
 | Total | Pass | Fail | Skipped | Exit code |
 | --- | --- | --- | --- | --- |
-| 350 | 350 | 0 | 0 | 0 |
+| 355 | 355 | 0 | 0 | 0 |
 
-Environment: Node v24.15.0, win32/x64, commit `6d9ad6a`.
+Environment: Node v24.15.0, win32/x64, commit `9038882`.
 
 Skips: Two symlink tests return early when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.
 
@@ -102,6 +102,11 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 - PASS — website is light by default with a dark toggle, search and mobile menu
 - PASS — diagram labels cannot break out of an HTML attribute
 - PASS — every wide diagram ships a narrow-screen version
+- PASS — locale falls back and draft languages stay marked
+- PASS — display clock keeps the UTC string
+- PASS — default HTML stays script-free and English
+- PASS — optional flags add a banner, a second clock, and a hashed filter
+- PASS — faq source has 40 questions and the brand tokens file exists
 - PASS — normalizes +05:30 to UTC
 - PASS — normalizes negative offsets
 - PASS — midnight rollover across the date line

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.6.3 — 2026-12-15
 
 - Look and feel for epic `14yh2xk1v39`: brand kit copied from Drive into `docs/brand`, Pages themes Auto / Light / Dark / Mix, `/brand` page, Open Graph card, and a mobile install bar.
 - One FAQ source (`docs/faq.json`, 40 questions) renders `09-faq.md`. The README carries the first ten. A non-engineer review has not been run.
