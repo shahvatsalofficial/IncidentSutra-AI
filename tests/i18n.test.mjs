@@ -38,7 +38,7 @@ test('default HTML stays script-free and English', async () => {
   assert.match(html, /<html lang="en"/);
   assert.match(html, /:has\(#theme-dark:checked\)/);
   assert.doesNotMatch(html, /prefers-color-scheme/);
-  assert.doesNotMatch(html, /<script/);
+  assert.equal(html.includes('<script'), false);
   assert.match(html, /#0A5A88/);
   assert.match(html, /@media print/);
 });
@@ -51,7 +51,10 @@ test('optional flags add a banner, a second clock, and a hashed filter', async (
   assert.match(html, /share-safe/i);
   assert.match(html, /Evidence time stays UTC|2026-06-01T03:00:00.000Z/);
   assert.match(html, /script-src 'sha256-/);
-  const script = html.match(/<script>([^<]+)<\/script>/)[1];
+  const start = html.indexOf('<script>');
+  const end = html.indexOf('</script>', start);
+  assert.ok(start > 0 && end > start);
+  const script = html.slice(start + '<script>'.length, end);
   const hash = createHash('sha256').update(script).digest('base64');
   assert.match(html, new RegExp(`sha256-${hash}`));
   assert.match(html, new RegExp(report.summary.start));
