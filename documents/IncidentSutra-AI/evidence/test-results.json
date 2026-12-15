@@ -2,16 +2,16 @@
   "schema": "incidentsutra.test-evidence/v1",
   "command": "node --test",
   "exitCode": 0,
-  "total": 350,
-  "pass": 350,
+  "total": 355,
+  "pass": 355,
   "fail": 0,
   "skipped": 0,
-  "durationMs": 73169,
+  "durationMs": 118932,
   "environment": {
     "node": "v24.15.0",
     "platform": "win32",
     "arch": "x64",
-    "commit": "6d9ad6a"
+    "commit": "9038882"
   },
   "skippedReason": "Two symlink tests return early when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.",
   "cases": [
@@ -365,6 +365,26 @@
     },
     {
       "name": "every wide diagram ships a narrow-screen version",
+      "status": "pass"
+    },
+    {
+      "name": "locale falls back and draft languages stay marked",
+      "status": "pass"
+    },
+    {
+      "name": "display clock keeps the UTC string",
+      "status": "pass"
+    },
+    {
+      "name": "default HTML stays script-free and English",
+      "status": "pass"
+    },
+    {
+      "name": "optional flags add a banner, a second clock, and a hashed filter",
+      "status": "pass"
+    },
+    {
+      "name": "faq source has 40 questions and the brand tokens file exists",
       "status": "pass"
     },
     {
