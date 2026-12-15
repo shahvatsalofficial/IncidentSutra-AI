@@ -20,6 +20,7 @@ It never confirms a root cause, never executes anything against production, and 
 - [Real-world scenarios](documents/IncidentSutra-AI/10-real-world-scenarios.md): six runnable samples
 - [Visual guide](documents/IncidentSutra-AI/11-visual-guide.md)
 - [Glossary](documents/IncidentSutra-AI/12-glossary.md)
+- [Brand](documents/IncidentSutra-AI/20-brand.md): logo rules and Drive-matched tokens. Do not recolour the mark.
 
 ## Quick start
 - `npx incidentsutra analyze --input <dir> --out report`

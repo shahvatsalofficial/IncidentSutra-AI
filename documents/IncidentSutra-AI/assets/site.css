@@ -165,7 +165,12 @@ hr{border:0;border-top:1px solid var(--line);margin:2.2rem 0}
   .prose h1{font-size:1.85rem}
 }
 @media (max-width:380px){.copy-inline span{display:none}.brand-name{font-size:.95rem}}
-@media print{.topbar,.sidebar,.toc,.toc-m,.pager,.skip,.copy,.scrim,.site-foot,.cta-band{display:none!important}.layout{display:block}body{background:#fff;color:#000}a{color:#000}pre.code{background:#f4f4f4;color:#000;border:1px solid #bbb}.dark-only{display:none!important}.light-only{display:block!important}}
+@media print{.topbar,.sidebar,.toc,.toc-m,.pager,.skip,.copy,.scrim,.site-foot,.cta-band,.install-bar{display:none!important}.layout{display:block}body{background:#fff;color:#000}a{color:#000}pre.code{background:#f4f4f4;color:#000;border:1px solid #bbb}.dark-only{display:none!important}.light-only{display:block!important}}
+[data-theme=mix]{color-scheme:light;--bg:#F5FAFD;--fg:#0E1B25;--brand:#0A5A88;--code-bg:#07131B;--code-fg:#E6F1F7}
+[data-theme=mix] .topbar{background:#07131B;color:#E6F1F7;border-color:#1c3344}
+[data-theme=mix] .topbar a,[data-theme=mix] .brand-name,[data-theme=mix] .icon-btn{color:#E6F1F7}
+.install-bar{display:none}
+@media(max-width:860px){.install-bar{display:flex;position:sticky;bottom:0;z-index:40;gap:.75rem;align-items:center;justify-content:space-between;min-height:44px;padding:.55rem 1rem;background:#0A5A88;color:#fff}.install-bar a{color:#fff;font-weight:700;min-height:44px;display:inline-flex;align-items:center}}
 
 
 /* ---- IntentSutra additions ---- */

@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Look and feel for epic `14yh2xk1v39`: brand kit copied from Drive into `docs/brand`, Pages themes Auto / Light / Dark / Mix, `/brand` page, Open Graph card, and a mobile install bar.
+- One FAQ source (`docs/faq.json`, 40 questions) renders `09-faq.md`. The README carries the first ten. A non-engineer review has not been run.
+- Draft display catalogs for Hindi, Spanish, Portuguese, Japanese, and German. Each page says needs review. Evidence text and UTC timestamps stay unchanged. `--lang`, `--local-time`, and `--interactive` are optional. The default HTML report stays script-free.
+- The shahvatsal.com product page is not live. The copy brief is `docs/website-brief.md`. This release does not link a missing page.
+- OpenSSF Gold is not claimed.
+
 ## 0.6.2 — 2026-12-14
 
 - The documentation site now publishes `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, and `icon-512-maskable.png`, and every page links the icon, the Apple touch icon, and `site.webmanifest`. Those files are the same bytes as the Drive brand kit in `assets/`.

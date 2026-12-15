@@ -27,7 +27,8 @@
     "check:docs": "node scripts/build-docs.mjs --check",
     "test:report": "node scripts/report-tests.mjs",
     "release:prepare": "node scripts/release-prepare.mjs",
-    "check": "npm test && npm run check:skills && npm run check:docs"
+    "check:faq": "node scripts/check-faq.mjs",
+    "check": "npm test && npm run check:skills && npm run check:docs && npm run check:faq"
   },
   "publishConfig": {"access": "public", "provenance": true}
 }

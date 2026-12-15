@@ -1,59 +1,100 @@
 # FAQ
 
-## Basics
+> One source: `docs/faq.json`. A non-engineer review has not been run.
 
-**What is IncidentSutra AI?** An offline CLI plus 20 agent skills that turn exported incident data into an evidence-backed timeline, competing hypotheses and a postmortem draft.
+## Start here
 
-**Does it find the root cause?** No. It lists plausible, falsifiable explanations with counter-evidence. Every status stays `unconfirmed` and confidence `undetermined`.
+**What is IncidentSutra AI?** An offline tool that reads exported incident files. It writes a timeline, open causes, and a draft write-up.
 
-**Does it need an API key, account or internet?** Not for analyze, triage, benchmark, or the loopback API. `connect --execute` reads a token from the environment and sends the query you named.
+**Who is it for?** On-call engineers, security responders, and people who use an AI coding tool. A manager can read the same report.
 
-**Why is confidence never a percentage?** No calibrated scoring exists. Inventing a number would be false precision.
+**Do I need an account?** No. The default path needs no account, no API key, and no sign-in.
 
-**What file formats?** JSON, JSONL, NDJSON, CSV (comma, semicolon, tab, or pipe), gzip, nginx combined logs, Docker JSON logs, and OTLP logs, metrics and spans.
+**Does it find the root cause?** No. It lists possible causes and the facts against them, and a person still decides.
 
-**Why was my value masked?** It matched a secret keyword, a known provider prefix, URL userinfo, an issuer-valid card number, or a high-entropy token next to a keyword. Names and street addresses are not masked. An order id that fails the issuer check stays visible.
+**Does the default path use the internet?** No. Analyze, triage, and the local API stay on your machine.
 
-## Trust
+**Can it change production?** No. It does not restart, roll back, page, or edit live systems.
 
-**Is it audited?** It has an automated self-audit (20 checks) and a reviewer-style write-up. It has not had a third-party audit.
+**Do I need Node.js?** Yes. You need Node 20, 22, or 24, with no added packages.
 
-**Where is the proof?** [07 audit](07-independent-audit.md), [test results](test-results.md), `evidence/`.
+**What should I run first?** Run triage on a folder of exported files. The terminal says no cause is confirmed.
 
-**Can I reproduce your numbers?** Yes: `npm test`, `npx incidentsutra audit`, `npx incidentsutra benchmark`.
+## Trust and privacy
 
-**How accurate is it?** Unknown on real incidents. The benchmark is synthetic and self-authored, so no accuracy figure is published.
+**Does it send my logs to a server?** No on the default path. Only connect --execute sends the query you named.
 
-## Safety and privacy
+**Is masking complete?** No. It hides common secrets and some personal data, but names and street addresses can remain.
 
-**Can it change production?** No. It does not spawn processes, and it does not write to production. The only network client is `packages/connectors`, used by `connect --execute` for a read-only query. Audit A09 keeps HTTP inside that file and the loopback server.
+**Is the report hash a signature?** No. The hash shows an accidental edit and is not a signature or a chain of custody.
 
-**Does it send my data anywhere?** No.
+**Is the audit a certification?** No. It is a self-check you can rerun, and no outside firm has certified it.
 
-**Is redaction reliable?** It is a best-effort safety net with published gaps. Sanitize upstream.
+**Is there a usability study?** Not yet. The protocol is published and the sample size is 0.
 
-**What if a log tells the AI to run commands?** Log text is data. Tests with hostile payloads show decisions and statuses do not change. A separate LLM reading the report could still be swayed; the skills instruct it not to follow embedded instructions.
+**Can I trust a percentage score?** No. The tool never prints a confidence percent, because that number would be made up.
 
-**Is the report digest a signature?** No. Anyone can recompute it. It catches accidents.
+## Using it
 
-## Usage
+**Which files can I give it?** JSON, JSONL, CSV, gzip, nginx logs, Docker JSON, and OpenTelemetry logs, metrics, and spans.
 
-**Why was my record rejected?** Open `ingestion-errors.json`. The usual cause is a timestamp without an offset.
+**What clock does the report use?** UTC, and a local-time flag can print a second clock. The stored evidence time stays UTC.
 
-**Why no hypothesis for my dependency outage?** Classification is keyword based. Check the gaps and the unknown-cause hypothesis; open an issue with a sanitized sample.
+**How do I get an HTML file?** Pass --out to analyze or triage. The file is incident-report.html.
 
-**What does `--synthetic` do?** Adds a banner so demo reports are never mistaken for a real incident.
+**Can I print or save a PDF?** Yes. Use the browser print dialog, which prints in one colour.
 
-**Which Node versions?** 20, 22 and 24.
+**Can I search inside the HTML file?** Not yet in the default file. Pass --interactive for a local text filter with no network.
 
-**Will it work in Cursor, Codex, Gemini CLI or Copilot?** Skills are copied to each tool's project folder (tested). Whether the tool discovers them depends on its version and is untested here.
+**What does unconfirmed mean?** The cause is still open. The tool will not close it for you.
 
-## Project
+**What does unknown mean?** A needed fact was not in the files. The tool records the gap instead of guessing.
 
-**Licence?** Apache-2.0.
+**What does not run mean?** A check was suggested and deliberately not executed.
 
-**Who maintains it?** Vatsal Shah.
+## Security
 
-**How do I report a vulnerability?** GitHub private advisory; see `SECURITY.md`.
+**Does a matched key mean I was breached?** Not yet. The tool can flag a token shape, and a person decides if it is a real leak.
 
-**What is planned?** OTel Collector connectors, calibrated scoring, an accessible console, and a team server. See `ROADMAP.md`. Prometheus, Loki, Sentry, CloudWatch, Elasticsearch, OpenSearch, and Grafana have `connect` query URLs and stay dry-run unless you pass `--execute`. That path has not been aimed at a production endpoint. CloudWatch, Elasticsearch, OpenSearch, and Grafana use simplified GET paths, not the vendor POST APIs.
+**Does the key scan call the vendor?** No. It does not check with GitHub, AWS, or any other provider.
+
+**Will it page my team?** No. It never pages, posts a status, or opens a ticket by itself.
+
+**What if a log tells the AI to run commands?** Log text is data. It does not change this tool's decisions.
+
+## AI assistants
+
+**Does it work inside Cursor and Claude?** The skill files copy into the project. Whether the app loads them by itself is not tested.
+
+**Is this a chatbot?** No. It is a local command, and the skills are instructions for a coding tool you already run.
+
+**Do agent skills call a model from this package?** No. This package does not call an AI API.
+
+## Intel
+
+**What is Intel?** An offline pack of outside facts, such as end-of-life dates. It is not your incident log.
+
+**Is there a live Intel download I should trust?** Not yet. There is no official hosted signed pack.
+
+**Are the newer connectors the real vendor APIs?** Not yet for CloudWatch, Elasticsearch, OpenSearch, and Grafana. Those four build a simple GET URL.
+
+**Is Datadog supported?** Not yet. Export a file and analyze it offline.
+
+## Troubleshooting
+
+**Why was my value masked?** It matched a secret pattern, a card number, or a long token beside a keyword.
+
+**Why was my record rejected?** The usual cause is a time with no offset. Open ingestion-errors.json.
+
+**Why is there no cause for my outage?** The rules are keyword based. Check the gaps and the unknown-cause line.
+
+**What does --synthetic do?** It adds a banner so a demo is not mistaken for a real incident.
+
+## Contributing
+
+**How do I report a vulnerability?** Use the private advisory path in SECURITY.md. Do not paste a live secret in a public issue.
+
+**Who maintains it?** Vatsal Shah. The licence is Apache-2.0.
+
+**What is still unfinished?** A reviewed translation, a five-person study, and native IDE checks. See ROADMAP.md.
+

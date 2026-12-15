@@ -5,17 +5,28 @@ const store = {
   set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } }
 };
 // Light is the default. Dark only when the visitor chose it with the toggle.
-function applyTheme(theme) {
-  root.setAttribute('data-theme', theme);
-  document.querySelectorAll('.theme-btn').forEach((b) => {
-    b.setAttribute('aria-pressed', String(theme === 'dark'));
-    b.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-  });
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'dark' ? '#0b1020' : '#4338ca');
+const THEMES = ['light', 'dark', 'mix', 'auto'];
+const COLORS = {light: '#0A5A88', dark: '#07131B', mix: '#07131B', auto: '#0A5A88'};
+function resolved(theme) {
+  if (theme !== 'auto') return theme;
+  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
-applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+function applyTheme(theme) {
+  const shown = resolved(theme);
+  root.setAttribute('data-theme', shown === 'mix' ? 'mix' : shown);
+  root.setAttribute('data-theme-choice', theme);
+  document.querySelectorAll('.theme-btn').forEach((b) => {
+    b.setAttribute('aria-pressed', String(shown !== 'light'));
+    const next = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length];
+    b.setAttribute('aria-label', `Switch to ${next} theme`);
+  });
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', COLORS[shown] || COLORS.light);
+}
+const stored = store.get(KEY);
+applyTheme(THEMES.includes(stored) ? stored : 'light');
 document.querySelectorAll('.theme-btn').forEach((b) => b.addEventListener('click', () => {
-  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  const choice = root.getAttribute('data-theme-choice') || 'light';
+  const next = THEMES[(THEMES.indexOf(choice) + 1) % THEMES.length];
   applyTheme(next);
   store.set(KEY, next);
 }));

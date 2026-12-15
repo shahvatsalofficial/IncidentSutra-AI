@@ -26,3 +26,10 @@
 | Skill | A `SKILL.md` instruction file an AI coding tool can load |
 | SLO | Service level objective, a reliability target |
 | UTC | Coordinated Universal Time, the common clock used in reports |
+
+## Plain words
+
+- **Hypothesis** means a possible cause that is still open. Think of three unfinished circles, not a tick.
+- **Counter-evidence** means a fact that argues against that cause.
+- **Unknown** means the file was not in the folder. The tool does not invent it.
+- **Not run** means a check was suggested and left for a person.

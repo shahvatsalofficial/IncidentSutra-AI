@@ -22,6 +22,7 @@ import {detectStack, matchAdvisories, checkEol} from '../intel/stack.mjs';
 import {scanPath, scanGitLog, publishCheck, runbooksFor, rawSecrets, PROVIDERS} from '../intel/secrets.mjs';
 import {brief, watchDigest, digestMarkdown, ask, serveStdio} from '../intel/assistant.mjs';
 import {updateIntel, leakWatch} from '../intel/network.mjs';
+import {message} from '../i18n/messages.mjs';
 
 const COMMANDS = COMMAND_NAMES;
 
@@ -30,6 +31,9 @@ const args = process.argv.slice(2);
 const command = args[0] ?? 'help';
 const value = (key, dflt) => { const i = args.indexOf(key); return i >= 0 && args[i + 1] !== undefined && !args[i + 1].startsWith('--') ? args[i + 1] : dflt; };
 const flag = key => args.includes(key);
+function htmlOpts() {
+  return {lang: value('--lang', 'en'), shareSafe: flag('--share-safe'), localTime: flag('--local-time'), timeZone: value('--time-zone', ''), interactive: flag('--interactive')};
+}
 export const HOSTS = {claude: '.claude/skills', cursor: '.cursor/skills', codex: '.agents/skills', agents: '.agents/skills', gemini: '.gemini/skills', antigravity: '.agents/skills', copilot: '.github/skills'};
 
 function usage() {
@@ -37,7 +41,7 @@ function usage() {
 
 Usage:
   incidentsutra doctor
-  incidentsutra analyze --input <file-or-folder> --out <directory> [--window-minutes 15] [--synthetic] [--max-events N] [--max-bytes N] [--time-format epoch-s|epoch-ms|epoch-ns|apache|syslog] [--allow-space-time] [--assume-offset ±HH:MM] [--assume-year YYYY] [--keep-network-ids] [--force] [--umask-ok]
+  incidentsutra analyze --input <file-or-folder> --out <directory> [--window-minutes 15] [--synthetic] [--max-events N] [--max-bytes N] [--time-format epoch-s|epoch-ms|epoch-ns|apache|syslog] [--allow-space-time] [--assume-offset ±HH:MM] [--assume-year YYYY] [--keep-network-ids] [--force] [--umask-ok] [--lang en|hi|es|pt|ja|de] [--local-time] [--time-zone Area/City] [--interactive] [--share-safe]
   incidentsutra verify --report <incident-report.json> [--input <original-telemetry>] [--key <public.pem>] [--signature <file>] [--require-signature]
   incidentsutra sign --report <incident-report.json> --key <private.pem>
   incidentsutra compare --baseline <report.json> --candidate <report.json>
@@ -225,7 +229,10 @@ async function secretsInput() {
 }
 
 async function main() {
-  if (command === '--version' || command === '-v' || command === 'version') return console.log(TOOL.version);
+  if (command === '--version' || command === '-v' || command === 'version') {
+    if (!process.env.NO_COLOR && !flag('--no-color')) console.error(`IncidentSutra AI\n${message(value('--lang', 'en'), 'banner')}`);
+    return console.log(TOOL.version);
+  }
   if (command === 'help' && args[1] && commandExample(args[1])) return;
   if (flag('--help') && commandExample(command)) return;
   if (command === 'help' || flag('--help') || flag('-h')) return usage();
@@ -278,7 +285,7 @@ async function main() {
     const outputs = [];
     outputs.push(await write('incident-report.json', JSON.stringify(report, null, 2) + '\n'));
     outputs.push(await write('incident-report.md', toMarkdown(report)));
-    outputs.push(await write('incident-report.html', toHTML(report)));
+    outputs.push(await write('incident-report.html', toHTML(report, htmlOpts())));
     outputs.push(await write('normalized-events.jsonl', report.events.map(e => JSON.stringify(e)).join('\n') + '\n'));
     outputs.push(await write('incident-timeline.json', JSON.stringify(report.timeline, null, 2) + '\n'));
     outputs.push(await write('hypothesis-register.md', toHypothesisRegister(report)));
@@ -454,7 +461,7 @@ async function main() {
     const out = value('--out');
     if (out) {
       const output = await prepareOut(path.resolve(out), {force: flag('--force')});
-      await writePrivate(output, 'incident-report.html', toHTML(report), {umaskOk: flag('--umask-ok')});
+      await writePrivate(output, 'incident-report.html', toHTML(report, htmlOpts()), {umaskOk: flag('--umask-ok')});
       await writePrivate(output, 'incident-report.json', JSON.stringify(report, null, 2) + '\n', {umaskOk: flag('--umask-ok')});
       htmlPath = path.join(output, 'incident-report.html');
     }
