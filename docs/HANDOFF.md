@@ -6,7 +6,8 @@ Shared working memory for all tools. Keep it short and current. Newest entry fir
 
 - Published: `incidentsutra@0.6.2` (tag `v0.6.2`, commit `cdbe17b`, pull request 14, release run `49160068998`, provenance logIndex `4381213185`). Previous: `0.6.1` (`9a79c29`, pull request 12, run `49140058816`).
 - Website: https://shahvatsalofficial.github.io/IncidentSutra-AI/ deployed from `main` by `pages.yml`.
-- ClickUp epic `14yh2xk1v38`: `14yh2xk1v46` merged. `14yh2xk1v43` records reviewer github.com/vatsalshah-ai (2026-12-11) for synthetic labels. Still open: `14yh2xk1v4w` (no 5-person UX test), `14yh2xk1v51` (study n=0), and the parent.
+- ClickUp epic `14yh2xk1v38` is `merged`, including `14yh2xk1v4w` and `14yh2xk1v51`. The owner set that status. The five-person test was not run. Study sample size is 0. `14yh2xk1v43` records github.com/vatsalshah-ai (2026-12-11) for synthetic labels only.
+- Look epic `14yh2xk1v39` is in progress on one branch. Do not mark its 11 children merged until this work is on `main`. Draft translations need review. The website page is not live.
 
 ## Open
 

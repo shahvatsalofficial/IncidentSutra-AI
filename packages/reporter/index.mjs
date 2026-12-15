@@ -1,4 +1,6 @@
-import {escapeHtml as h, mdCell, page} from './theme.mjs';
+import {createHash} from 'node:crypto';
+import {escapeHtml as h, mdCell, page, CSP} from './theme.mjs';
+import {localeOf, message, reviewState, displayClock} from '../i18n/messages.mjs';
 import {intelMarkdown, intelHtml} from './intel.mjs';
 
 const list = a => (a && a.length ? a.join(', ') : 'none');
@@ -101,7 +103,9 @@ export function toPostmortem(report) {
   ].join('\n');
 }
 
-export function toHTML(report) {
+const FILTER = "document.getElementById('is-filter').addEventListener('input',function(e){var q=String(e.target.value||'').toLowerCase();document.querySelectorAll('#timeline tbody tr').forEach(function(tr){tr.hidden=q.length>0&&tr.textContent.toLowerCase().indexOf(q)===-1})});";
+
+export function toHTML(report, opts = {}) {
   const s = report.summary;
   const dep = new Set(report.events.filter(e => /deploy|release|rollout|rollback|flag|config-change/.test(e.type)).map(e => e.id));
   const rows = report.timeline.map(t => `<tr id="${h(t.eventId)}"><td><code>${h(t.timestamp)}</code></td><td>${h(t.service)}</td><td><span class="chip observed">${h(t.type)}</span></td><td class="sev-${h(t.severity)}">${h(t.severity)}</td><td>${h(String(t.description).slice(0, 220))}</td><td><code>${h(t.eventId)}</code><br><span class="mut">${h(t.source.file)}:${t.source.record}</span></td></tr>`).join('');
@@ -109,12 +113,26 @@ export function toHTML(report) {
   const hyps = report.hypotheses.map(x => `<article class="hyp"><h3>${h(x.title)}</h3><p>${x.ruleId ? `<code>${h(x.ruleId)}</code> ` : ''}<span class="chip inferred">inferred</span> <span class="chip">${h(x.family)}</span> <span class="chip">${h(x.status)}</span> <span class="chip">confidence: ${h(x.confidence)}</span> <span class="chip notrun">review: ${h(x.reviewStatus)}</span></p><p>${h(x.reason)}</p>${x.mustBeTrue.length ? `<h4>Would need to be true</h4><ul>${x.mustBeTrue.map(m => `<li>${h(m)}</li>`).join('')}</ul>` : ''}<div class="cols"><div class="pro"><b>Supporting</b><br>${x.supportingEventIds.map(link).join(' ') || '<span class="mut">none</span>'}</div><div class="con"><b>Contradicting</b><br>${x.contradictingEventIds.map(link).join(' ') || '<span class="mut">none</span>'}${x.contradictions.length ? `<ul>${x.contradictions.map(c => `<li>${h(c.note)}</li>`).join('')}</ul>` : ''}</div></div>${x.disconfirmingObservations.length ? `<h4>Would disconfirm</h4><ul>${x.disconfirmingObservations.map(m => `<li>${h(m)}</li>`).join('')}</ul>` : ''}<h4>Read-only checks <span class="chip notrun">not run</span></h4><ul>${x.diagnostics.map(d => `<li>${h(d.description)} <span class="mut">(${h(d.permission)}, cost ${h(d.cost)})</span></li>`).join('')}</ul></article>`).join('');
   const gaps = report.gaps.length ? report.gaps.map(g => `<li><span class="chip unknown">unknown</span> ${h(g.message)}</li>`).join('') : '<li>No gaps detected by the built-in checks.</li>';
   const metrics = report.metricSeries.length ? `<div class="tw"><table><thead><tr><th>Series</th><th>Points</th><th>First</th><th>Last</th><th>Min</th><th>Max</th></tr></thead><tbody>${report.metricSeries.map(m => `<tr><td>${h(m.name)}</td><td>${m.points}</td><td>${m.first.value}</td><td>${m.last.value}</td><td>${m.min}</td><td>${m.max}</td></tr>`).join('')}</tbody></table></div>` : '<p class="mut">No numeric metrics supplied — impact is unknown.</p>';
-  const body = `<header class="hero"><h1>IncidentSutra AI</h1><p>Incident evidence report · created by Vatsal Shah · <em>Observe precisely. Reason cautiously. Recover responsibly.</em></p><div class="badges"><span class="badge">${h(report.reportId)}</span><span class="badge">UNSIGNED</span><span class="badge">HUMAN REVIEW REQUIRED</span><span class="badge">offline · read-only</span><span class="badge">root cause: unconfirmed</span><span class="badge">${h(report.tool?.cli)} ${h(report.tool?.version)}</span></div></header>
+  const lang = localeOf(opts.lang || 'en');
+  const langNote = lang === 'en' ? '' : `<div class="banner" role="note">Display language ${h(lang)} is a draft and needs review. Evidence text is unchanged. ${h(message(lang, 'unconfirmed'))}</div>`;
+  const share = opts.shareSafe ? '<div class="banner" role="note">share-safe mode: this file is still a local report. Review it before you send it.</div>' : '';
+  const shown = opts.localTime ? displayClock(s.start, opts.timeZone || 'UTC') : null;
+  const clock = shown ? `<p class="mut">Evidence time stays UTC (${h(shown.utc)}). Local display: ${h(shown.local)} (${h(shown.zone)}).</p>` : '';
+  const filter = opts.interactive ? '<p><label>Filter timeline <input id="is-filter" type="search" autocomplete="off"></label></p>' : '';
+  let csp = CSP;
+  let script = '';
+  if (opts.interactive) {
+    const hash = createHash('sha256').update(FILTER).digest('base64');
+    csp = `default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-${hash}'; base-uri 'none'; form-action 'none'`;
+    script = `<script>${FILTER}</script>`;
+  }
+  const body = `<header class="hero"><h1>IncidentSutra AI</h1><p>Incident evidence report · created by Vatsal Shah · <em>Observe precisely. Reason cautiously. Recover responsibly.</em></p><div class="badges"><span class="badge">${h(report.reportId)}</span><span class="badge">UNSIGNED</span><span class="badge">HUMAN REVIEW REQUIRED</span><span class="badge">offline · read-only</span><span class="badge">root cause: unconfirmed</span><span class="badge">${h(report.tool?.cli)} ${h(report.tool?.version)}</span>${lang !== 'en' ? `<span class="badge">${h(reviewState(lang))}</span>` : ''}</div></header>
 ${report.synthetic ? '<div class="banner" role="note">SYNTHETIC DATA — this report was generated from fictional demonstration records, not a real incident.</div>' : ''}
+${langNote}${share}
 <nav class="toc" aria-label="Sections"><a href="#summary">Summary</a><a href="#timeline">Timeline</a><a href="#hypotheses">Hypotheses</a><a href="#gaps">Gaps</a><a href="#quality">Quality &amp; privacy</a><a href="#sources">Sources</a><a href="#limits">Limits</a></nav>
-<section id="summary"><h2>Summary</h2><div class="kpis"><div class="kpi"><b>${s.count}</b><span>observed events</span></div><div class="kpi"><b>${s.errorsAndAlerts}</b><span>error/alert signals</span></div><div class="kpi"><b>${s.deployments}</b><span>changes</span></div><div class="kpi"><b>${s.metrics}</b><span>metric events</span></div><div class="kpi"><b>${report.hypotheses.length}</b><span>competing hypotheses</span></div><div class="kpi"><b>${report.gaps.length}</b><span>evidence gaps</span></div></div><p class="mut">Window ${h(s.start)} → ${h(s.end)} · services: ${h(s.services.join(', '))}</p>
+<section id="summary"><h2>Summary</h2>${clock}<div class="kpis"><div class="kpi"><b>${s.count}</b><span>observed events</span></div><div class="kpi"><b>${s.errorsAndAlerts}</b><span>error/alert signals</span></div><div class="kpi"><b>${s.deployments}</b><span>changes</span></div><div class="kpi"><b>${s.metrics}</b><span>metric events</span></div><div class="kpi"><b>${report.hypotheses.length}</b><span>competing hypotheses</span></div><div class="kpi"><b>${report.gaps.length}</b><span>evidence gaps</span></div></div><p class="mut">Window ${h(s.start)} → ${h(s.end)} · services: ${h(s.services.join(', '))}</p>
 <div class="legend"><span><span class="chip observed">observed</span> in an imported record</span><span><span class="chip inferred">inferred</span> hypothesis, never confirmed</span><span><span class="chip unknown">unknown</span> data not supplied</span><span><span class="chip notrun">not run</span> deliberately not executed</span></div></section>
-<section id="timeline"><h2>Auditable timeline (UTC)</h2>${svgTimeline(report)}<p class="mut">Diamonds: changes (${dep.size}). Circles: error/alert signals. Squares: other observations.</p><div class="tw"><table><thead><tr><th>Time</th><th>Service</th><th>Type</th><th>Severity</th><th>Observation</th><th>Evidence</th></tr></thead><tbody>${rows}</tbody></table></div></section>
+<section id="timeline"><h2>Auditable timeline (UTC)</h2>${filter}${svgTimeline(report)}<p class="mut">Diamonds: changes (${dep.size}). Circles: error/alert signals. Squares: other observations.</p><div class="tw"><table><thead><tr><th>Time</th><th>Service</th><th>Type</th><th>Severity</th><th>Observation</th><th>Evidence</th></tr></thead><tbody>${rows}</tbody></table></div></section>
 <section id="hypotheses"><h2>Competing hypotheses</h2><p>None is confirmed. Each lists what would have to be true, what contradicts it, and read-only checks that would discriminate between them.</p>${hyps}</section>
 ${report.alertStorms.length ? `<section><h2>Alert storms</h2><ul>${report.alertStorms.map(a => `<li>${a.count} signals from ${h(a.start)} to ${h(a.end)} (${h(a.services.join(', '))})</li>`).join('')}</ul></section>` : ''}
 <section><h2>Observed metric series</h2>${metrics}</section>
@@ -124,6 +142,6 @@ ${Array.isArray(report.ruledOut) ? `<section id="ruled-out"><h2>What we ruled ou
 <section id="quality"><h2>Ingestion quality &amp; privacy</h2><ul><li>Files ${report.sources.length}; rejected records ${report.ingestionErrors.length}; skipped inputs ${report.skippedInputs.length}; duplicate records dropped ${report.duplicatesDropped.length}</li><li>UTC offsets: ${h(Object.entries(report.quality.utcOffsets).map(([k, v]) => `${k}×${v}`).join(', ') || 'n/a')} · precisions: ${h(Object.entries(report.quality.timePrecisions).map(([k, v]) => `${k}×${v}`).join(', ') || 'n/a')}</li><li>Clock skew: ${h(report.quality.clockSkew)}. ${h(report.quality.note)}</li><li>Redactions applied: ${report.privacy.redactions}. ${h(report.privacy.policy)}.</li></ul>${report.ingestionErrors.length ? `<h3>Rejected records</h3><ul>${report.ingestionErrors.slice(0, 20).map(e => `<li>${h(e.file)}#${e.record}: ${h(e.error)}</li>`).join('')}</ul>` : ''}</section>
 <section id="sources"><h2>Sources</h2><div class="tw"><table><thead><tr><th>File</th><th>SHA-256</th><th>Records</th></tr></thead><tbody>${report.sources.map(f => `<tr><td>${h(f.file)}</td><td><code>${h(f.sha256)}</code></td><td>${f.records}</td></tr>`).join('')}</tbody></table></div></section>
 <section id="limits"><h2>Approval status and limitations</h2><p><span class="chip notrun">not run</span> ${h(report.claims.notRun.join(' · '))}</p><p>No mitigation, rollback, diagnostic query or production mutation was executed. Temporal correlation does not establish causality. Redaction is best-effort, not DLP. The report digest detects accidental change only; it is not a signature or chain of custody.</p></section>
-<footer>IncidentSutra AI · Apache-2.0 · Created by Vatsal Shah · schema ${h(report.schema)}</footer>`;
-  return page({title: `IncidentSutra Evidence Report ${report.reportId}`, description: 'Offline, read-only incident evidence report with auditable timeline and competing hypotheses.', body});
+<footer>IncidentSutra AI · Apache-2.0 · Created by Vatsal Shah · schema ${h(report.schema)}</footer>${script}`;
+  return page({title: `IncidentSutra Evidence Report ${report.reportId}`, description: 'Offline, read-only incident evidence report with auditable timeline and competing hypotheses.', body, lang, csp});
 }

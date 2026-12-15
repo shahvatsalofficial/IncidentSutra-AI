@@ -37,6 +37,7 @@ jobs:
       - run: node packages/cli/index.mjs benchmark
       - run: npm run check:skills
       - run: npm run check:docs
+      - run: npm run check:faq
       - run: npm pack --dry-run
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: matrix.node == '24'

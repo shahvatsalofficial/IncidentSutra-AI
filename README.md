@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo-horizontal-dark.svg">
-    <img src="assets/logo-horizontal-light.svg" width="320" alt="IncidentSutra AI">
+    <img src="assets/logo-horizontal-light.svg" width="360" alt="IncidentSutra AI">
   </picture>
 </p>
 
@@ -10,6 +10,15 @@
 <p align="center"><strong>Observe precisely. Reason cautiously. Recover responsibly.</strong></p>
 
 **Offline, read-only incident investigation CLI** that turns exported logs, metrics, alerts and deployment records into an **auditable UTC timeline**, **competing root-cause hypotheses with counter-evidence**, and a **blameless postmortem draft**, as **Markdown, HTML and JSON**. It also ships **20 portable Agent Skills** for Claude Code, Cursor, Codex, Gemini CLI and GitHub Copilot.
+
+## Start here
+
+- **I am on call.** Run `triage` on the files you exported. Read the timeline before the room picks one story.
+- **I am a security person.** The key scan flags token shapes on your machine. It does not call the vendor, and a match is not a breach verdict.
+- **I use an AI assistant.** Skill files copy into the project. Whether Cursor, Claude, Codex, Gemini, or Copilot loads them by itself is not tested.
+- **I am a manager.** The report separates observed facts, open causes, unknown gaps, and checks that were not run. It does not name a culprit.
+
+The block below is the same two-event sample the tests lock. It is text in the repo, not an external player.
 
 <p align="center">
   <a href="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/ci.yml"><img src="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -221,7 +230,7 @@ Roles are instructions, not 20 running models. 13 are backed by CLI behaviour; 7
 
 ## Status
 
-Working and tested: ingestion, UTC timeline, rule-based hypotheses with stable rule ids, reports, verification, redaction plus an optional share-safe policy, audit, the 26-case benchmark, a 30-case synthetic public-incident replay with no reviewer sign-off, the loopback API, and the skill installer.
+Working and tested: ingestion, UTC timeline, rule-based hypotheses with stable rule ids, reports, verification, redaction plus an optional share-safe policy, audit, the 26-case benchmark, a 30-case synthetic public-incident replay, the loopback API, and the skill installer. github.com/vatsalshah-ai signed the synthetic corpus labels on 2026-12-11. That sign-off is not a usability study and not a certification.
 Opt-in and tested against a mock, not against a production endpoint: Prometheus, Loki, and Sentry queries via `connect`. Dry-run is the default.
 Not implemented: OTel Collector connectors; LLM inference; calibrated confidence; a multi-tenant server; Sigstore keyless signing; verified native activation in every IDE; a usability study (the protocol is published, n=0). CloudWatch, Elasticsearch, OpenSearch, and Grafana have simplified GET query URLs only, not the vendor POST APIs. Optional Ed25519 detached signatures are implemented (`sign`, `verify --require-signature`). A matching digest without that signature is `intact-but-unsigned`. See [ROADMAP.md](ROADMAP.md) and [`docs/STATUS.md`](docs/STATUS.md). This is not a production incident controller and not an automatic root-cause engine.
 
@@ -230,7 +239,24 @@ Not implemented: OTel Collector connectors; LLM inference; calibrated confidence
 Full documents live in [`documents/IncidentSutra-AI`](documents/IncidentSutra-AI/README.md), each as Markdown and styled HTML:
 [Executive summary](documents/IncidentSutra-AI/01-executive-summary.md) · [Functional spec](documents/IncidentSutra-AI/02-functional-spec.md) · [Technical spec](documents/IncidentSutra-AI/03-technical-spec.md) · [Architecture](documents/IncidentSutra-AI/04-architecture.md) · [User guide](documents/IncidentSutra-AI/05-user-guide.md) · [Security, privacy and legal](documents/IncidentSutra-AI/06-security-privacy-legal.md) · [Independent audit](documents/IncidentSutra-AI/07-independent-audit.md) · [Agent catalogue](documents/IncidentSutra-AI/08-agent-catalog.md) · [Test results](documents/IncidentSutra-AI/test-results.md) · [FAQ](documents/IncidentSutra-AI/09-faq.md) · [Real-world scenarios](documents/IncidentSutra-AI/10-real-world-scenarios.md) · [Visual guide](documents/IncidentSutra-AI/11-visual-guide.md) · [Glossary](documents/IncidentSutra-AI/12-glossary.md).
 
+## Brand
+
+The logo is in `assets/` and the kit is in [`docs/brand`](docs/brand). Leave clear space. Do not recolour the mark or fill the three open rings. Light and dark lockups are the picture above.
+
 ## FAQ
+
+The first ten questions match [`docs/faq.json`](docs/faq.json). The full set of 40 is on the [FAQ page](documents/IncidentSutra-AI/09-faq.md). A non-engineer has not reviewed them.
+
+**What is IncidentSutra AI?** An offline tool that reads exported incident files. It writes a timeline, open causes, and a draft write-up.
+**Who is it for?** On-call engineers, security responders, and people who use an AI coding tool. A manager can read the same report.
+**Do I need an account?** No. The default path needs no account, no API key, and no sign-in.
+**Does it find the root cause?** No. It lists possible causes and the facts against them, and a person still decides.
+**Does the default path use the internet?** No. Analyze, triage, and the local API stay on your machine.
+**Can it change production?** No. It does not restart, roll back, page, or edit live systems.
+**Do I need Node.js?** Yes. You need Node 20, 22, or 24, with no added packages.
+**What should I run first?** Run triage on a folder of exported files. The terminal says no cause is confirmed.
+**Does it send my logs to a server?** No on the default path. Only connect --execute sends the query you named.
+**Is masking complete?** No. It hides common secrets and some personal data, but names and street addresses can remain.
 
 **Is this an AI that finds the root cause?** No. It builds evidence and *competing* explanations and refuses to confirm any. Confidence stays `undetermined`.
 **Does it need an API key or internet?** Not for analyze, triage, benchmark, or the loopback API. `connect --execute` is the exception: it sends the query you asked for and reads a token from the environment.

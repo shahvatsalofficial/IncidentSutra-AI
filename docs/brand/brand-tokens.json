@@ -1,0 +1,41 @@
+{
+  "name": "IncidentSutra AI",
+  "version": "1.0",
+  "colors": {
+    "Incident Blue": "#0A5A88",
+    "Pulse Cyan": "#0E8DB8",
+    "Signal Ice": "#C2ECFF",
+    "Glow": "#5FCBF2",
+    "Ink": "#0E1B25",
+    "Paper": "#F5FAFD",
+    "Deep": "#07131B",
+    "Fog": "#E6F1F7"
+  },
+  "gradient": {
+    "angle": 135,
+    "from": "#0A5A88",
+    "to": "#0E8DB8"
+  },
+  "themes": [
+    "auto",
+    "light",
+    "dark",
+    "mix"
+  ],
+  "contrast": {
+    "white on Incident Blue": 7.42,
+    "Incident Blue on Paper": 7.06,
+    "white on Pulse Cyan (large graphics only)": 3.8,
+    "Signal Ice on Deep": 14.97,
+    "Glow on Deep": 10.12,
+    "Ink on Paper": 16.62,
+    "Fog on Deep": 16.36,
+    "Incident Blue on Deep (do not use)": 2.53
+  },
+  "font": "Inter (wordmark outlined in SVG)",
+  "wordmark": {
+    "Incident": "Inter Bold 700",
+    "Sutra": "Inter Regular 400",
+    "tracking": "-0.6 at 34px"
+  }
+}

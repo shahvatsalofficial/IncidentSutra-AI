@@ -1,0 +1,11 @@
+:root{--isa-primary:#0A5A88;--isa-end:#0E8DB8;--isa-ice:#C2ECFF;--isa-glow:#5FCBF2;--isa-ink:#0E1B25;--isa-paper:#F5FAFD;--isa-deep:#07131B;--isa-fog:#E6F1F7;--isa-gradient:linear-gradient(135deg,#0A5A88,#0E8DB8)}
+/* Light */
+[data-theme=light]{--bg:#F5FAFD;--fg:#0E1B25;--brand:#0A5A88;--accent:#0A5A88;--panel:#FFFFFF;--code-bg:#07131B;--code-fg:#E6F1F7;--hero-bg:#F5FAFD;--hero-fg:#0E1B25}
+/* Dark */
+[data-theme=dark]{--bg:#07131B;--fg:#E6F1F7;--brand:#5FCBF2;--accent:#5FCBF2;--panel:#0D1E29;--code-bg:#0D1E29;--code-fg:#E6F1F7;--hero-bg:#07131B;--hero-fg:#E6F1F7}
+/* Mix: dark header, summary and code over a light reading area */
+[data-theme=mix]{--bg:#F5FAFD;--fg:#0E1B25;--brand:#0A5A88;--accent:#0A5A88;--panel:#FFFFFF;--code-bg:#07131B;--code-fg:#E6F1F7;--hero-bg:#07131B;--hero-fg:#E6F1F7}
+/* Auto = follow the device */
+@media(prefers-color-scheme:dark){[data-theme=auto]{--bg:#07131B;--fg:#E6F1F7;--brand:#5FCBF2;--accent:#5FCBF2;--panel:#0D1E29;--code-bg:#0D1E29;--code-fg:#E6F1F7;--hero-bg:#07131B;--hero-fg:#E6F1F7}}
+@media(prefers-color-scheme:light){[data-theme=auto]{--bg:#F5FAFD;--fg:#0E1B25;--brand:#0A5A88;--accent:#0A5A88;--panel:#FFFFFF;--code-bg:#07131B;--code-fg:#E6F1F7;--hero-bg:#F5FAFD;--hero-fg:#0E1B25}}
+/* Severity colours are separate and never used for the logo. */
