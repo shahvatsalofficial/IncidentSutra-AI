@@ -55,4 +55,4 @@ npm provenance is attached at publish (`npm publish --provenance`). The CLI does
 - [CodeQL workflow](https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/codeql.yml)
 - [npm package incidentsutra](https://www.npmjs.com/package/incidentsutra)
 
-On 2026-12-16, Scorecard v5.7.0 scored commit `dd1022b` at 7.1. The job was then canceled while it waited for an interactive Sigstore device login. OpenSSF Gold is not claimed. A score of 8 or higher was not shown.
+On 2026-12-16, Scorecard v5.7.0 scored commit `dd1022b` at 7.1. The job was then canceled while it waited for an interactive Sigstore device login. After pull request 31 (commit `91869e9`), the same Scorecard version scored 7.8. Pinned-Dependencies and Fuzzing scored 10. Maintained, Code-Review, CII-Best-Practices, and Contributors stayed at 0. OpenSSF Gold is not claimed. A score of 8 or higher was not shown.
