@@ -31,3 +31,15 @@ for (const f of files) {
 test('only the release workflow can publish', () => {
   for (const f of files) assert.equal(/npm publish --/.test(read(f)), f === 'release.yml', f);
 });
+test('workflow files do not run npm install', () => {
+  for (const f of files) assert.equal(/\bnpm install\b/.test(read(f)), false, f);
+});
+test('scorecard can publish with the workflow token', () => {
+  const t = read('scorecard.yml');
+  assert.match(t, /id-token: write/);
+  assert.match(t, /workflow_dispatch:/);
+});
+test('property checks import fast-check from a .js file', () => {
+  const src = readFileSync('tests/fuzz/redact.fuzz.js', 'utf8');
+  assert.match(src, /from 'fast-check'/);
+});

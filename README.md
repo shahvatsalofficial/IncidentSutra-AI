@@ -24,6 +24,7 @@ The block below is the same two-event sample the tests lock. It is text in the r
   <a href="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/ci.yml"><img src="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/codeql.yml"><img src="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/codeql.yml/badge.svg" alt="CodeQL"></a>
   <a href="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/scorecard.yml"><img src="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/scorecard.yml/badge.svg" alt="OpenSSF Scorecard workflow"></a>
+  <a href="https://www.npmjs.com/package/incidentsutra"><img src="https://img.shields.io/badge/npm-provenance-blue" alt="npm provenance at publish"></a>
   <a href="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/security.yml"><img src="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/security.yml/badge.svg" alt="Security"></a>
   <a href="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/quality.yml"><img src="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/quality.yml/badge.svg" alt="Quality"></a>
   <a href="https://www.npmjs.com/package/incidentsutra"><img src="https://img.shields.io/npm/v/incidentsutra.svg" alt="npm"></a>

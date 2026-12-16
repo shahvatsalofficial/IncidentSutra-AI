@@ -68,6 +68,8 @@ git pull --ff-only
 gh run list --limit 8
 ```
 
+Scorecard runs on `main` (`.github/workflows/scorecard.yml`). Read the score from that job's log. Do not copy a number into the docs until that log prints it. Do not mark ClickUp `14yh2xk1v3z` merged unless the printed score is at least 8. OpenSSF Gold is not claimed. The 2026-12-16 run on `dd1022b` printed 7.1 and then waited on an interactive Sigstore device login until the job was canceled. The job requests `id-token: write` so the next run can publish without that login.
+
 CI covers Ubuntu and Windows (Node 20, 22, 24) and macOS (Node 24). macOS is not a required check, because GitHub sometimes gives it no runner: a job with zero steps and status `cancelled` can be re-run with `gh run rerun <run-id> --failed`. Do not release over a real test failure. If you release while macOS has not run, say so in the release report.
 
 ## 5. Tag (this publishes)
