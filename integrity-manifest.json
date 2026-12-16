@@ -1,6 +1,6 @@
 {
   "schema": "incidentsutra.integrity.v1",
-  "version": "0.6.3",
+  "version": "0.6.4",
   "files": {
     "agents/incidentsutra-alert-triage.md": "53e2b3f751e286082df7be2910e49b2e8b3bacf59af7fc0e83cb06149a3ba0e5",
     "agents/incidentsutra-blast-radius.md": "ca1d8f331def079b5220464f7e4490320fc2c39ffdc08b933739f30b38b76e43",

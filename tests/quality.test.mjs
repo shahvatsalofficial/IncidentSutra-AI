@@ -129,8 +129,8 @@ test('example incident report snapshot stays stable aside from the tool version'
   const stable = JSON.parse(JSON.stringify(report));
   stable.tool.version = 'VERSION';
   delete stable.reportId;
-  const html = toHTML(report).replaceAll(report.tool.version, 'VERSION');
-  const md = toMarkdown(report).replaceAll(report.tool.version, 'VERSION');
+  const html = toHTML(report).replaceAll(report.tool.version, 'VERSION').replaceAll(report.reportId, 'REPORT');
+  const md = toMarkdown(report).replaceAll(report.tool.version, 'VERSION').replaceAll(report.reportId, 'REPORT');
   const digest = sha256(JSON.stringify(stable) + '\n' + md + '\n' + html);
   const lock = path.join(root, 'tests/golden/example-incident.sha256');
   const expected = readFileSync(lock, 'utf8').trim();
