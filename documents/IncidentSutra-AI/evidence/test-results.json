@@ -2,16 +2,16 @@
   "schema": "incidentsutra.test-evidence/v1",
   "command": "node --test",
   "exitCode": 0,
-  "total": 370,
-  "pass": 370,
+  "total": 379,
+  "pass": 379,
   "fail": 0,
   "skipped": 0,
-  "durationMs": 44322,
+  "durationMs": 42050,
   "environment": {
     "node": "v24.15.0",
     "platform": "win32",
     "arch": "x64",
-    "commit": "a632ce3"
+    "commit": "9cf16fb"
   },
   "skippedReason": "Two symlink tests return early when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.",
   "cases": [
@@ -384,7 +384,7 @@
       "status": "pass"
     },
     {
-      "name": "faq source has 40 questions and the brand tokens file exists",
+      "name": "faq source has 41 questions and the brand tokens file exists",
       "status": "pass"
     },
     {
@@ -1249,6 +1249,42 @@
     },
     {
       "name": "sets hardening headers",
+      "status": "pass"
+    },
+    {
+      "name": "comment is a short table and hides a token",
+      "status": "pass"
+    },
+    {
+      "name": "maskSecrets hides bearer and action tokens",
+      "status": "pass"
+    },
+    {
+      "name": "planComment edits the marked comment and creates when none exists",
+      "status": "pass"
+    },
+    {
+      "name": "size cap keeps the marker and the report link",
+      "status": "pass"
+    },
+    {
+      "name": "unsafe artifact links are dropped",
+      "status": "pass"
+    },
+    {
+      "name": "default and opt-out make no network call",
+      "status": "pass"
+    },
+    {
+      "name": "a fork and a read-only token fall back to the job summary",
+      "status": "pass"
+    },
+    {
+      "name": "an existing marker is patched and a missing marker is posted",
+      "status": "pass"
+    },
+    {
+      "name": "example workflow and action default stay offline",
       "status": "pass"
     },
     {

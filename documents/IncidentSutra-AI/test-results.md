@@ -4,9 +4,9 @@ Command: `node --test`
 
 | Total | Pass | Fail | Skipped | Exit code |
 | --- | --- | --- | --- | --- |
-| 370 | 370 | 0 | 0 | 0 |
+| 379 | 379 | 0 | 0 | 0 |
 
-Environment: Node v24.15.0, win32/x64, commit `a632ce3`.
+Environment: Node v24.15.0, win32/x64, commit `9cf16fb`.
 
 Skips: Two symlink tests return early when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.
 
@@ -106,7 +106,7 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 - PASS — display clock keeps the UTC string
 - PASS — default HTML stays script-free and English
 - PASS — optional flags add a banner, a second clock, and a hashed filter
-- PASS — faq source has 40 questions and the brand tokens file exists
+- PASS — faq source has 41 questions and the brand tokens file exists
 - PASS — normalizes +05:30 to UTC
 - PASS — normalizes negative offsets
 - PASS — midnight rollover across the date line
@@ -323,6 +323,15 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 - PASS — does not expose arbitrary or traversal paths
 - PASS — rejects forged Host headers (DNS rebinding)
 - PASS — sets hardening headers
+- PASS — comment is a short table and hides a token
+- PASS — maskSecrets hides bearer and action tokens
+- PASS — planComment edits the marked comment and creates when none exists
+- PASS — size cap keeps the marker and the report link
+- PASS — unsafe artifact links are dropped
+- PASS — default and opt-out make no network call
+- PASS — a fork and a read-only token fall back to the job summary
+- PASS — an existing marker is patched and a missing marker is posted
+- PASS — example workflow and action default stay offline
 - PASS — offline entry refuses network commands and flags
 - PASS — planted fetch, split fetch, dns and dynamic import fail the scan
 - PASS — self-verify reports MODIFIED when one file changes

@@ -60,9 +60,9 @@ test('optional flags add a banner, a second clock, and a hashed filter', async (
   assert.match(html, new RegExp(report.summary.start));
 });
 
-test('faq source has 40 questions and the brand tokens file exists', () => {
+test('faq source has 41 questions and the brand tokens file exists', () => {
   const faq = JSON.parse(readFileSync('docs/faq.json', 'utf8'));
-  assert.equal(faq.items.length, 40);
+  assert.equal(faq.items.length, 41);
   assert.equal(faq.nonEngineerReview, 'not-run');
   const tokens = JSON.parse(readFileSync('docs/brand/brand-tokens.json', 'utf8'));
   assert.equal(tokens.colors['Incident Blue'], '#0A5A88');

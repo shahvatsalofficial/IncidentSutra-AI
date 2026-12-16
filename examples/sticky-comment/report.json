@@ -1,0 +1,9 @@
+{
+  "schema": "incidentsutra.audit.v1",
+  "verdict": "PASS_WITH_NOTES",
+  "counts": {"total": 2, "pass": 1, "fail": 0, "skipped": 1, "warn": 0},
+  "checks": [
+    {"id": "A01", "title": "Sample check passed", "status": "pass"},
+    {"id": "A02", "title": "Sample check skipped token=ghp_exampleExampleExampleExample", "status": "skipped"}
+  ]
+}

@@ -52,6 +52,8 @@
 
 **What does not run mean?** A check was suggested and deliberately not executed.
 
+**Can a pull request show one comment?** Only if you set comment to true. The same comment is then edited, and the default writes the job summary only.
+
 ## Security
 
 **Does a matched key mean I was breached?** Not yet. The tool can flag a token shape, and a person decides if it is a real leak.

@@ -1,0 +1,19 @@
+# Copy this into .github/workflows. comment false writes the job summary and does not call GitHub.
+name: IncidentSutra sticky comment
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/sticky-comment
+        with:
+          report: examples/sticky-comment/report.json
+          comment: 'false'
+          artifact-url: https://example.invalid/incident-report

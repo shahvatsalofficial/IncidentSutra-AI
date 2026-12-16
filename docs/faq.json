@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-15",
+  "reviewed": "2026-12-17",
   "nonEngineerReview": "not-run",
   "items": [
     {"id": "what", "group": "Start here", "audience": "all", "question": "What is IncidentSutra AI?", "answer": "An offline tool that reads exported incident files. It writes a timeline, open causes, and a draft write-up."},
@@ -27,6 +27,7 @@
     {"id": "breach", "group": "Security", "audience": "security", "question": "Does a matched key mean I was breached?", "answer": "Not yet. The tool can flag a token shape, and a person decides if it is a real leak."},
     {"id": "vendor", "group": "Security", "audience": "security", "question": "Does the key scan call the vendor?", "answer": "No. It does not check with GitHub, AWS, or any other provider."},
     {"id": "page", "group": "Security", "audience": "sre", "question": "Will it page my team?", "answer": "No. It never pages, posts a status, or opens a ticket by itself."},
+    {"id": "sticky", "group": "Using it", "audience": "sre", "question": "Can a pull request show one comment?", "answer": "Only if you set comment to true. The same comment is then edited, and the default writes the job summary only."},
     {"id": "prompt", "group": "Security", "audience": "security", "question": "What if a log tells the AI to run commands?", "answer": "Log text is data. It does not change this tool's decisions."},
     {"id": "cursor", "group": "AI assistants", "audience": "agent", "question": "Does it work inside Cursor and Claude?", "answer": "The skill files copy into the project. Whether the app loads them by itself is not tested."},
     {"id": "chat", "group": "AI assistants", "audience": "agent", "question": "Is this a chatbot?", "answer": "No. It is a local command, and the skills are instructions for a coding tool you already run."},

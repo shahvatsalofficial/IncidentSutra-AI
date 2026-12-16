@@ -1,7 +1,7 @@
 # IncidentSutra AI — Incident Evidence Report
 
-**Report:** `inc_53f6b035698fc1fd3c90`  
-**Schema:** incidentsutra.report.v2 · **Tool:** undefined 0.6.5 · **Rules:** 2026.12-r4  
+**Report:** `inc_243cac4e5356a69d61d1`  
+**Schema:** incidentsutra.report.v2 · **Tool:** undefined 0.6.6 · **Rules:** 2026.12-r4  
 **Mode:** offline / read-only  
 **Review:** HUMAN_REVIEW_REQUIRED  
 **Integrity:** UNSIGNED (digest only, not a signature)  
