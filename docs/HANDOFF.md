@@ -4,7 +4,7 @@ Shared working memory for all tools. Keep it short and current. Newest entry fir
 
 ## Current state
 
-- Prepared: `incidentsutra@0.6.5`. Tag after the release pull request checks pass. Previous published: `0.6.4` (tag `v0.6.4`, commit `384da1b`, pull request 29, release run `49728216518`, provenance logIndex `4431694123`). Before that: `0.6.3` (`54f96ab`, pull request 17, run `49469778770`, logIndex `4413353900`).
+- Published: `incidentsutra@0.6.5` (tag `v0.6.5`, commit `601515c`, pull request 33, release run `49881468916`, provenance logIndex `4440786478`). Previous: `0.6.4` (tag `v0.6.4`, commit `384da1b`, pull request 29, release run `49728216518`, provenance logIndex `4431694123`). Before that: `0.6.3` (`54f96ab`, pull request 17, run `49469778770`, logIndex `4413353900`).
 - Website: https://shahvatsalofficial.github.io/IncidentSutra-AI/ deployed from `main` by `pages.yml`.
 - ClickUp epic `14yh2xk1v38` is `merged`, including `14yh2xk1v4w` and `14yh2xk1v51`. The owner set that status. The five-person test was not run. Study sample size is 0. `14yh2xk1v43` records github.com/vatsalshah-ai (2026-12-11) for synthetic labels only.
 - Look epic `14yh2xk1v39` and its 11 children are merged. Draft translations need review. The shahvatsal.com page is not live.
@@ -29,6 +29,7 @@ Shared working memory for all tools. Keep it short and current. Newest entry fir
 
 ## Log
 
+- 2026-12-17: `0.6.5` published. Tag `v0.6.5`, main `601515c`, pull request 33, release run `49881468916`, provenance logIndex `4440786478`. Tests 370/370. Scorecard stays 7.8. ClickUp `14yh2xk1v3z` and `14yh2xk1v3a` are merged by owner order. OpenSSF Gold is not claimed. Cursor.
 - 2026-12-17: `0.6.5` prepared. Tests 370/370. Scorecard run `49853021223` printed 7.8. The owner set ClickUp `14yh2xk1v3z` and `14yh2xk1v3a` to merged. The printed score is below 8. OpenSSF Gold is not claimed. Tag follows green checks. Cursor.
 - 2026-12-16: Scorecard run `49849637269` on `91869e9` finished in 40s and scored 7.8. Pinned-Dependencies 10, Fuzzing 10. Maintained, Code-Review, CII-Best-Practices, and Contributors stayed 0. ClickUp `14yh2xk1v3z` stays open. Gold not claimed. No npm tag. Cursor.
 - 2026-12-16: Scorecard v5.7.0 on `dd1022b` scored 7.1 and the job was canceled during Sigstore device login. Workflow now uses `id-token: write`. Packed install and fast-check run outside workflow `npm install`. Pull request 31 merged at `91869e9`. ClickUp `14yh2xk1v3z` stays open. Gold not claimed. No npm tag. Cursor.
