@@ -3,18 +3,13 @@ title = "IncidentSutra AI secret scan"
 [extend]
 useDefault = true
 
-# These paths hold fictional secrets on purpose: they prove that redaction works.
-[[allowlists]]
-description = "synthetic redaction fixtures, tests and the audit corpus"
+# Global allowlist. A top-level [[allowlists]] block is per-rule and is ignored.
+# Fixtures hold synthetic secrets. integrity-manifest.json holds SHA-256 file digests.
+[allowlist]
+description = "synthetic fixtures and integrity hashes"
 paths = [
-  '''^fixtures/''',
-  '''^tests/''',
-  '''^packages/core/audit\.mjs$''',
-]
-
-# SHA-256 file hashes. Not credentials.
-[[allowlists]]
-description = "integrity manifest hashes"
-paths = [
-  '''^integrity-manifest\.json$''',
+  '''(^|/)fixtures/''',
+  '''(^|/)tests/''',
+  '''packages/core/audit\.mjs''',
+  '''(^|/)integrity-manifest\.json''',
 ]

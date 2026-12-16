@@ -42,7 +42,9 @@ fs.mkdirSync(aDir);
 fs.mkdirSync(bDir);
 const a = packOnce(aDir);
 const b = packOnce(bDir);
-const size = fs.statSync(a).size;
+const bytesA = fs.readFileSync(a);
+const bytesB = fs.readFileSync(b);
+const size = bytesA.length;
 if (size < 1000 || size > 25_000_000) {
   console.error('tarball size out of bounds: ' + size);
   process.exit(1);
@@ -53,8 +55,8 @@ if (left.size !== right.size) {
   console.error('two packs listed different files');
   process.exit(1);
 }
-const hashA = createHash('sha256').update(fs.readFileSync(a)).digest('hex');
-const hashB = createHash('sha256').update(fs.readFileSync(b)).digest('hex');
+const hashA = createHash('sha256').update(bytesA).digest('hex');
+const hashB = createHash('sha256').update(bytesB).digest('hex');
 console.log(JSON.stringify({files: left.size, bytes: size, tarballSha256Match: hashA === hashB, sha256: hashA}, null, 2));
 if (hashA !== hashB) {
   console.error('two npm pack builds did not produce the same tarball hash');
