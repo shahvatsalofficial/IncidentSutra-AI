@@ -44,7 +44,7 @@ jobs:
       - run: npm run check:schema
       - run: node scripts/sbom.mjs --check
       - name: Sticky comment stays offline
-        uses: ./.github/actions/sticky-comment
+        uses: $/.github/actions/sticky-comment
         with:
           report: examples/sticky-comment/report.json
           comment: 'false'
