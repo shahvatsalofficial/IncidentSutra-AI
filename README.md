@@ -284,7 +284,7 @@ The default writes a short summary in the job log. It does not call GitHub.
 Set `comment` to `true` to post one comment and edit that same comment on the next push. A fork, or a token that cannot write, keeps the job summary. Set `enabled` to `false` to skip the step. The text is size-capped. Common secrets are masked, and masking is best effort. The note does not confirm a cause.
 
 ```yaml
-- uses: $/.github/actions/sticky-comment
+- uses: ./.github/actions/sticky-comment
   with:
     report: audit-report.json
     comment: 'false'

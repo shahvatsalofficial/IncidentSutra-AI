@@ -44,11 +44,13 @@ jobs:
       - run: npm run check:schema
       - run: node scripts/sbom.mjs --check
       - name: Sticky comment stays offline
-        uses: $/.github/actions/sticky-comment
-        with:
-          report: examples/sticky-comment/report.json
-          comment: 'false'
-          artifact-url: https://example.invalid/incident-report
+        env:
+          INPUT_REPORT: examples/sticky-comment/report.json
+          INPUT_COMMENT: 'false'
+          INPUT_ENABLED: 'true'
+          INPUT_ARTIFACT_URL: https://example.invalid/incident-report
+          INPUT_MAX_BYTES: '8000'
+        run: node .github/actions/sticky-comment/main.mjs
   package:
     name: Install the packed package
     runs-on: ubuntu-latest
