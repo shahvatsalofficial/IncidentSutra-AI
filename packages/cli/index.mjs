@@ -129,8 +129,6 @@ async function installSkills(host, project) {
     const parent = path.join(targetRoot, ent.name), dest = path.join(parent, 'SKILL.md');
     if (!contained(abs, dest)) throw new Error('Install path escapes project');
     await fs.mkdir(parent, {recursive: true});
-    const stat = await fs.lstat(dest).catch(e => { if (e.code === 'ENOENT') return null; throw e; });
-    if (stat) throw new Error(`Refusing to overwrite existing skill: ${dest}`);
     const bytes = await fs.readFile(path.join(ROOT, 'skills', ent.name, 'SKILL.md'));
     const digest = sha256(bytes);
     const rel = `skills/${ent.name}/SKILL.md`;
@@ -139,7 +137,12 @@ async function installSkills(host, project) {
     if (manifest?.files && Object.hasOwn(manifest.files, rel) && manifest.files[rel] !== digest) {
       throw new Error(`Refusing skill ${ent.name}: hash does not match the integrity manifest`);
     }
-    await fs.writeFile(dest, bytes, {flag: 'wx'});
+    try {
+      await fs.writeFile(dest, bytes, {flag: 'wx'});
+    } catch (e) {
+      if (e.code === 'EEXIST' || e.code === 'EISDIR') throw new Error(`Refusing to overwrite existing skill: ${dest}`);
+      throw e;
+    }
     copied.push({name: ent.name, sha256: digest});
     count++;
   }

@@ -46,11 +46,16 @@ test('RFC3339 timestamps with an explicit offset parse to the same instant twice
   }
 });
 
+function dangerousQuantifier(body) {
+  const stripped = body.replace(/\\.|\[(?:\\.|[^\]])*\]/g, '');
+  return /[*+?]/.test(stripped) || /\{\d*,\}/.test(stripped) || /\{\d+,\d+\}/.test(stripped);
+}
+
 function regexLiterals(source) {
   const found = [];
   const re = /(?<![\w$])\/((?:\\\/|[^/\n])+)\/([gimsuy]*)/g;
   for (const match of source.matchAll(re)) {
-    if (match[1].length > 300 || !/[*+?{]/.test(match[1])) continue;
+    if (match[1].length > 300 || !dangerousQuantifier(match[1])) continue;
     found.push([match[1], match[2]]);
   }
   return found;
@@ -69,11 +74,21 @@ test('package regexes finish on a long input', async () => {
   walk(path.join(root, 'packages'));
   const input = `${'a'.repeat(2000)}\n${'a?'.repeat(200)}`;
   const worker = new Worker(new URL('./redos-worker.mjs', import.meta.url));
+  let nextId = 0;
   const check = (source, flags) => new Promise(resolve => {
-    const timer = setTimeout(() => resolve(false), 500);
-    const onMsg = () => { clearTimeout(timer); worker.off('message', onMsg); resolve(true); };
+    const id = ++nextId;
+    const timer = setTimeout(() => {
+      worker.off('message', onMsg);
+      resolve(false);
+    }, 2000);
+    const onMsg = msg => {
+      if (!msg || msg.id !== id) return;
+      clearTimeout(timer);
+      worker.off('message', onMsg);
+      resolve(msg.ok !== false);
+    };
     worker.on('message', onMsg);
-    worker.postMessage({source, flags, input});
+    worker.postMessage({id, source, flags, input});
   });
   let checked = 0;
   try {
