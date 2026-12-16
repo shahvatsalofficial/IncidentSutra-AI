@@ -68,6 +68,6 @@ jobs:
           npx --no-install incidentsutra audit --out audit
           npx --no-install incidentsutra benchmark
           npx --no-install incidentsutra self-verify
-          cp "$GITHUB_WORKSPACE/tests/consumer/use-lib.ts" .
+          cp "$GITHUB_WORKSPACE/tests/consumer/use-lib.ts" use-lib.mts
           npm install --no-save --ignore-scripts typescript@5.7.2
-          npx --no-install tsc --noEmit --module nodenext --moduleResolution nodenext --target es2022 --strict use-lib.ts
+          npx --no-install tsc --noEmit --module nodenext --moduleResolution nodenext --target es2022 --strict use-lib.mts

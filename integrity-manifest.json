@@ -40,7 +40,7 @@
     "packages/core/rules/secrets.json": "dddb818197b4f9995fa5f0e02ede15b965b981f1a4120a748da1f7b38f927d52",
     "packages/core/schema.mjs": "e1c92275d220279b2b7e671725d51a82f29c24c0fb2c8afe5da729634f286f55",
     "packages/core/signature.mjs": "a74d71e22fa4715d270bdc181e2093da249053e32713488202c9a7e8720b7096",
-    "packages/core/supply.mjs": "ad501174b9ac88db343f4902d354e8efbdcd9df30ad81c639514b8a14e16372d",
+    "packages/core/supply.mjs": "a70b8e6433c810e6775e0cd21f7aa78b131158012de084560fc08c4678c5c6a1",
     "packages/i18n/messages.mjs": "8ed4a71bfd8129523b5dba67973e6e0e9a1b0dc27231717b8eab1d10e37bf074",
     "packages/intel/analysis.mjs": "98e21d042ad533838e7d818cf0e201c75e48b043e50995f35602c9599279d0e9",
     "packages/intel/assistant.mjs": "dd263db94b9b72d9683d621c9c9f945bf2653d8155ff65d8be12f322b55c2415",
