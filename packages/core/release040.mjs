@@ -327,13 +327,21 @@ export function suggest(input, commands) {
   return best;
 }
 
-export const COMMAND_NAMES = ['doctor', 'analyze', 'verify', 'sign', 'compare', 'redact', 'audit', 'benchmark', 'skills', 'serve', 'collect', 'check', 'triage', 'explain', 'export', 'connect', 'completion', 'blast', 'intel', 'stack', 'secrets', 'publish-check', 'brief', 'watch', 'ask', 'mcp'];
+export const COMMAND_NAMES = ['doctor', 'analyze', 'verify', 'sign', 'compare', 'redact', 'audit', 'benchmark', 'skills', 'serve', 'collect', 'check', 'triage', 'explain', 'export', 'connect', 'completion', 'blast', 'intel', 'stack', 'secrets', 'publish-check', 'brief', 'watch', 'ask', 'mcp', 'self-verify', 'migrate-report'];
 
 export const COMMAND_EXAMPLES = {
   doctor: `doctor — show what this install can and cannot do
 
 Example:
-  incidentsutra doctor`,
+  incidentsutra doctor --offline-proof`,
+  'self-verify': `self-verify — hash shipped files against the integrity manifest
+
+Example:
+  incidentsutra self-verify`,
+  'migrate-report': `migrate-report — load a v1 report and recompute its digest as v2
+
+Example:
+  incidentsutra migrate-report --report old-report.json --out report.json`,
   analyze: `analyze — read exported logs and write a report
 
 Example:

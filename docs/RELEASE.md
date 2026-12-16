@@ -5,7 +5,7 @@ Same steps for every tool and for people. Publishing is irreversible: do it only
 ## Before you start
 
 - On `main`, up to date, clean working tree. Prepare on `main`, then move the changes to a release branch in step 3.
-- `CHANGELOG.md` has an `## Unreleased` section describing the changes.
+- `CHANGELOG.md` has an `## Unreleased` section describing the changes. `npm run check` also fails when the claims ledger, integrity manifest, or schema lock drifts. Do not add a second release bot.
 - Version follows semantic versioning (`0.x`: new feature or fix raises the last or middle number).
 
 ## 1. Prepare

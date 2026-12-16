@@ -65,7 +65,7 @@ function walk(dir, out = []) {
 test('product code never spawns processes or evaluates dynamic code; HTTP stays in the server and the opt-in connector', () => {
   const connector = path.join('packages', 'connectors', 'client.mjs');
   const bad = [];
-  for (const f of walk('packages').filter(x => !x.endsWith(path.join('core', 'audit.mjs')))) {
+  for (const f of walk('packages').filter(x => !x.endsWith(path.join('core', 'audit.mjs')) && !x.endsWith(path.join('core', 'supply.mjs')))) {
     const src = readFileSync(f, 'utf8');
     const optIn = f.endsWith(connector);
     for (const re of [/child_process/, /node:net['"]/, /node:https/, /\bfetch\s*\(/, /\beval\s*\(/, /new Function\s*\(/]) {

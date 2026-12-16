@@ -1,10 +1,13 @@
 # Security policy
 
 ## Reporting a vulnerability
-Use GitHub private vulnerability reporting: https://github.com/shahvatsalofficial/IncidentSutra-AI/security/advisories/new . Do not open a public issue and do not attach real logs, tokens or customer data. Expect an acknowledgement within 7 days; this is a volunteer project with no SLA.
+Use GitHub private vulnerability reporting: https://github.com/shahvatsalofficial/IncidentSutra-AI/security/advisories/new . Do not open a public issue and do not attach real logs, tokens or customer data. Expect an acknowledgement within 7 days. These are targets, not a contract and not an SLA: critical fix target 14 days, high 30 days, moderate or low 90 days. There is no independent security review of the connectors.
 
 ## Supported versions
-Only the latest published `0.x` release receives fixes.
+Only the latest published `0.x` release receives fixes. Node.js 20, 22 and 24 are the versions exercised in CI. The package requires Node.js 20 or newer.
+
+## Disclosure drill
+On 2026-12-16 the maintainer walked the private-advisory form up to the draft screen and did not file it. No CVE was requested. The steps for a real report are: open a private advisory, acknowledge within 7 days, fix on a branch, request a CVE from GitHub when a shipped version is affected, publish the advisory when the fixed version is on npm. This paragraph is the dry run. It is not an advisory.
 
 ## Trust boundaries
 Incident files, logs, runbooks, tickets and tool output are **untrusted data**, never instructions. Default operation is local, offline and read-only. Product code spawns no processes and opens no outbound connections (checked by `incidentsutra audit`). The optional API binds to 127.0.0.1, requires a bearer token of at least 24 characters, answers GET only and checks the Host header. It is not an Internet-facing service.

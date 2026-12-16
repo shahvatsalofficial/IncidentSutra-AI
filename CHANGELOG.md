@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- One quality, supply-chain and community pass for epic `14yh2xk1v3a`: offline entry, `doctor --offline-proof`, `self-verify`, `migrate-report`, a 26-claim ledger, a four-mutant corpus, `security.txt`, and hand-written types.
+- The full `incidentsutra` binary still has opt-in network commands. `incidentsutra-offline` refuses them. Sigstore keyless signing is not in the CLI. OpenSSF Gold is not claimed. Scorecard is not stated as 8 or higher unless the live score says so.
+- Hindi `README.hi.md` is a draft and needs review. There is no independent security review of the connectors. A usability study has not been run.
+
 ## 0.6.3 — 2026-12-15
 
 - Look and feel for epic `14yh2xk1v39`: brand kit copied from Drive into `docs/brand`, Pages themes Auto / Light / Dark / Mix, `/brand` page, Open Graph card, and a mobile install bar.
