@@ -22,7 +22,7 @@ Read `git diff --stat` and the changelog entry. Update `docs/HANDOFF.md` and `..
 
 ## 3. Branch, commit and open a pull request
 
-`main` is protected: no direct push, no force push, no deletion, for the owner too. Sixteen checks must pass before a merge. No approving review is required.
+`main` is protected: no direct push, no force push, no deletion, for the owner too. Seventeen checks must pass before a merge, including Offline proof. No approving review is required.
 
 ```bash
 git switch -c release/0.0.0
