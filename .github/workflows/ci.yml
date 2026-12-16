@@ -60,8 +60,8 @@ jobs:
           node-version: '24'
       - name: Node permission model blocks the network
         run: |
-          node --permission --allow-fs-read=* --allow-fs-write=/tmp node packages/cli/offline.mjs doctor --offline-proof
-          node --permission --allow-fs-read=* --allow-fs-write=/tmp node packages/cli/offline.mjs analyze --input fixtures/example-incident --out /tmp/is-offline-out
+          node --permission --allow-fs-read=* --allow-fs-write=/tmp packages/cli/offline.mjs doctor --offline-proof
+          node --permission --allow-fs-read=* --allow-fs-write=/tmp packages/cli/offline.mjs analyze --input fixtures/example-incident --out /tmp/is-offline-out
       - name: strace shows no connect or sendto on doctor
         run: |
           sudo apt-get update

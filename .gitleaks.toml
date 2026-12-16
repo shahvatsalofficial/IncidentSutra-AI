@@ -11,3 +11,10 @@ paths = [
   '''^tests/''',
   '''^packages/core/audit\.mjs$''',
 ]
+
+# SHA-256 file hashes. Not credentials.
+[[allowlists]]
+description = "integrity manifest hashes"
+paths = [
+  '''^integrity-manifest\.json$''',
+]

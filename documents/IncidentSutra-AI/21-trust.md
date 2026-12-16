@@ -37,7 +37,7 @@ This page is not a certification. OpenSSF Gold is not claimed. The self-audit is
 
 ## Check it yourself
 
-1. `node --permission --allow-fs-read=* --allow-fs-write=. node packages/cli/offline.mjs doctor --offline-proof`
+1. `node --permission --allow-fs-read=* --allow-fs-write=. packages/cli/offline.mjs doctor --offline-proof`
 2. `node packages/cli/offline.mjs analyze --input fixtures/example-incident --out ./out`
 3. `node scripts/check-pack.mjs`
 

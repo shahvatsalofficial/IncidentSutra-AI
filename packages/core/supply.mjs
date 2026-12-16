@@ -98,7 +98,7 @@ export function offlineProofView(scan) {
     refuses: [...OFFLINE_ENTRY_REFUSES],
     note: 'The incidentsutra binary still has opt-in network commands so existing scripts keep working. The offline entry refuses them. This does not say the full binary can never open a socket.',
     repeat: [
-      'node --permission --allow-fs-read=* --allow-fs-write=. node packages/cli/offline.mjs doctor --offline-proof',
+      'node --permission --allow-fs-read=* --allow-fs-write=. packages/cli/offline.mjs doctor --offline-proof',
       'node packages/cli/offline.mjs analyze --input fixtures/example-incident --out ./out',
       'node scripts/check-pack.mjs'
     ]
