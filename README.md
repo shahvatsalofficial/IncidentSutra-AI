@@ -87,7 +87,7 @@ Everything below is reproducible with one command. Numbers come from real runs, 
 
 | Evidence | Result | Reproduce |
 |---|---|---|
-| Automated tests (`node:test`) | 367 pass, 0 fail on Node 24 / Windows ([test-results](documents/IncidentSutra-AI/test-results.md)) | `npm test` |
+| Automated tests (`node:test`) | 370 pass, 0 fail on Node 24 / Windows ([test-results](documents/IncidentSutra-AI/test-results.md)) | `npm test` |
 | Automated self-audit | 20 checks, see [audit report](documents/IncidentSutra-AI/evidence/audit/audit-report.html) | `npx incidentsutra audit --out audit` |
 | Synthetic benchmark | 26 incident case families, see [07-independent-audit](documents/IncidentSutra-AI/07-independent-audit.md) | `npx incidentsutra benchmark` |
 | Real-incident replay | Cause in the hypothesis list for 21 of 30 synthetic cases. False-confidence rate 0. Unknown-honesty rate 1. Reviewer [vatsalshah-ai](https://github.com/vatsalshah-ai) signed the labels on 2026-12-11. Not a usability study and not a certification. Table: [18-real-incidents](documents/IncidentSutra-AI/18-real-incidents.md) | `npx incidentsutra benchmark --corpus real` |

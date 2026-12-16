@@ -4,11 +4,11 @@ Shared working memory for all tools. Keep it short and current. Newest entry fir
 
 ## Current state
 
-- Published: `incidentsutra@0.6.4` (tag `v0.6.4`, commit `384da1b`, pull request 29, release run `49728216518`, provenance logIndex `4431694123`). Previous: `0.6.3` (`54f96ab`, pull request 17, run `49469778770`, logIndex `4413353900`).
+- Prepared: `incidentsutra@0.6.5`. Tag after the release pull request checks pass. Previous published: `0.6.4` (tag `v0.6.4`, commit `384da1b`, pull request 29, release run `49728216518`, provenance logIndex `4431694123`). Before that: `0.6.3` (`54f96ab`, pull request 17, run `49469778770`, logIndex `4413353900`).
 - Website: https://shahvatsalofficial.github.io/IncidentSutra-AI/ deployed from `main` by `pages.yml`.
 - ClickUp epic `14yh2xk1v38` is `merged`, including `14yh2xk1v4w` and `14yh2xk1v51`. The owner set that status. The five-person test was not run. Study sample size is 0. `14yh2xk1v43` records github.com/vatsalshah-ai (2026-12-11) for synthetic labels only.
 - Look epic `14yh2xk1v39` and its 11 children are merged. Draft translations need review. The shahvatsal.com page is not live.
-- Quality epic `14yh2xk1v3a` is on `main`. ClickUp children `14yh2xk1v40`, `14yh2xk1v4p`, `14yh2xk1v4q`, `14yh2xk1v4r`, `14yh2xk1v4t`, `14yh2xk1v4u`, and `14yh2xk1v4v` are `merged`. Parent `14yh2xk1v3a` and `14yh2xk1v3z` stay `contribution proposed`. Scorecard v5.7.0 scored `dd1022b` at 7.1 (job then canceled on a Sigstore device login) and scored `91869e9` (pull request 31) at 7.8. That is below 8. OpenSSF Gold is not claimed. No npm tag for this pass.
+- Quality epic `14yh2xk1v3a` is on `main`. All eight children are `merged`, including `14yh2xk1v3z`. The owner set the parent and `14yh2xk1v3z` to merged on 2026-12-17. Scorecard run `49853021223` on `a632ce3` printed 7.8. That is below 8. OpenSSF Gold is not claimed.
 
 ## Open
 
@@ -29,6 +29,7 @@ Shared working memory for all tools. Keep it short and current. Newest entry fir
 
 ## Log
 
+- 2026-12-17: `0.6.5` prepared. Tests 370/370. Scorecard run `49853021223` printed 7.8. The owner set ClickUp `14yh2xk1v3z` and `14yh2xk1v3a` to merged. The printed score is below 8. OpenSSF Gold is not claimed. Tag follows green checks. Cursor.
 - 2026-12-16: Scorecard run `49849637269` on `91869e9` finished in 40s and scored 7.8. Pinned-Dependencies 10, Fuzzing 10. Maintained, Code-Review, CII-Best-Practices, and Contributors stayed 0. ClickUp `14yh2xk1v3z` stays open. Gold not claimed. No npm tag. Cursor.
 - 2026-12-16: Scorecard v5.7.0 on `dd1022b` scored 7.1 and the job was canceled during Sigstore device login. Workflow now uses `id-token: write`. Packed install and fast-check run outside workflow `npm install`. Pull request 31 merged at `91869e9`. ClickUp `14yh2xk1v3z` stays open. Gold not claimed. No npm tag. Cursor.
 - 2026-12-16: `0.6.4` published. Tag `v0.6.4`, main `384da1b`, pull request 29, release run `49728216518`, provenance logIndex `4431694123`. Pull request 18 is the quality pass. Tests 367/367. ClickUp `14yh2xk1v3z` and parent `14yh2xk1v3a` stay open. Gold not claimed. Cursor.

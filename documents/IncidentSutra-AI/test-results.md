@@ -4,9 +4,9 @@ Command: `node --test`
 
 | Total | Pass | Fail | Skipped | Exit code |
 | --- | --- | --- | --- | --- |
-| 367 | 367 | 0 | 0 | 0 |
+| 370 | 370 | 0 | 0 | 0 |
 
-Environment: Node v24.15.0, win32/x64, commit `8af30b3`.
+Environment: Node v24.15.0, win32/x64, commit `a632ce3`.
 
 Skips: Two symlink tests return early when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.
 
@@ -381,3 +381,6 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 - PASS — workflow-lint.yml: declares permissions, avoids risky triggers and does not keep git credentials
 - PASS — workflow-lint.yml: every job has a time limit
 - PASS — only the release workflow can publish
+- PASS — workflow files do not run npm install
+- PASS — scorecard can publish with the workflow token
+- PASS — property checks import fast-check from a .js file

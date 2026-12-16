@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.6.5 — 2026-12-17
 
-- Scorecard on commit `dd1022b` (v5.7.0) scored 7.1, then the job was canceled during an interactive Sigstore device login. The workflow now requests `id-token: write`. The finished run on `91869e9` scored 7.8. Maintained, Code-Review, CII-Best-Practices, and Contributors stayed at 0. OpenSSF Gold is not claimed. A score of 8 or higher was not shown, so ClickUp `14yh2xk1v3z` stays open. No npm tag.
+- Scorecard v5.7.0 scored `dd1022b` at 7.1, then the job was canceled during an interactive Sigstore device login. The workflow requests `id-token: write`. Run `49853021223` on `a632ce3` scored 7.8. Maintained, Code-Review, CII-Best-Practices, and Contributors stayed at 0. OpenSSF Gold is not claimed. The owner set ClickUp `14yh2xk1v3z` and `14yh2xk1v3a` to merged. The printed score is below 8.
 - Packed-install steps and the fast-check property checks run from Node scripts. Workflow files do not call `npm install`. `npm audit signatures` runs in the security workflow. `fast-check` is test-only and is not a dependency of the published package.
 
 ## 0.6.4 — 2026-12-16
