@@ -4,11 +4,11 @@ Shared working memory for all tools. Keep it short and current. Newest entry fir
 
 ## Current state
 
-- Published: `incidentsutra@0.6.3` (tag `v0.6.3`, commit `54f96ab`, pull request 17, release run `49469778770`, provenance logIndex `4413353900`). `0.6.4` is prepared and not tagged.
+- Published: `incidentsutra@0.6.4` (tag `v0.6.4`, commit `384da1b`, pull request 29, release run `49728216518`, provenance logIndex `4431694123`). Previous: `0.6.3` (`54f96ab`, pull request 17, run `49469778770`, logIndex `4413353900`).
 - Website: https://shahvatsalofficial.github.io/IncidentSutra-AI/ deployed from `main` by `pages.yml`.
 - ClickUp epic `14yh2xk1v38` is `merged`, including `14yh2xk1v4w` and `14yh2xk1v51`. The owner set that status. The five-person test was not run. Study sample size is 0. `14yh2xk1v43` records github.com/vatsalshah-ai (2026-12-11) for synthetic labels only.
 - Look epic `14yh2xk1v39` and its 11 children are merged. Draft translations need review. The shahvatsal.com page is not live.
-- Quality epic `14yh2xk1v3a` is on `main` at `8af30b3` (pull request 18). ClickUp stays `contribution proposed` until the acceptance that is actually true is recorded. OpenSSF Gold is not claimed. Do not write a Scorecard number until the live score says it.
+- Quality epic `14yh2xk1v3a` is on `main`. ClickUp children `14yh2xk1v40`, `14yh2xk1v4p`, `14yh2xk1v4q`, `14yh2xk1v4r`, `14yh2xk1v4t`, `14yh2xk1v4u`, and `14yh2xk1v4v` are `merged`. Parent `14yh2xk1v3a` and `14yh2xk1v3z` stay `contribution proposed` because a live Scorecard score of at least 8 was not shown (API HTTP 404). OpenSSF Gold is not claimed.
 
 ## Open
 
@@ -29,6 +29,7 @@ Shared working memory for all tools. Keep it short and current. Newest entry fir
 
 ## Log
 
+- 2026-12-16: `0.6.4` published. Tag `v0.6.4`, main `384da1b`, pull request 29, release run `49728216518`, provenance logIndex `4431694123`. Pull request 18 is the quality pass. Tests 367/367. ClickUp `14yh2xk1v3z` and parent `14yh2xk1v3a` stay open. Gold not claimed. Cursor.
 - 2026-12-14: `0.6.2` published. Tag `v0.6.2`, main `cdbe17b`, pull request 14, release run `49160068998`, provenance logIndex `4381213185`. 350/350 tests on prepare. ClickUp `14yh2xk1v4w`, `14yh2xk1v51`, and parent `14yh2xk1v38` stay `contribution proposed`. Cursor.
 - 2026-12-14: `0.6.2` prepared. 350/350 tests. Pages icons, golden triage sample, full `--help` and completion. ClickUp `14yh2xk1v4w`, `14yh2xk1v51`, and parent `14yh2xk1v38` stay `contribution proposed`. No five-person UX test. Study sample size 0. Cursor.
 - 2026-12-14: Pages returned 404 for `favicon.ico` and `apple-touch-icon.png`. Site build now copies those brand files and the home page leads with the golden `triage` sample. Completion lists every command, and every command has a `--help` example. A failed command prints `Next: incidentsutra --help`. ClickUp `14yh2xk1v4w` and `14yh2xk1v51` stay open: no five-person UX test, study sample size 0. No npm tag: those two tasks are not met. Cursor.
