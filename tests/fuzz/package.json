@@ -1,0 +1,9 @@
+{
+  "name": "incidentsutra-fuzz",
+  "private": true,
+  "type": "module",
+  "description": "Test-only property checks. Not a dependency of the published incidentsutra package.",
+  "dependencies": {
+    "fast-check": "4.11.0"
+  }
+}

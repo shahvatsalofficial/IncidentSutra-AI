@@ -48,3 +48,11 @@ The offline entry refuses serve, connect, intel update, secrets watch, and netwo
 `incidentsutra self-verify` hashes `packages/`, `skills/`, `schemas/`, `policies/` and `agents/` against `integrity-manifest.json`. `OK` means those bytes match the manifest shipped in the package. `MODIFIED` exits 2. `UNKNOWN` means the manifest is missing and also exits 2.
 
 npm provenance is attached at publish (`npm publish --provenance`). The CLI does not verify a Sigstore bundle. Sigstore keyless signing is not implemented in the CLI. Read `npm view incidentsutra dist.integrity` and `npm view incidentsutra dist.attestations` on a machine that can reach the registry.
+
+## Live results
+
+- [OpenSSF Scorecard workflow](https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/scorecard.yml)
+- [CodeQL workflow](https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/codeql.yml)
+- [npm package incidentsutra](https://www.npmjs.com/package/incidentsutra)
+
+On 2026-12-16, Scorecard v5.7.0 scored commit `dd1022b` at 7.1. The job was then canceled while it waited for an interactive Sigstore device login. OpenSSF Gold is not claimed. A score of 8 or higher was not shown.

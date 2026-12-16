@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Scorecard on commit `dd1022b` (v5.7.0) scored 7.1, then the job was canceled during an interactive Sigstore device login. The workflow now requests `id-token: write` so publishing uses the GitHub token. OpenSSF Gold is not claimed. A score of 8 or higher was not shown, so ClickUp `14yh2xk1v3z` stays open.
+- Packed-install steps and the fast-check property checks run from Node scripts. Workflow files do not call `npm install`. `npm audit signatures` runs in the security workflow. `fast-check` is test-only and is not a dependency of the published package.
+
 ## 0.6.4 — 2026-12-16
 
 - One quality, supply-chain and community pass for epic `14yh2xk1v3a`: offline entry, `doctor --offline-proof`, `self-verify`, `migrate-report`, a 26-claim ledger, a four-mutant corpus, `security.txt`, and hand-written types.

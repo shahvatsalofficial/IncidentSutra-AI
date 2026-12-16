@@ -57,17 +57,6 @@ jobs:
       - name: Two packs have the same hash and no lifecycle script
         run: node scripts/check-pack.mjs
       - name: Pack, install into an empty folder and use it like a user would
-        run: |
-          npm pack --pack-destination "$RUNNER_TEMP"
-          mkdir "$RUNNER_TEMP/user" && cd "$RUNNER_TEMP/user"
-          npm init -y > /dev/null
-          npm install "$RUNNER_TEMP"/incidentsutra-*.tgz
-          npx --no-install incidentsutra --version
-          npx --no-install incidentsutra analyze --input node_modules/incidentsutra/fixtures/example-incident --out report
-          npx --no-install incidentsutra verify --report report/incident-report.json
-          npx --no-install incidentsutra audit --out audit
-          npx --no-install incidentsutra benchmark
-          npx --no-install incidentsutra self-verify
-          cp "$GITHUB_WORKSPACE/tests/consumer/use-lib.ts" use-lib.mts
-          npm install --no-save --ignore-scripts typescript@5.7.2
-          npx --no-install tsc --noEmit --module nodenext --moduleResolution nodenext --target es2022 --strict use-lib.mts
+        run: node scripts/check-consumer.mjs
+      - name: Property checks with fast-check
+        run: node scripts/run-fuzz.mjs

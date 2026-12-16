@@ -52,3 +52,4 @@ jobs:
         with:
           node-version: '24'
       - run: node -e "const p=require('./package.json');const d=Object.keys({...p.dependencies,...p.devDependencies,...p.optionalDependencies,...p.peerDependencies});if(d.length){console.error('Dependencies need owner approval:',d.join(', '));process.exit(1)}"
+      - run: node scripts/check-audit-signatures.mjs
