@@ -47,8 +47,26 @@ test('RFC3339 timestamps with an explicit offset parse to the same instant twice
 });
 
 function dangerousQuantifier(body) {
-  const stripped = body.replace(/\\.|\[(?:\\.|[^\]])*\]/g, '');
-  return /[*+?]/.test(stripped) || /\{\d*,\}/.test(stripped) || /\{\d+,\d+\}/.test(stripped);
+  let out = '';
+  for (let i = 0; i < body.length; i++) {
+    const c = body[i];
+    if (c === '\\') {
+      i += 1;
+      continue;
+    }
+    if (c === '[') {
+      i += 1;
+      if (body[i] === '^') i += 1;
+      if (body[i] === ']') i += 1;
+      while (i < body.length && body[i] !== ']') {
+        if (body[i] === '\\') i += 1;
+        i += 1;
+      }
+      continue;
+    }
+    out += c;
+  }
+  return /[*+?]/.test(out) || /\{\d*,\}/.test(out) || /\{\d+,\d+\}/.test(out);
 }
 
 function regexLiterals(source) {
