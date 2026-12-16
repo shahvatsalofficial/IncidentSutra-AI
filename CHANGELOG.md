@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.6.4 — 2026-12-16
 
 - One quality, supply-chain and community pass for epic `14yh2xk1v3a`: offline entry, `doctor --offline-proof`, `self-verify`, `migrate-report`, a 26-claim ledger, a four-mutant corpus, `security.txt`, and hand-written types.
 - The full `incidentsutra` binary still has opt-in network commands. `incidentsutra-offline` refuses them. Sigstore keyless signing is not in the CLI. OpenSSF Gold is not claimed. Scorecard is not stated as 8 or higher unless the live score says so.

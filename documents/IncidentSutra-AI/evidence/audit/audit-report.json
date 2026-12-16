@@ -2,7 +2,7 @@
   "schema": "incidentsutra.audit.v1",
   "tool": {
     "name": "incidentsutra",
-    "version": "0.6.3",
+    "version": "0.6.4",
     "ruleVersion": "2026.12-r4"
   },
   "nature": "automated self-audit by the project; not a third-party certification",
@@ -51,7 +51,7 @@
       "area": "determinism",
       "title": "Identical input produces an identical report ID and bytes",
       "status": "pass",
-      "detail": "reportId inc_08b564e6dcb1e9dc1561",
+      "detail": "reportId inc_eefd85ef74011cdac7e9",
       "evidence": []
     },
     {
@@ -93,7 +93,7 @@
       "area": "security",
       "title": "Static scan: no process spawn, eval or dynamic code; outbound HTTP only in the opt-in connector",
       "status": "pass",
-      "detail": "31 source files scanned; node:http confined to packages/server and packages/connectors",
+      "detail": "34 source files scanned; node:http confined to packages/server and packages/connectors; node:dns confined to the connector",
       "evidence": []
     },
     {
@@ -149,7 +149,7 @@
       "area": "legal",
       "title": "Documentation does not overclaim (security, accuracy, compliance, readiness)",
       "status": "pass",
-      "detail": "211 documents scanned; no unqualified overclaims",
+      "detail": "225 documents scanned; no unqualified overclaims",
       "evidence": []
     },
     {
