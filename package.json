@@ -10,10 +10,15 @@
   "bugs": {"url": "https://github.com/shahvatsalofficial/IncidentSutra-AI/issues"},
   "type": "module",
   "main": "packages/core/analyze.mjs",
-  "exports": {".": "./packages/core/analyze.mjs", "./ingest": "./packages/core/ingest.mjs", "./cli": "./packages/cli/index.mjs"},
-  "bin": {"incidentsutra": "packages/cli/index.mjs"},
+  "types": "./incidentsutra.d.ts",
+  "exports": {
+    ".": {"types": "./incidentsutra.d.ts", "default": "./packages/core/analyze.mjs"},
+    "./ingest": "./packages/core/ingest.mjs",
+    "./cli": "./packages/cli/index.mjs"
+  },
+  "bin": {"incidentsutra": "packages/cli/index.mjs", "incidentsutra-offline": "packages/cli/offline.mjs"},
   "engines": {"node": ">=20"},
-  "files": ["assets", "packages", "skills", "agents", "schemas", "policies", "rules", "workflows", "adapters", "templates", "fixtures", "examples", "docs", "documents/IncidentSutra-AI", ".claude-plugin", "scripts", "site", "compatibility-matrix.json", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SUPPORT.md", "SECURITY.md", "CHANGELOG.md", "CITATION.cff", "llms.txt", "README.md", "AGENTS.md", "CLAUDE.md", "GEMINI.md", "GOVERNANCE.md", "ROADMAP.md"],
+  "files": ["assets", "packages", "skills", "agents", "schemas", "policies", "rules", "workflows", "adapters", "templates", "fixtures", "examples", "docs", "documents/IncidentSutra-AI", ".claude-plugin", "scripts", "site", "compatibility-matrix.json", "integrity-manifest.json", "incidentsutra.d.ts", "STABILITY.md", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SUPPORT.md", "SECURITY.md", "CHANGELOG.md", "CITATION.cff", "llms.txt", "README.md", "README.hi.md", "AGENTS.md", "CLAUDE.md", "GEMINI.md", "GOVERNANCE.md", "ROADMAP.md"],
   "scripts": {
     "test": "node --test",
     "coverage": "node --test --experimental-test-coverage \"--test-coverage-include=packages/**\" --test-coverage-lines=95 --test-coverage-branches=80 --test-coverage-functions=90",
@@ -28,7 +33,11 @@
     "test:report": "node scripts/report-tests.mjs",
     "release:prepare": "node scripts/release-prepare.mjs",
     "check:faq": "node scripts/check-faq.mjs",
-    "check": "npm test && npm run check:skills && npm run check:docs && npm run check:faq"
+    "check:claims": "node scripts/check-claims.mjs",
+    "check:integrity": "node scripts/check-integrity.mjs",
+    "check:schema": "node scripts/check-schema.mjs",
+    "check:pack": "node scripts/check-pack.mjs",
+    "check": "npm test && npm run check:skills && npm run check:docs && npm run check:faq && npm run check:claims && npm run check:integrity && npm run check:schema"
   },
   "publishConfig": {"access": "public", "provenance": true}
 }

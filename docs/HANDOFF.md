@@ -4,10 +4,11 @@ Shared working memory for all tools. Keep it short and current. Newest entry fir
 
 ## Current state
 
-- Published: `incidentsutra@0.6.2` (tag `v0.6.2`, commit `cdbe17b`, pull request 14, release run `49160068998`, provenance logIndex `4381213185`). Previous: `0.6.1` (`9a79c29`, pull request 12, run `49140058816`).
+- Published: `incidentsutra@0.6.3` (tag `v0.6.3`, commit `54f96ab`, pull request 17, release run `49469778770`, provenance logIndex `4413353900`).
 - Website: https://shahvatsalofficial.github.io/IncidentSutra-AI/ deployed from `main` by `pages.yml`.
 - ClickUp epic `14yh2xk1v38` is `merged`, including `14yh2xk1v4w` and `14yh2xk1v51`. The owner set that status. The five-person test was not run. Study sample size is 0. `14yh2xk1v43` records github.com/vatsalshah-ai (2026-12-11) for synthetic labels only.
-- Look epic `14yh2xk1v39` is in progress on one branch. Do not mark its 11 children merged until this work is on `main`. Draft translations need review. The website page is not live.
+- Look epic `14yh2xk1v39` and its 11 children are merged. Draft translations need review. The shahvatsal.com page is not live.
+- Quality epic `14yh2xk1v3a` is unreleased until this branch is on `main`. OpenSSF Gold is not claimed. Do not write a Scorecard number until the live score says it.
 
 ## Open
 

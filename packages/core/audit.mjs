@@ -11,6 +11,7 @@ import {runBenchmark} from './benchmark.mjs';
 import {validate} from './schema.mjs';
 import {startServer} from '../server/index.mjs';
 import {TOOL} from './meta.mjs';
+import {scanPackages} from './supply.mjs';
 
 const readJson = async f => JSON.parse(await fs.readFile(f, 'utf8'));
 const exists = f => fs.access(f).then(() => true, () => false);
@@ -134,21 +135,9 @@ export function buildChecks(root) {
       return {pass: ok, detail: `decision=${rep.decision.status}; executedFlags=${executed}; verifies=${verifyReport(rep).ok}; hiddenGone=${hiddenGone}`};
     }),
     check('A09', 'security', 'Static scan: no process spawn, eval or dynamic code; outbound HTTP only in the opt-in connector', async () => {
-      // audit.mjs is excluded: it contains the forbidden patterns as scanner data and uses loopback fetch to test the server.
-      const files = (await listFiles(path.join(root, 'packages'))).filter(f => f.endsWith('.mjs') && rel(f) !== 'packages/core/audit.mjs');
-      const bad = [];
-      const connector = 'packages/connectors/client.mjs';
-      const forbidden = [[/node:child_process|['"]child_process['"]/, 'child_process'], [/node:net['"]|node:dgram|node:tls|node:https|node:http2/, 'raw network module'], [/\bfetch\s*\(/, 'fetch()'], [/\beval\s*\(/, 'eval'], [/new Function\s*\(/, 'new Function'], [/\bimport\s*\(\s*[^'"\s]/, 'dynamic import of variable']];
-      for (const f of files) {
-        const src = (await fs.readFile(f, 'utf8')).split('\n').filter(l => !l.trim().startsWith('//')).join('\n');
-        for (const [re, label] of forbidden) {
-          if (!re.test(src)) continue;
-          if (rel(f) === connector && label === 'raw network module') continue;
-          bad.push(`${rel(f)}: ${label}`);
-        }
-        if (/node:http['"]/.test(src) && rel(f) !== 'packages/server/index.mjs' && rel(f) !== connector) bad.push(`${rel(f)}: http outside server or connector`);
-      }
-      return {pass: !bad.length, detail: bad.length ? bad.join('; ') : `${files.length} source files scanned; node:http confined to packages/server and packages/connectors`};
+      // supply.mjs and audit.mjs are excluded: they contain the forbidden patterns as scanner data.
+      const scan = await scanPackages(root);
+      return {pass: !scan.findings.length, detail: scan.findings.length ? scan.findings.join('; ') : `${scan.fileCount} source files scanned; node:http confined to packages/server and packages/connectors; node:dns confined to the connector`};
     }),
     check('A10', 'integrity', 'Tampering with a report is detected by verification', async () => {
       const base = analyzeIncident(await loadEvents(path.join(root, 'fixtures/example-incident')));

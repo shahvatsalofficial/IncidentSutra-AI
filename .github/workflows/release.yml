@@ -27,6 +27,9 @@ jobs:
       - run: npm run check:skills
       - run: npm run check:docs
       - run: npm run check:faq
+      - run: npm run check:claims
+      - run: npm run check:integrity
+      - run: npm run check:schema
       - run: node scripts/sbom.mjs --check
       # npm Trusted Publishing (OIDC): no NPM_TOKEN secret is stored in this repository.
       - run: npm publish --access public --provenance

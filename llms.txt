@@ -1,6 +1,6 @@
 # IncidentSutra AI
 
-> Offline, read-only incident investigation CLI plus 20 portable agent skills (Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot). Turns exported logs, metrics, alerts and deployments into an auditable UTC timeline, competing unconfirmed root-cause hypotheses with counter-evidence, and a blameless postmortem draft, written as Markdown, HTML and JSON. Zero dependencies, no API key, no network, Apache-2.0, created by Vatsal Shah.
+> Offline, read-only incident investigation CLI plus 20 portable agent skills (Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot). Turns exported logs, metrics, alerts and deployments into an auditable UTC timeline, competing unconfirmed root-cause hypotheses with counter-evidence, and a blameless postmortem draft, written as Markdown, HTML and JSON. Zero dependencies, no API key, no network by default, Apache-2.0, created by Vatsal Shah.
 
 It never confirms a root cause, never executes anything against production, and records missing data as unknown. Redaction is best effort and not DLP. The automated audit is a self-audit, not a third-party certification.
 

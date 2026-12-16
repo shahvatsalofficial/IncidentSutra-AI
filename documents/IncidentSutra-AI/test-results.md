@@ -4,9 +4,9 @@ Command: `node --test`
 
 | Total | Pass | Fail | Skipped | Exit code |
 | --- | --- | --- | --- | --- |
-| 355 | 355 | 0 | 0 | 0 |
+| 367 | 367 | 0 | 0 | 0 |
 
-Environment: Node v24.15.0, win32/x64, commit `9038882`.
+Environment: Node v24.15.0, win32/x64, commit `54f96ab`.
 
 Skips: Two symlink tests return early when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.
 
@@ -223,6 +223,10 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 - PASS — generated skills are in sync with scripts/build-skills.mjs
 - PASS — plugin manifest version matches package.json
 - PASS — compatibility matrix never marks host activation as tested without evidence
+- PASS — random keyword secrets do not survive redaction
+- PASS — RFC3339 timestamps with an explicit offset parse to the same instant twice
+- PASS — package regexes finish on a long input
+- PASS — example incident report snapshot stays stable aside from the tool version
 - PASS — twelve stack commands are syntax-checked templates
 - PASS — readiness is a checklist fraction
 - PASS — ledger is a hash chain and never confirms a cause
@@ -319,6 +323,14 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 - PASS — does not expose arbitrary or traversal paths
 - PASS — rejects forged Host headers (DNS rebinding)
 - PASS — sets hardening headers
+- PASS — offline entry refuses network commands and flags
+- PASS — planted fetch, split fetch, dns and dynamic import fail the scan
+- PASS — self-verify reports MODIFIED when one file changes
+- PASS — migrate-report loads a v1 report and verifies
+- PASS — package lifecycle scripts and pack paths
+- PASS — doctor --offline-proof and self-verify and offline entry
+- PASS — security.txt has a contact and a future expiry
+- PASS — mutation corpus is fully killed
 - PASS — triageText matches the golden summary for two events
 - PASS — triage --help exits 0 and prints an example
 - PASS — help  command  prints an example for analyze, connect and benchmark

@@ -23,6 +23,7 @@ import {scanPath, scanGitLog, publishCheck, runbooksFor, rawSecrets, PROVIDERS} 
 import {brief, watchDigest, digestMarkdown, ask, serveStdio} from '../intel/assistant.mjs';
 import {updateIntel, leakWatch} from '../intel/network.mjs';
 import {message} from '../i18n/messages.mjs';
+import {migrateReport, offlineProofView, scanPackages, verifyManifest} from '../core/supply.mjs';
 
 const COMMANDS = COMMAND_NAMES;
 
@@ -40,7 +41,9 @@ function usage() {
   console.log(`IncidentSutra AI ${TOOL.version} — evidence-first, offline incident intelligence
 
 Usage:
-  incidentsutra doctor
+  incidentsutra doctor [--offline-proof]
+  incidentsutra self-verify
+  incidentsutra migrate-report --report <incident-report.json> [--out <file>]
   incidentsutra analyze --input <file-or-folder> --out <directory> [--window-minutes 15] [--synthetic] [--max-events N] [--max-bytes N] [--time-format epoch-s|epoch-ms|epoch-ns|apache|syslog] [--allow-space-time] [--assume-offset ±HH:MM] [--assume-year YYYY] [--keep-network-ids] [--force] [--umask-ok] [--lang en|hi|es|pt|ja|de] [--local-time] [--time-zone Area/City] [--interactive] [--share-safe]
   incidentsutra verify --report <incident-report.json> [--input <original-telemetry>] [--key <public.pem>] [--signature <file>] [--require-signature]
   incidentsutra sign --report <incident-report.json> --key <private.pem>
@@ -120,7 +123,7 @@ async function installSkills(host, project) {
   if (!project) throw new Error('--project is required');
   const abs = path.resolve(project), st = await fs.lstat(abs);
   if (!st.isDirectory() || st.isSymbolicLink()) throw new Error('Project must be a real directory');
-  const targetRoot = path.join(abs, HOSTS[host]); let count = 0;
+  const targetRoot = path.join(abs, HOSTS[host]); let count = 0; const copied = [];
   for (const ent of (await fs.readdir(path.join(ROOT, 'skills'), {withFileTypes: true})).filter(x => x.isDirectory())) {
     if (!/^incidentsutra-[a-z0-9-]+$/.test(ent.name)) continue;
     const parent = path.join(targetRoot, ent.name), dest = path.join(parent, 'SKILL.md');
@@ -128,9 +131,19 @@ async function installSkills(host, project) {
     await fs.mkdir(parent, {recursive: true});
     const stat = await fs.lstat(dest).catch(e => { if (e.code === 'ENOENT') return null; throw e; });
     if (stat) throw new Error(`Refusing to overwrite existing skill: ${dest}`);
-    await fs.copyFile(path.join(ROOT, 'skills', ent.name, 'SKILL.md'), dest, fs.constants.COPYFILE_EXCL); count++;
+    const bytes = await fs.readFile(path.join(ROOT, 'skills', ent.name, 'SKILL.md'));
+    const digest = sha256(bytes);
+    const rel = `skills/${ent.name}/SKILL.md`;
+    let manifest;
+    try { manifest = JSON.parse(await fs.readFile(path.join(ROOT, 'integrity-manifest.json'), 'utf8')); } catch { manifest = null; }
+    if (manifest?.files && Object.hasOwn(manifest.files, rel) && manifest.files[rel] !== digest) {
+      throw new Error(`Refusing skill ${ent.name}: hash does not match the integrity manifest`);
+    }
+    await fs.writeFile(dest, bytes, {flag: 'wx'});
+    copied.push({name: ent.name, sha256: digest});
+    count++;
   }
-  console.log(JSON.stringify({host, project: abs, installed: count, directory: HOSTS[host]}, null, 2));
+  console.log(JSON.stringify({host, project: abs, installed: count, directory: HOSTS[host], files: copied}, null, 2));
 }
 
 const storeDir = () => path.resolve(value('--store', process.env.INCIDENTSUTRA_INTEL_DIR ?? '.incidentsutra/intel'));
@@ -228,7 +241,7 @@ async function secretsInput() {
   return {findings, files, skipped};
 }
 
-async function main() {
+export async function main() {
   if (command === '--version' || command === '-v' || command === 'version') {
     if (!process.env.NO_COLOR && !flag('--no-color')) console.error(`IncidentSutra AI\n${message(value('--lang', 'en'), 'banner')}`);
     return console.log(TOOL.version);
@@ -237,6 +250,10 @@ async function main() {
   if (flag('--help') && commandExample(command)) return;
   if (command === 'help' || flag('--help') || flag('-h')) return usage();
   if (command === 'doctor') {
+    if (flag('--offline-proof')) {
+      const scan = await scanPackages(ROOT);
+      return console.log(JSON.stringify(offlineProofView(scan), null, 2));
+    }
     const body = {
       name: TOOL.name, version: TOOL.version, ruleVersion: TOOL.ruleVersion, runtime: process.version, offline: true, aiApiKeyRequired: false, platform: process.platform,
       capabilities: ['json/jsonl/csv/log and OTLP logs, metrics and spans', 'strict RFC3339 plus opt-in epoch, Apache and syslog time', 'competing hypotheses with contradictions', 'read-only diagnostics catalogue (never executed)', 'MD, HTML, JSON and postmortem reports', 'report digest verification, source re-hash, optional Ed25519 detached signature', 'redaction preview', 'automated self-audit', '26-case synthetic benchmark', 'read-only loopback API', '20 project-local Agent Skills'],
@@ -552,6 +569,29 @@ async function main() {
     serveStdio({report, pack, version: TOOL.version}, process.stdin, process.stdout);
     return;
   }
+  if (command === 'self-verify') {
+    let manifest;
+    try { manifest = JSON.parse(await fs.readFile(path.join(ROOT, 'integrity-manifest.json'), 'utf8')); }
+    catch { manifest = null; }
+    const result = await verifyManifest(ROOT, manifest);
+    console.log(JSON.stringify({status: result.status, issues: result.issues.slice(0, 20), issueCount: result.issues.length}, null, 2));
+    if (result.status !== 'OK') process.exitCode = 2;
+    return;
+  }
+  if (command === 'migrate-report') {
+    const rp = value('--report');
+    if (!rp) throw new Error('--report is required');
+    const moved = migrateReport(JSON.parse(await fs.readFile(path.resolve(rp), 'utf8')));
+    if (!moved.ok) {
+      console.log(JSON.stringify(moved, null, 2));
+      process.exitCode = 2;
+      return;
+    }
+    const out = value('--out');
+    if (out) await fs.writeFile(path.resolve(out), JSON.stringify(moved.report, null, 2) + '\n');
+    console.log(JSON.stringify({status: moved.status, schema: moved.report.schema, reportId: moved.report.reportId, out: out ? path.resolve(out) : null, note: moved.note ?? null}, null, 2));
+    return;
+  }
   if (command === 'completion') return console.log(completionScript(args[1]));
   if (command === 'blast') {
     const data = await loadEvents(value('--input'));
@@ -560,9 +600,15 @@ async function main() {
   const hint = suggest(command, COMMANDS);
   throw new Error(hint ? `Unknown command "${command}". Did you mean ${hint}?` : `Unknown command "${command}"`);
 }
-main().catch(e => {
-  const msg = String(e.message ?? 'unknown failure');
-  const next = msg.includes('Next:') ? '' : '\nNext: incidentsutra --help';
-  console.error(`IncidentSutra error: ${msg}${next}`);
-  process.exitCode = 1;
-});
+function ranAsCli() {
+  if (!process.argv[1]) return false;
+  return path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+}
+if (ranAsCli()) {
+  main().catch(e => {
+    const msg = String(e.message ?? 'unknown failure');
+    const next = msg.includes('Next:') ? '' : '\nNext: incidentsutra --help';
+    console.error(`IncidentSutra error: ${msg}${next}`);
+    process.exitCode = 1;
+  });
+}

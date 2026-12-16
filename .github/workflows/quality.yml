@@ -39,11 +39,14 @@ jobs:
       - run: npm run check:skills
       - run: npm run check:docs
       - run: npm run check:faq
+      - run: npm run check:claims
+      - run: npm run check:integrity
+      - run: npm run check:schema
       - run: node scripts/sbom.mjs --check
   package:
     name: Install the packed package
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -51,6 +54,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
+      - name: Two packs have the same hash and no lifecycle script
+        run: node scripts/check-pack.mjs
       - name: Pack, install into an empty folder and use it like a user would
         run: |
           npm pack --pack-destination "$RUNNER_TEMP"
@@ -62,3 +67,7 @@ jobs:
           npx --no-install incidentsutra verify --report report/incident-report.json
           npx --no-install incidentsutra audit --out audit
           npx --no-install incidentsutra benchmark
+          npx --no-install incidentsutra self-verify
+          cp "$GITHUB_WORKSPACE/tests/consumer/use-lib.ts" .
+          npm install --no-save --ignore-scripts typescript@5.7.2
+          npx --no-install tsc --noEmit --module nodenext --moduleResolution nodenext --target es2022 --strict use-lib.ts

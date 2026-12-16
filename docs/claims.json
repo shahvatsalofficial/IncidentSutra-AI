@@ -1,0 +1,32 @@
+{
+  "schema": "incidentsutra.claims.v1",
+  "nonEngineerReview": "not-run",
+  "claims": [
+    {"id": "C01", "wording": "The offline entry refuses serve, connect, intel update, secrets watch, and network flags.", "usedIn": ["README.md", "documents/IncidentSutra-AI/21-trust.md"], "evidence": ["tests/supply.test.mjs"], "lastVerified": "unreleased"},
+    {"id": "C02", "wording": "A static scan fails when product code calls fetch, a split fetch, node:dns, process.binding, eval, or a dynamic import outside the opt-in files.", "usedIn": ["README.md", "documents/IncidentSutra-AI/21-trust.md"], "evidence": ["packages/core/supply.mjs"], "lastVerified": "unreleased"},
+    {"id": "C03", "wording": "Outbound HTTP modules stay in the connector and the loopback server.", "usedIn": ["README.md", "documents/IncidentSutra-AI/21-trust.md"], "evidence": ["packages/core/audit.mjs"], "lastVerified": "unreleased"},
+    {"id": "C04", "wording": "Redaction is best effort and is not data-loss prevention.", "usedIn": ["README.md", "documents/IncidentSutra-AI/21-trust.md"], "evidence": ["packages/core/audit.mjs"], "lastVerified": "unreleased"},
+    {"id": "C05", "wording": "A matching report digest is intact-but-unsigned and is not a signature.", "usedIn": ["README.md", "documents/IncidentSutra-AI/21-trust.md"], "evidence": ["packages/core/analyze.mjs"], "lastVerified": "unreleased"},
+    {"id": "C06", "wording": "The evaluator does not mark a hypothesis confirmed.", "usedIn": ["README.md", "documents/IncidentSutra-AI/21-trust.md"], "evidence": ["packages/core/analyze.mjs"], "lastVerified": "unreleased"},
+    {"id": "C07", "wording": "The default policy denies network, exec, remote write, and auto-mitigation.", "usedIn": ["README.md", "documents/IncidentSutra-AI/21-trust.md"], "evidence": ["policies/default.json"], "lastVerified": "unreleased"},
+    {"id": "C08", "wording": "The local API binds to 127.0.0.1, requires a bearer token, and answers GET only.", "usedIn": ["README.md", "documents/IncidentSutra-AI/21-trust.md"], "evidence": ["packages/core/audit.mjs"], "lastVerified": "unreleased"},
+    {"id": "C09", "wording": "Ingest does not follow symlinks.", "usedIn": ["README.md", "documents/IncidentSutra-AI/21-trust.md"], "evidence": ["packages/core/audit.mjs"], "lastVerified": "unreleased"},
+    {"id": "C10", "wording": "Ingest enforces event and byte caps.", "usedIn": ["README.md", "documents/IncidentSutra-AI/21-trust.md"], "evidence": ["packages/core/audit.mjs"], "lastVerified": "unreleased"},
+    {"id": "C11", "wording": "Prompt-injection text in a log is not executed.", "usedIn": ["README.md", "documents/IncidentSutra-AI/21-trust.md"], "evidence": ["packages/core/audit.mjs"], "lastVerified": "unreleased"},
+    {"id": "C12", "wording": "HTML output escapes hostile markup.", "usedIn": ["README.md", "documents/IncidentSutra-AI/21-trust.md"], "evidence": ["packages/core/audit.mjs"], "lastVerified": "unreleased"},
+    {"id": "C13", "wording": "Changing a report after it is written fails verification.", "usedIn": ["README.md", "documents/IncidentSutra-AI/21-trust.md"], "evidence": ["packages/core/audit.mjs"], "lastVerified": "unreleased"},
+    {"id": "C14", "wording": "The package declares zero runtime and zero dev dependencies.", "usedIn": ["README.md", "documents/IncidentSutra-AI/21-trust.md"], "evidence": ["tests/security.test.mjs"], "lastVerified": "unreleased"},
+    {"id": "C15", "wording": "The benchmark cases are synthetic.", "usedIn": ["README.md", "documents/IncidentSutra-AI/21-trust.md"], "evidence": ["packages/core/benchmark.mjs"], "lastVerified": "unreleased"},
+    {"id": "C16", "wording": "The self-audit is not a third-party certification.", "usedIn": ["README.md", "documents/IncidentSutra-AI/21-trust.md"], "evidence": ["packages/core/audit.mjs"], "lastVerified": "unreleased"},
+    {"id": "C17", "wording": "Sigstore keyless signing is not implemented in the CLI.", "usedIn": ["README.md", "documents/IncidentSutra-AI/21-trust.md"], "evidence": ["packages/cli/index.mjs"], "lastVerified": "unreleased"},
+    {"id": "C18", "wording": "Native activation in Cursor, Claude, Codex, Gemini, and Copilot is not tested.", "usedIn": ["README.md", "documents/IncidentSutra-AI/21-trust.md"], "evidence": ["packages/core/audit.mjs"], "lastVerified": "unreleased"},
+    {"id": "C19", "wording": "There is no independent security review of the connectors.", "usedIn": ["README.md", "documents/IncidentSutra-AI/21-trust.md"], "evidence": ["SECURITY.md"], "lastVerified": "unreleased"},
+    {"id": "C20", "wording": "OpenSSF Gold is not claimed.", "usedIn": ["README.md", "documents/IncidentSutra-AI/21-trust.md"], "evidence": ["CHANGELOG.md"], "lastVerified": "unreleased"},
+    {"id": "C21", "wording": "The package has no preinstall, install, or postinstall script.", "usedIn": ["README.md", "documents/IncidentSutra-AI/21-trust.md"], "evidence": ["package.json"], "lastVerified": "unreleased"},
+    {"id": "C22", "wording": "self-verify exits 2 when a shipped file hash changes.", "usedIn": ["README.md", "documents/IncidentSutra-AI/21-trust.md"], "evidence": ["tests/supply.test.mjs"], "lastVerified": "unreleased"},
+    {"id": "C23", "wording": "GitHub Actions in this repository are pinned to full commit SHAs.", "usedIn": ["README.md", "documents/IncidentSutra-AI/21-trust.md"], "evidence": ["tests/workflows.test.mjs"], "lastVerified": "unreleased"},
+    {"id": "C24", "wording": "The package requires Node.js 20 or newer.", "usedIn": ["README.md", "documents/IncidentSutra-AI/21-trust.md"], "evidence": ["package.json"], "lastVerified": "unreleased"},
+    {"id": "C25", "wording": "The license is Apache-2.0.", "usedIn": ["README.md", "documents/IncidentSutra-AI/21-trust.md"], "evidence": ["LICENSE"], "lastVerified": "unreleased"},
+    {"id": "C26", "wording": "Hindi, Spanish, Portuguese, Japanese, and German catalogs are drafts and need review.", "usedIn": ["README.md", "documents/IncidentSutra-AI/21-trust.md"], "evidence": ["packages/i18n/messages.mjs"], "lastVerified": "unreleased"}
+  ]
+}

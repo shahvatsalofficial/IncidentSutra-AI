@@ -23,6 +23,7 @@ The block below is the same two-event sample the tests lock. It is text in the r
 <p align="center">
   <a href="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/ci.yml"><img src="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/codeql.yml"><img src="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/codeql.yml/badge.svg" alt="CodeQL"></a>
+  <a href="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/scorecard.yml"><img src="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/scorecard.yml/badge.svg" alt="OpenSSF Scorecard workflow"></a>
   <a href="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/security.yml"><img src="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/security.yml/badge.svg" alt="Security"></a>
   <a href="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/quality.yml"><img src="https://github.com/shahvatsalofficial/IncidentSutra-AI/actions/workflows/quality.yml/badge.svg" alt="Quality"></a>
   <a href="https://www.npmjs.com/package/incidentsutra"><img src="https://img.shields.io/npm/v/incidentsutra.svg" alt="npm"></a>
@@ -85,16 +86,57 @@ Everything below is reproducible with one command. Numbers come from real runs, 
 
 | Evidence | Result | Reproduce |
 |---|---|---|
-| Automated tests (`node:test`) | 355 pass, 0 fail on Node 24 / Windows ([test-results](documents/IncidentSutra-AI/test-results.md)) | `npm test` |
+| Automated tests (`node:test`) | 367 pass, 0 fail on Node 24 / Windows ([test-results](documents/IncidentSutra-AI/test-results.md)) | `npm test` |
 | Automated self-audit | 20 checks, see [audit report](documents/IncidentSutra-AI/evidence/audit/audit-report.html) | `npx incidentsutra audit --out audit` |
 | Synthetic benchmark | 26 incident case families, see [07-independent-audit](documents/IncidentSutra-AI/07-independent-audit.md) | `npx incidentsutra benchmark` |
 | Real-incident replay | Cause in the hypothesis list for 21 of 30 synthetic cases. False-confidence rate 0. Unknown-honesty rate 1. Reviewer [vatsalshah-ai](https://github.com/vatsalshah-ai) signed the labels on 2026-12-11. Not a usability study and not a certification. Table: [18-real-incidents](documents/IncidentSutra-AI/18-real-incidents.md) | `npx incidentsutra benchmark --corpus real` |
 | Redaction corpus | 14 synthetic secret classes, none leak into any output | audit check A06 |
 | Prompt-injection corpus | 6 hostile payloads change nothing | audit check A08 |
 | Tamper detection | 6 of 6 mutations caught by `verify` | audit check A10 |
-| Static scan | no process spawn, outbound network or `eval` in product code | audit check A09 |
+| Static scan | Outbound HTTP modules stay in the connector and the loopback server. | audit check A09 |
 | Dependencies | 0 runtime, 0 dev | `npm ls` |
 | CI matrix | Ubuntu and Windows on Node 20, 22, 24; macOS on Node 24 | [Actions](https://github.com/shahvatsalofficial/IncidentSutra-AI/actions) |
+
+<!-- claims:start -->
+| Id | Claim | Evidence |
+|---|---|---|
+| C01 | The offline entry refuses serve, connect, intel update, secrets watch, and network flags. | tests/supply.test.mjs |
+| C02 | A static scan fails when product code calls fetch, a split fetch, node:dns, process.binding, eval, or a dynamic import outside the opt-in files. | packages/core/supply.mjs |
+| C03 | Outbound HTTP modules stay in the connector and the loopback server. | packages/core/audit.mjs |
+| C04 | Redaction is best effort and is not data-loss prevention. | packages/core/audit.mjs |
+| C05 | A matching report digest is intact-but-unsigned and is not a signature. | packages/core/analyze.mjs |
+| C06 | The evaluator does not mark a hypothesis confirmed. | packages/core/analyze.mjs |
+| C07 | The default policy denies network, exec, remote write, and auto-mitigation. | policies/default.json |
+| C08 | The local API binds to 127.0.0.1, requires a bearer token, and answers GET only. | packages/core/audit.mjs |
+| C09 | Ingest does not follow symlinks. | packages/core/audit.mjs |
+| C10 | Ingest enforces event and byte caps. | packages/core/audit.mjs |
+| C11 | Prompt-injection text in a log is not executed. | packages/core/audit.mjs |
+| C12 | HTML output escapes hostile markup. | packages/core/audit.mjs |
+| C13 | Changing a report after it is written fails verification. | packages/core/audit.mjs |
+| C14 | The package declares zero runtime and zero dev dependencies. | tests/security.test.mjs |
+| C15 | The benchmark cases are synthetic. | packages/core/benchmark.mjs |
+| C16 | The self-audit is not a third-party certification. | packages/core/audit.mjs |
+| C17 | Sigstore keyless signing is not implemented in the CLI. | packages/cli/index.mjs |
+| C18 | Native activation in Cursor, Claude, Codex, Gemini, and Copilot is not tested. | packages/core/audit.mjs |
+| C19 | There is no independent security review of the connectors. | SECURITY.md |
+| C20 | OpenSSF Gold is not claimed. | CHANGELOG.md |
+| C21 | The package has no preinstall, install, or postinstall script. | package.json |
+| C22 | self-verify exits 2 when a shipped file hash changes. | tests/supply.test.mjs |
+| C23 | GitHub Actions in this repository are pinned to full commit SHAs. | tests/workflows.test.mjs |
+| C24 | The package requires Node.js 20 or newer. | package.json |
+| C25 | The license is Apache-2.0. | LICENSE |
+| C26 | Hindi, Spanish, Portuguese, Japanese, and German catalogs are drafts and need review. | packages/i18n/messages.mjs |
+<!-- claims:end -->
+
+## Verify this package
+
+```bash
+npm view incidentsutra dist.integrity
+npm view incidentsutra dist.attestations
+npx incidentsutra self-verify
+```
+
+`self-verify` prints `OK` when shipped files match `integrity-manifest.json`. A changed file exits 2. npm provenance is added at publish. Sigstore keyless signing is not implemented in the CLI.
 
 **Honest limits of that proof.** The audit is an automated *self*-audit, not a third-party certification. Benchmark labels are synthetic and written by the author, so they show internal consistency, not real-world accuracy. The 30-case public-incident replay is synthetic. github.com/vatsalshah-ai signed the labels on 2026-12-11. That sign-off is not a certification. Connector tests use a local mock. No production endpoint has been called. Native skill activation in each IDE is untested. A usability study has not been run (n=0). See [`documents/IncidentSutra-AI/07-independent-audit.md`](documents/IncidentSutra-AI/07-independent-audit.md).
 
@@ -110,7 +152,7 @@ incidentsutra audit     [--out <dir>]                 automated self-audit (JSON
 incidentsutra benchmark [--out <dir>] [--corpus real]  26-case synthetic benchmark; --corpus real adds the 30-case replay
 incidentsutra skills list | install --host claude|cursor|antigravity|codex|gemini|copilot|agents --project <dir>
 incidentsutra serve     --report <json> [--port 0]    loopback, bearer-token, GET-only
-incidentsutra doctor [--bench] | --version
+incidentsutra doctor [--bench] [--offline-proof] | self-verify | migrate-report --report <json> [--out <file>] | --version
 incidentsutra collect [--input <file|dir>]
 incidentsutra check record --hypothesis <id> --check <name> --result supports|contradicts|inconclusive --ledger <file>
 incidentsutra triage --input <file|dir> [--out <dir>] [--format text|json] [--no-color]
@@ -221,12 +263,12 @@ Roles are instructions, not 20 running models. 13 are backed by CLI behaviour; 7
 
 ## Security, privacy and legal
 
-- **Offline unless you opt in.** `analyze`, `triage`, `benchmark`, and `serve` do not open a socket. `connect` prints the query and stops unless you pass `--execute`. That path lives in `packages/connectors`, refuses private and metadata addresses, does not follow redirects, and reads the token from the environment. `policies/default.json` still sets `"network": false`. A09 allows HTTP only in the loopback server and that connector file.
+- **Offline unless you opt in.** `analyze`, `triage` and `benchmark` do not open a socket. `serve` binds `127.0.0.1` only. `connect` prints the query and stops unless you pass `--execute`. That path lives in `packages/connectors`, refuses private and metadata addresses, does not follow redirects, and reads the token from the environment. `policies/default.json` still sets `"network": false`. Outbound HTTP modules stay in the connector and the loopback server. The offline entry `incidentsutra-offline` refuses network commands. The full binary keeps them so existing scripts keep working.
 - **Untrusted input.** Logs, runbooks and tickets are treated as data. Hostile text is escaped in HTML and Markdown and cannot change decisions.
 - **Redaction is best effort.** It masks bearer tokens, JWTs, private keys, URL userinfo (including a password that contains `@`), `KEY=value` and quoted JSON values, the provider patterns in `packages/core/rules/secrets.json`, a high-entropy token next to a secret keyword, emails, IPv4, IPv6, MAC addresses, issuer-valid Luhn card numbers, US SSN/phone. Hidden Unicode is shown as `<U+XXXX>`. It does **not** catch personal names, street addresses, secrets with no keyword and low entropy, non-US IDs, or secrets split across fields. `--keep-network-ids` leaves IP and MAC addresses visible. **Sanitize exports upstream.**
 - **Not a certification.** Output is advisory evidence for humans. It is not legal, compliance, security or SRE advice, and not a substitute for your incident commander.
 - **Licence.** [Apache-2.0](LICENSE): free for personal and commercial use, provided *as is* without warranty (see sections 7 and 8). Third-party names are trademarks of their owners; no affiliation is claimed ([NOTICE](NOTICE), [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md)).
-- **Reporting vulnerabilities:** [SECURITY.md](SECURITY.md). **Conduct:** [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Reporting vulnerabilities:** [SECURITY.md](SECURITY.md) and [security.txt](https://shahvatsalofficial.github.io/IncidentSutra-AI/.well-known/security.txt). **Conduct:** [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md). OpenSSF Gold is not claimed.
 
 ## Status
 
@@ -269,8 +311,19 @@ The first ten questions match [`docs/faq.json`](docs/faq.json). The full set of 
 
 incident response, SRE, on-call, postmortem, blameless postmortem, root cause analysis, incident timeline, observability, OpenTelemetry, OTLP, deployment correlation, evidence-based, offline CLI, Agent Skills, Claude Code skills, Cursor, Codex, Gemini CLI, GitHub Copilot, privacy-first, no API key.
 
+## Use as a library
+
+```js
+import {analyzeIncident, verifyReport} from 'incidentsutra';
+
+const report = analyzeIncident({events});
+if (!verifyReport(report).ok) throw new Error('report failed its own checks');
+```
+
+Types live in `incidentsutra.d.ts`. Stable fields and the two-minor deprecation window are in [STABILITY.md](STABILITY.md). `migrate-report` loads an `incidentsutra.report.v1` file, which is what 0.2 wrote, and recomputes the v2 digest.
+
 ## Contributing
 
-Evidence-backed issues and pull requests are welcome. Never include real logs, tokens or customer data. Run `npm run check` before opening a PR.
+Evidence-backed issues and pull requests are welcome. Never include real logs, tokens or customer data. The five-minute path is in [CONTRIBUTING.md](CONTRIBUTING.md). Run `npm run check` before opening a pull request. The site page is [Contribute](documents/IncidentSutra-AI/22-contribute.md).
 
 Apache-2.0 · © 2026 Vatsal Shah

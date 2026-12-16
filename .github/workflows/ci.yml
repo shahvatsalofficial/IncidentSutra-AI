@@ -38,9 +38,33 @@ jobs:
       - run: npm run check:skills
       - run: npm run check:docs
       - run: npm run check:faq
+      - run: npm run check:claims
+      - run: npm run check:integrity
+      - run: npm run check:schema
       - run: npm pack --dry-run
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: matrix.node == '24'
         with:
           name: audit-${{ matrix.os }}
           path: artifacts/audit
+  offline:
+    name: Offline proof
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - name: Node permission model blocks the network
+        run: |
+          node --permission --allow-fs-read=* --allow-fs-write=/tmp node packages/cli/offline.mjs doctor --offline-proof
+          node --permission --allow-fs-read=* --allow-fs-write=/tmp node packages/cli/offline.mjs analyze --input fixtures/example-incident --out /tmp/is-offline-out
+      - name: strace shows no connect or sendto on doctor
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y strace
+          strace -f -e trace=network -o /tmp/is-net.txt node packages/cli/offline.mjs doctor
+          if grep -E 'connect\(|sendto\(' /tmp/is-net.txt; then exit 1; fi

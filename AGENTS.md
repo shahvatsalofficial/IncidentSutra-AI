@@ -38,6 +38,7 @@ Offline, read-only incident evidence CLI. Input: exported logs, metrics, alerts,
 | `assets/logo.svg` | logo for README and the site | one file; the site copies it in `npm run build:docs` |
 | `.agents/skills/repo-hygiene/` | contributor skill: delete unused files | not a product role; never put it under `skills/` |
 | `.github/` | CI, security and quality workflows | pin actions to a full commit; `tests/workflows.test.mjs` |
+| `docs/claims.json`, `integrity-manifest.json`, `schemas/schema.lock.json` | claim ledger, file hashes, schema lock | `npm run check:claims`, `check:integrity`, `check:schema` |
 | `../steering/` | local knowledge base, outside this repo | update every session; never commit; not ClickUp |
 
 ## Commands

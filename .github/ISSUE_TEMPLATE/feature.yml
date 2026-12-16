@@ -1,0 +1,35 @@
+name: Feature request
+description: A change that stays offline and evidence-backed by default.
+labels: [enhancement]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Package version you tried
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node version
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: What the tool should do, and how a test would show it
+    validations:
+      required: true
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Sample safety
+      options:
+        - label: Any sample I attach is synthetic. It has no customer data, tokens, or real logs.
+          required: true

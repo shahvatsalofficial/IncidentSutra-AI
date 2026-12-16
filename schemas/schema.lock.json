@@ -1,0 +1,9 @@
+{
+  "reportSchema": "incidentsutra.report.v2",
+  "sha256": "ff93261ee87093103ca01498dacc59bb5cd2b0bf56dfbf33f7af34c38e81a75f",
+  "files": [
+    "agent-output.schema.json",
+    "incident-event.schema.json",
+    "incident-report.schema.json"
+  ]
+}
