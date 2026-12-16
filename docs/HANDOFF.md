@@ -8,7 +8,7 @@ Shared working memory for all tools. Keep it short and current. Newest entry fir
 - Website: https://shahvatsalofficial.github.io/IncidentSutra-AI/ deployed from `main` by `pages.yml`.
 - ClickUp epic `14yh2xk1v38` is `merged`, including `14yh2xk1v4w` and `14yh2xk1v51`. The owner set that status. The five-person test was not run. Study sample size is 0. `14yh2xk1v43` records github.com/vatsalshah-ai (2026-12-11) for synthetic labels only.
 - Look epic `14yh2xk1v39` and its 11 children are merged. Draft translations need review. The shahvatsal.com page is not live.
-- Quality epic `14yh2xk1v3a` is on `main`. ClickUp children `14yh2xk1v40`, `14yh2xk1v4p`, `14yh2xk1v4q`, `14yh2xk1v4r`, `14yh2xk1v4t`, `14yh2xk1v4u`, and `14yh2xk1v4v` are `merged`. Parent `14yh2xk1v3a` and `14yh2xk1v3z` stay `contribution proposed`. Scorecard v5.7.0 scored commit `dd1022b` at 7.1, then the job was canceled during a Sigstore device login. That is below 8. OpenSSF Gold is not claimed.
+- Quality epic `14yh2xk1v3a` is on `main`. ClickUp children `14yh2xk1v40`, `14yh2xk1v4p`, `14yh2xk1v4q`, `14yh2xk1v4r`, `14yh2xk1v4t`, `14yh2xk1v4u`, and `14yh2xk1v4v` are `merged`. Parent `14yh2xk1v3a` and `14yh2xk1v3z` stay `contribution proposed`. Scorecard v5.7.0 scored `dd1022b` at 7.1 (job then canceled on a Sigstore device login) and scored `91869e9` (pull request 31) at 7.8. That is below 8. OpenSSF Gold is not claimed. No npm tag for this pass.
 
 ## Open
 
@@ -29,7 +29,8 @@ Shared working memory for all tools. Keep it short and current. Newest entry fir
 
 ## Log
 
-- 2026-12-16: Scorecard v5.7.0 on `dd1022b` scored 7.1 and the job was canceled during Sigstore device login. Workflow now uses `id-token: write`. Packed install and fast-check run outside workflow `npm install`. ClickUp `14yh2xk1v3z` stays open. Gold not claimed. No npm tag. Cursor.
+- 2026-12-16: Scorecard run `49849637269` on `91869e9` finished in 40s and scored 7.8. Pinned-Dependencies 10, Fuzzing 10. Maintained, Code-Review, CII-Best-Practices, and Contributors stayed 0. ClickUp `14yh2xk1v3z` stays open. Gold not claimed. No npm tag. Cursor.
+- 2026-12-16: Scorecard v5.7.0 on `dd1022b` scored 7.1 and the job was canceled during Sigstore device login. Workflow now uses `id-token: write`. Packed install and fast-check run outside workflow `npm install`. Pull request 31 merged at `91869e9`. ClickUp `14yh2xk1v3z` stays open. Gold not claimed. No npm tag. Cursor.
 - 2026-12-16: `0.6.4` published. Tag `v0.6.4`, main `384da1b`, pull request 29, release run `49728216518`, provenance logIndex `4431694123`. Pull request 18 is the quality pass. Tests 367/367. ClickUp `14yh2xk1v3z` and parent `14yh2xk1v3a` stay open. Gold not claimed. Cursor.
 - 2026-12-14: `0.6.2` published. Tag `v0.6.2`, main `cdbe17b`, pull request 14, release run `49160068998`, provenance logIndex `4381213185`. 350/350 tests on prepare. ClickUp `14yh2xk1v4w`, `14yh2xk1v51`, and parent `14yh2xk1v38` stay `contribution proposed`. Cursor.
 - 2026-12-14: `0.6.2` prepared. 350/350 tests. Pages icons, golden triage sample, full `--help` and completion. ClickUp `14yh2xk1v4w`, `14yh2xk1v51`, and parent `14yh2xk1v38` stay `contribution proposed`. No five-person UX test. Study sample size 0. Cursor.
