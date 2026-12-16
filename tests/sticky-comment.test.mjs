@@ -128,7 +128,7 @@ test('an existing marker is patched and a missing marker is posted', async () =>
 test('example workflow and action default stay offline', () => {
   const example = readFileSync('examples/sticky-pr-comment.yml', 'utf8');
   const action = readFileSync('.github/actions/sticky-comment/action.yml', 'utf8');
-  assert.match(example, /uses: \.\/\.github\/actions\/sticky-comment/);
+  assert.match(example, /uses: \$\/\.github\/actions\/sticky-comment/);
   assert.match(example, /comment: 'false'/);
   assert.equal(/ghp_|github_pat_|ghs_/.test(example), false);
   assert.match(action, /default: 'false'/);
