@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.6 — 2026-12-17
+
+- A sticky pull request comment writes one plain-language summary and edits that same comment on the next run. The default writes the job summary only and makes no network call. Set `comment` to true to post. A fork or a read-only token falls back to the job summary. Set `enabled` to false to skip the step. The text is size-capped and common secrets are masked. Masking is best effort. OpenSSF Gold is not claimed.
+
 ## 0.6.5 — 2026-12-17
 
 - Scorecard v5.7.0 scored `dd1022b` at 7.1, then the job was canceled during an interactive Sigstore device login. The workflow requests `id-token: write`. Run `49853021223` on `a632ce3` scored 7.8. Maintained, Code-Review, CII-Best-Practices, and Contributors stayed at 0. OpenSSF Gold is not claimed. The owner set ClickUp `14yh2xk1v3z` and `14yh2xk1v3a` to merged. The printed score is below 8.

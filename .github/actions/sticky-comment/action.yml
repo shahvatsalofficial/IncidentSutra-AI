@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Vatsal Shah
+name: IncidentSutra sticky pull request comment
+description: Write a short report summary. Posts one comment only when comment is true, and edits that same comment on the next run.
+inputs:
+  report:
+    description: Path to an IncidentSutra JSON report
+    required: true
+  comment:
+    description: Set true to post or update one pull request comment. Default false writes the job summary and makes no network call.
+    required: false
+    default: 'false'
+  enabled:
+    description: Set false to skip this step.
+    required: false
+    default: 'true'
+  artifact-url:
+    description: Link to the full report file
+    required: false
+    default: ''
+  max-bytes:
+    description: Maximum comment size in bytes
+    required: false
+    default: '8000'
+  token:
+    description: Token used only when comment is true. Never printed.
+    required: false
+    default: ${{ github.token }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: '24'
+    - name: Write the summary or the one comment
+      shell: bash
+      env:
+        INPUT_REPORT: ${{ inputs.report }}
+        INPUT_COMMENT: ${{ inputs.comment }}
+        INPUT_ENABLED: ${{ inputs.enabled }}
+        INPUT_ARTIFACT_URL: ${{ inputs.artifact-url }}
+        INPUT_MAX_BYTES: ${{ inputs.max-bytes }}
+        INPUT_TOKEN: ${{ inputs.token }}
+        INPUT_REPOSITORY: ${{ github.repository }}
+        INPUT_PR_NUMBER: ${{ github.event.pull_request.number }}
+        INPUT_IS_FORK: ${{ github.event.pull_request.head.repo.fork }}
+      run: node "$GITHUB_ACTION_PATH/main.mjs"
