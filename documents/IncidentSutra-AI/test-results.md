@@ -4,9 +4,9 @@ Command: `node --test`
 
 | Total | Pass | Fail | Skipped | Exit code |
 | --- | --- | --- | --- | --- |
-| 388 | 388 | 0 | 0 | 0 |
+| 395 | 395 | 0 | 0 | 0 |
 
-Environment: Node v24.15.0, win32/x64, commit `4c790e9`.
+Environment: Node v24.15.0, win32/x64, commit `040b71e`.
 
 Skips: Two symlink tests return early when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.
 
@@ -14,6 +14,10 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 
 ## Cases
 
+- PASS — advisory answers name the snapshot age and hide nothing secret
+- PASS — intel ask reads the bundled snapshot and does not use the network
+- PASS — editor problems stay local and omit the secret value
+- PASS — archives and the editor zip are stable and carry checksum names
 - PASS — CLAUDE.md and GEMINI.md only point at the shared AGENTS.md
 - PASS — every file and script AGENTS.md names exists
 - PASS — every release version spot exists and matches package.json
@@ -106,7 +110,7 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 - PASS — display clock keeps the UTC string
 - PASS — default HTML stays script-free and English
 - PASS — optional flags add a banner, a second clock, and a hashed filter
-- PASS — faq source has 45 questions and the brand tokens file exists
+- PASS — faq source has 48 questions and the brand tokens file exists
 - PASS — normalizes +05:30 to UTC
 - PASS — normalizes negative offsets
 - PASS — midnight rollover across the date line
@@ -368,6 +372,9 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 - PASS — the weekly issue script makes no network call unless opted in
 - PASS — action, reusable workflow, and examples stay opt-in
 - PASS — security and quality workflows exist
+- PASS — advisory-snapshot.yml: actions are pinned to a full commit or exact image version
+- PASS — advisory-snapshot.yml: declares permissions, avoids risky triggers and does not keep git credentials
+- PASS — advisory-snapshot.yml: every job has a time limit
 - PASS — ci.yml: actions are pinned to a full commit or exact image version
 - PASS — ci.yml: declares permissions, avoids risky triggers and does not keep git credentials
 - PASS — ci.yml: every job has a time limit

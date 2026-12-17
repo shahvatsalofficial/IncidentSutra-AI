@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.8 — 2026-12-17
+
+- `intel ask` answers a CVE or GHSA id from the signed snapshot already in the repository. It prints the snapshot age in days and does not use the network. A weekly workflow downloads public KEV, end-of-life, and OSV data, signs a snapshot, and uploads an artifact. That job does not commit the snapshot. OpenSSF Gold is not claimed.
+- Release archives for Windows, macOS, and Linux are Node launchers with SHA-256 checksums. They are not native executables. Homebrew, Scoop, and winget manifests are in `packaging/` and are not published to those catalogs.
+- A VS Code extension reads one local report into the Problems panel. It does not use the network. It is not listed on the VS Code Marketplace or Open VSX. The shahvatsal.com page is not live.
+
 ## 0.6.7 — 2026-12-17
 
 - A reusable workflow runs triage or analyze offline. A weekly tracking-issue example stays in `examples/` and does not run in this repository. OpenSSF Gold is not claimed.

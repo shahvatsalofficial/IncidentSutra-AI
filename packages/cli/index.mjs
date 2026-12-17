@@ -16,6 +16,7 @@ import {TOOL} from '../core/meta.mjs';
 import {STACKS, stackSyntaxOk, readiness, appendLedger, verifyLedger, ruledOut, runRealCorpus, shareSafe, provenanceStatement, scaleCeiling, blastRadius, exportReport, compareHtml, explainHypothesis, triageText, suggest, completionScript, skillAction, tokenFileAllowed, EXIT_CODES, COMMAND_NAMES, COMMAND_EXAMPLES} from '../core/release040.mjs';
 import {runConnector} from '../connectors/client.mjs';
 import {buildPack, packBytes, signPack, verifyPack, importPack, loadStored, thirdPartyNotices, DEFAULT_MAX_AGE_DAYS} from '../intel/pack.mjs';
+import {answerAdvisory} from '../intel/advisory.mjs';
 import {ingestSource, mergeRecords} from '../intel/sources.mjs';
 import {runIntel} from '../intel/analysis.mjs';
 import {detectStack, matchAdvisories, checkEol} from '../intel/stack.mjs';
@@ -65,6 +66,7 @@ Usage:
   incidentsutra blast --input <file-or-folder>
   incidentsutra analyze ... [--intel <pack.json|store>] [--intel-key <public.pem>] [--require-signed-intel] [--security]
   incidentsutra intel build --manifest <file> --out <pack.json> | sign --pack <pack> --key <private.pem> | verify --pack <pack> [--key <public.pem>] [--require-signature]
+  incidentsutra intel ask --cve <CVE-or-GHSA> [--pack <pack.json>]
   incidentsutra intel import --pack <pack> [--store <dir>] [--key <public.pem>] [--require-signature] [--force] | status [--store <dir>] [--max-age-days 14]
   incidentsutra intel update --allow-network --url <https-url> --key <public.pem> [--store <dir>]
   incidentsutra stack --input <file-or-folder> [--intel <pack>]
@@ -233,7 +235,16 @@ async function intelCommand() {
     if (!res.imported) process.exitCode = 2;
     return;
   }
-  throw new Error('Choose intel build, sign, verify, import, status or update');
+  if (action === 'ask') {
+    const id = value('--cve') || value('--id');
+    if (!id) throw new Error('--cve or --id is required');
+    const packPath = path.resolve(value('--pack') ?? path.join(ROOT, 'examples/intel/sample-pack.json'));
+    const bytes = await fs.readFile(packPath);
+    const checked = verifyPack(bytes);
+    if (!checked.ok) throw new Error(`Intel pack failed verification: ${checked.issues.slice(0, 3).join('; ')}`);
+    return console.log(answerAdvisory(JSON.parse(bytes.toString('utf8')), {id}).text);
+  }
+  throw new Error('Choose intel build, sign, verify, import, status, update or ask');
 }
 
 async function secretsInput() {
@@ -261,7 +272,7 @@ export async function main() {
     const body = {
       name: TOOL.name, version: TOOL.version, ruleVersion: TOOL.ruleVersion, runtime: process.version, offline: true, aiApiKeyRequired: false, platform: process.platform,
       capabilities: ['json/jsonl/csv/log and OTLP logs, metrics and spans', 'strict RFC3339 plus opt-in epoch, Apache and syslog time', 'competing hypotheses with contradictions', 'read-only diagnostics catalogue (never executed)', 'MD, HTML, JSON and postmortem reports', 'report digest verification, source re-hash, optional Ed25519 detached signature', 'redaction preview', 'automated self-audit', '26-case synthetic benchmark', 'read-only loopback API', '20 project-local Agent Skills'],
-      notImplemented: ['live observability connectors', 'LLM inference', 'production remediation', 'multi-tenant server', 'Sigstore keyless signing', 'verified native activation in every IDE', 'live secret verification (--verify-live)', 'official hosted signed intel pack'],
+      notImplemented: ['live observability connectors', 'LLM inference', 'production remediation', 'multi-tenant server', 'Sigstore keyless signing', 'verified native activation in every IDE', 'live secret verification (--verify-live)', 'official hosted signed intel pack', 'VS Code Marketplace listing', 'Open VSX listing', 'Homebrew tap', 'Scoop bucket', 'winget package'],
       optionalPackages: ['packages/connectors (dry-run unless connect --execute)']
     };
     if (flag('--bench')) {

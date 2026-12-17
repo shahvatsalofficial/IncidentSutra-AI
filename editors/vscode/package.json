@@ -1,0 +1,18 @@
+{
+  "name": "incidentsutra",
+  "displayName": "IncidentSutra",
+  "description": "Show a local IncidentSutra report in the Problems panel. No network.",
+  "version": "0.6.8",
+  "publisher": "shahvatsalofficial",
+  "license": "Apache-2.0",
+  "engines": {"vscode": "^1.85.0"},
+  "categories": ["Other"],
+  "activationEvents": ["onCommand:incidentsutra.showReport"],
+  "main": "./extension.mjs",
+  "contributes": {
+    "commands": [
+      {"command": "incidentsutra.showReport", "title": "IncidentSutra: Show a local report"}
+    ]
+  },
+  "scripts": {}
+}

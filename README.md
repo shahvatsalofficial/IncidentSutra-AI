@@ -37,6 +37,16 @@ The block below is the same two-event sample the tests lock. It is text in the r
 
 ---
 
+## Install
+
+One command on each system. Node 20 or newer is required. The release archives are launchers, not native executables.
+
+```bash
+npm install -g incidentsutra
+```
+
+Windows, macOS, and Linux all use that npm command. The GitHub release also has `incidentsutra-windows-x64.zip`, `incidentsutra-macos-x64.zip`, and `incidentsutra-linux-x64.zip` plus `SHA256SUMS`. Homebrew, Scoop, and winget manifests are in `packaging/`. They are not published to those catalogs.
+
 ## Try it in 30 seconds
 
 ```bash
@@ -87,7 +97,7 @@ Everything below is reproducible with one command. Numbers come from real runs, 
 
 | Evidence | Result | Reproduce |
 |---|---|---|
-| Automated tests (`node:test`) | 388 pass, 0 fail on Node 24 / Windows ([test-results](documents/IncidentSutra-AI/test-results.md)) | `npm test` |
+| Automated tests (`node:test`) | 395 pass, 0 fail on Node 24 / Windows ([test-results](documents/IncidentSutra-AI/test-results.md)) | `npm test` |
 | Automated self-audit | 20 checks, see [audit report](documents/IncidentSutra-AI/evidence/audit/audit-report.html) | `npx incidentsutra audit --out audit` |
 | Synthetic benchmark | 26 incident case families, see [07-independent-audit](documents/IncidentSutra-AI/07-independent-audit.md) | `npx incidentsutra benchmark` |
 | Real-incident replay | Cause in the hypothesis list for 21 of 30 synthetic cases. False-confidence rate 0. Unknown-honesty rate 1. Reviewer [vatsalshah-ai](https://github.com/vatsalshah-ai) signed the labels on 2026-12-11. Not a usability study and not a certification. Table: [18-real-incidents](documents/IncidentSutra-AI/18-real-incidents.md) | `npx incidentsutra benchmark --corpus real` |
@@ -196,6 +206,7 @@ Output directories are created mode `0700` and files `0600` on Linux and macOS. 
 IncidentSutra Intel adds **signed, offline knowledge packs** (`incidentsutra.intel.v1`) so you can check advisories, end-of-life dates, and provider incidents without sending logs to the internet:
 
 ```bash
+npx incidentsutra intel ask --cve CVE-2024-43796
 npx incidentsutra intel verify --pack examples/intel/sample-pack.json --key examples/intel/sample-pack.pub.pem --require-signature
 npx incidentsutra analyze --input fixtures/intel-demo --out report --intel examples/intel/sample-pack.json --security --synthetic
 ```
@@ -322,7 +333,7 @@ The logo is in `assets/` and the kit is in [`docs/brand`](docs/brand). Leave cle
 
 ## FAQ
 
-The first ten questions match [`docs/faq.json`](docs/faq.json). The full set of 45 is on the [FAQ page](documents/IncidentSutra-AI/09-faq.md). A non-engineer has not reviewed them.
+The first ten questions match [`docs/faq.json`](docs/faq.json). The full set of 48 is on the [FAQ page](documents/IncidentSutra-AI/09-faq.md). A non-engineer has not reviewed them.
 
 **What is IncidentSutra AI?** An offline tool that reads exported incident files. It writes a timeline, open causes, and a draft write-up.
 **Who is it for?** On-call engineers, security responders, and people who use an AI coding tool. A manager can read the same report.

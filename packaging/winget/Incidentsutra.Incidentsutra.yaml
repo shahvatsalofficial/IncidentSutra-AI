@@ -1,0 +1,16 @@
+PackageIdentifier: Incidentsutra.Incidentsutra
+PackageVersion: 0.6.8
+PackageName: IncidentSutra
+Publisher: Vatsal Shah
+License: Apache-2.0
+ShortDescription: Offline incident timeline and advisory snapshot. Requires Node 20 or newer.
+Installers:
+  - Architecture: x64
+    InstallerType: zip
+    InstallerUrl: https://github.com/shahvatsalofficial/IncidentSutra-AI/releases/download/v0.6.8/incidentsutra-windows-x64.zip
+    InstallerSha256: d4e5f7b9868365e065bcb7efd2c5b019b51bb278c5246f9761a3712c8662707f
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+      - RelativeFilePath: incidentsutra.cmd
+ManifestType: installer
+ManifestVersion: 1.6.0

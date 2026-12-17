@@ -412,10 +412,10 @@ Example:
 
 Example:
   incidentsutra blast --input ./logs`,
-  intel: `intel — build, sign, verify, import, or update an offline knowledge pack
+  intel: `intel — build, sign, verify, import, update, or ask an offline knowledge pack
 
 Example:
-  incidentsutra intel status`,
+  incidentsutra intel ask --cve CVE-2024-43796`,
   stack: `stack — fingerprint a stack from exported evidence
 
 Example:

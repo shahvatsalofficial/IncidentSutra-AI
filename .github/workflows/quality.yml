@@ -59,6 +59,10 @@ jobs:
           INPUT_COMMAND: triage
           INPUT_ARTIFACT: 'false'
         run: node scripts/action-timeline.mjs
+      - name: Advisory ask stays offline
+        run: node packages/cli/index.mjs intel ask --cve CVE-2024-43796
+      - name: Editor zip and install archives
+        run: node scripts/pack-vscode.mjs --out "$RUNNER_TEMP/incidentsutra-vscode.zip" && node scripts/build-archive.mjs --out "$RUNNER_TEMP/incidentsutra-archives"
   reusable:
     name: Reusable workflow
     uses: ./.github/workflows/reusable-incidentsutra.yml

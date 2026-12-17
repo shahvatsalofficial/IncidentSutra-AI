@@ -1,9 +1,9 @@
 {
   "schema": "incidentsutra.provenance.v1",
-  "reportId": "inc_51a7fd1aa2fe5eb3cb4d",
+  "reportId": "inc_97ad17be427ca1438218",
   "tool": {
     "name": "incidentsutra",
-    "version": "0.6.7",
+    "version": "0.6.8",
     "ruleVersion": "2026.12-r4"
   },
   "inputs": [
@@ -23,17 +23,17 @@
   "outputs": [
     {
       "file": "incident-report.json",
-      "sha256": "104e860184c0918c47c8273c81ebe5b0ab82d60469dbcea53eccb6b4a5d4c751",
+      "sha256": "87f71b193420afe72f5fb7fc79e7cc46fe816b032e161ca751281ae5bc2706d9",
       "bytes": 38051
     },
     {
       "file": "incident-report.md",
-      "sha256": "b6e6b089976a857af15b6dcff4a35e8122afe18e9a5eb71c8105b31c7f38f68a",
+      "sha256": "c42e7e2fe6fa26aa779c8715c433cd82990050ea7256a75179f8c9c75f91497c",
       "bytes": 9390
     },
     {
       "file": "incident-report.html",
-      "sha256": "ad0a64b8036f1b1db9b0648adcf010290708d5a8cab69b1c47ec3ec57228190c",
+      "sha256": "480e2073917c9c0736d8d8ad4627fce263fb54d6489285b1226744366d4cd59c",
       "bytes": 22767
     },
     {
@@ -48,12 +48,12 @@
     },
     {
       "file": "hypothesis-register.md",
-      "sha256": "f75d1b371a2fb9c139af67d7aadd2d51b3fb85bfed109f27c27068960eb1933c",
+      "sha256": "ec2200f003f21945d80aeb30507959a5caf82d2f722323f12144177e6976032c",
       "bytes": 3181
     },
     {
       "file": "postmortem-draft.md",
-      "sha256": "a235b616784b9d93c29660b118c48963fa05fdcd9a06759a854385c9a49940a8",
+      "sha256": "3b7e1b30d3e1a9a5dfd4de45697650d9dfd79a3c883221f89409f91c79bdf55e",
       "bytes": 3039
     }
   ],

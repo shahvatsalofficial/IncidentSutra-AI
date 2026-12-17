@@ -18,7 +18,9 @@ Show the committed triage sample. No external player. The sample says no cause i
 
 ## Shipped and not shipped
 
-Shipped: offline analyze and triage, HTML report, best-effort masking, self-audit, dry-run connect URLs, Intel packs you build locally, a reusable workflow, SARIF from publish-check, a repository Action, and a commit hook.
+Shipped: offline analyze and triage, HTML report, best-effort masking, self-audit, dry-run connect URLs, Intel packs you build locally, a reusable workflow, SARIF from publish-check, a repository Action, a commit hook, `intel ask` against the signed snapshot, Node launcher archives, and a local VS Code report view.
+
+Not listed: VS Code Marketplace, Open VSX, Homebrew, Scoop, and winget. The manifests exist in the repository.
 
 The public shahvatsal.com page is not live. This brief is the page text. The site was not changed.
 
