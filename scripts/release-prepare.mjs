@@ -16,6 +16,7 @@ export const VERSION_SPOTS = [
   ['docs/THREAT_MODEL.md', /(\(v)\d+\.\d+\.\d+/],
   ['docs/EVIDENCE_MODEL.md', /(\(v)\d+\.\d+\.\d+/],
   [`${DOCS}/README.md`, /(IncidentSutra AI v)\d+\.\d+\.\d+/],
+  ['editors/vscode/package.json', /("version": ")\d+\.\d+\.\d+/],
 ];
 
 export function newer(next, current) {

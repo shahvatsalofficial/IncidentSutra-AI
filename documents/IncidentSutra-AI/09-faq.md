@@ -62,6 +62,12 @@
 
 **Can a commit hook run it?** Yes. The hook reads only the files in the commit, stays offline, and a normal run stays under 3 seconds.
 
+**Can I ask if a CVE is exploited without the network?** Yes. intel ask reads the signed snapshot on disk and tells you the age in days.
+
+**How do I install it on each system?** Use npm install -g incidentsutra on Windows, macOS, and Linux. Release archives are launchers and still need Node 20.
+
+**Can the editor show a report?** Yes. The VS Code extension reads a report file you pick and does not use the network.
+
 ## Security
 
 **Does a matched key mean I was breached?** Not yet. The tool can flag a token shape, and a person decides if it is a real leak.

@@ -1,0 +1,31 @@
+# Downloads public CISA KEV, endoflife.date, and OSV data, then signs a snapshot.
+# The private key stays in the runner temp directory and is not uploaded.
+# This job does not commit the pack and does not open an issue.
+name: Advisory snapshot
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - name: Build and sign from public sources
+        run: node scripts/build-intel-sample.mjs --key-out "$RUNNER_TEMP/advisory-private.pem" --out "$RUNNER_TEMP/advisory"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: advisory-snapshot
+          path: |
+            ${{ runner.temp }}/advisory/sample-pack.json
+            ${{ runner.temp }}/advisory/sample-pack.json.sig
+            ${{ runner.temp }}/advisory/sample-pack.pub.pem
+            ${{ runner.temp }}/advisory/THIRD_PARTY_NOTICES.md

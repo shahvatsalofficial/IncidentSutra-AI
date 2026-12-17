@@ -2,19 +2,35 @@
   "schema": "incidentsutra.test-evidence/v1",
   "command": "node --test",
   "exitCode": 0,
-  "total": 388,
-  "pass": 388,
+  "total": 395,
+  "pass": 395,
   "fail": 0,
   "skipped": 0,
-  "durationMs": 33867,
+  "durationMs": 30794,
   "environment": {
     "node": "v24.15.0",
     "platform": "win32",
     "arch": "x64",
-    "commit": "4c790e9"
+    "commit": "040b71e"
   },
   "skippedReason": "Two symlink tests return early when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.",
   "cases": [
+    {
+      "name": "advisory answers name the snapshot age and hide nothing secret",
+      "status": "pass"
+    },
+    {
+      "name": "intel ask reads the bundled snapshot and does not use the network",
+      "status": "pass"
+    },
+    {
+      "name": "editor problems stay local and omit the secret value",
+      "status": "pass"
+    },
+    {
+      "name": "archives and the editor zip are stable and carry checksum names",
+      "status": "pass"
+    },
     {
       "name": "CLAUDE.md and GEMINI.md only point at the shared AGENTS.md",
       "status": "pass"
@@ -384,7 +400,7 @@
       "status": "pass"
     },
     {
-      "name": "faq source has 45 questions and the brand tokens file exists",
+      "name": "faq source has 48 questions and the brand tokens file exists",
       "status": "pass"
     },
     {
@@ -1429,6 +1445,18 @@
     },
     {
       "name": "security and quality workflows exist",
+      "status": "pass"
+    },
+    {
+      "name": "advisory-snapshot.yml: actions are pinned to a full commit or exact image version",
+      "status": "pass"
+    },
+    {
+      "name": "advisory-snapshot.yml: declares permissions, avoids risky triggers and does not keep git credentials",
+      "status": "pass"
+    },
+    {
+      "name": "advisory-snapshot.yml: every job has a time limit",
       "status": "pass"
     },
     {

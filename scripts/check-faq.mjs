@@ -29,7 +29,7 @@ const page = process.argv.includes('--write') ? rendered : readFileSync('documen
 const readme = readFileSync('README.md', 'utf8');
 const errors = [];
 if (page !== rendered) errors.push('09-faq.md does not match docs/faq.json');
-if (!Array.isArray(faq.items) || faq.items.length !== 45) errors.push(`expected 45 questions, got ${faq.items?.length}`);
+if (!Array.isArray(faq.items) || faq.items.length !== 48) errors.push(`expected 48 questions, got ${faq.items?.length}`);
 if (faq.nonEngineerReview !== 'not-run') errors.push('nonEngineerReview must stay not-run until a real reader review is recorded');
 const sentences = text => String(text).split(/(?<=[.!?。])\s+/).map(s => s.trim()).filter(Boolean);
 for (const item of faq.items ?? []) {

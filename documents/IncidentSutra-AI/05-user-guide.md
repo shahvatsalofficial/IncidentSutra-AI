@@ -125,6 +125,16 @@ These stay on your files. None of them opens a network call unless you copy an e
 - A pre-commit hook checks the named files and stays under 3 seconds on a normal commit. Snippets are in `docs/hooks.md`.
 - A weekly tracking-issue example lives in `examples/`. This repository does not run that cron.
 
+## 12. Advisories, install archives, and the editor
+
+`intel ask --cve CVE-2024-43796` reads the signed snapshot in this repository. It does not open a network call. The reply says whether the id is in the bundled CISA KEV list, whether OSV lists it, and how many days old the snapshot is.
+
+A weekly workflow, `.github/workflows/advisory-snapshot.yml`, downloads public KEV, end-of-life, and OSV data, signs a new snapshot, and uploads it as an artifact. It does not commit that snapshot and it does not open an issue. The command you run locally still uses the snapshot already in the repository.
+
+`npm install -g incidentsutra` is the install line on Windows, macOS, and Linux. Release archives are Node launchers. They are not native executables. Homebrew, Scoop, and winget manifests are in `packaging/` and are not published to those catalogs.
+
+The VS Code extension reads one local report and fills the Problems panel. It is not listed on the VS Code Marketplace or Open VSX.
+
 ## Troubleshooting
 
 | Symptom | Cause and fix |
