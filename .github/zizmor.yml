@@ -4,3 +4,7 @@ rules:
     ignore:
       # The package job installs the tarball it has just built from this commit, to test it as a user would.
       - quality.yml
+  self-repository:
+    ignore:
+      # quality.yml calls this repository's reusable workflow at the same commit. A tag ref would test an older copy.
+      - quality.yml

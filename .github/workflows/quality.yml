@@ -61,7 +61,6 @@ jobs:
         run: node scripts/action-timeline.mjs
   reusable:
     name: Reusable workflow
-    # zizmor: ignore[self-repository] local workflow_call, same commit
     uses: ./.github/workflows/reusable-incidentsutra.yml
     with:
       path: fixtures/example-incident
