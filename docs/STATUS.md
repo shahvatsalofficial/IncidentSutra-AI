@@ -1,4 +1,4 @@
-# Implementation status (v0.6.6)
+# Implementation status (v0.6.7)
 
 Source of truth for what works. Test and audit numbers are machine-written to `documents/IncidentSutra-AI/test-results.md` and `evidence/`.
 

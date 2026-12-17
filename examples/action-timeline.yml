@@ -1,0 +1,26 @@
+# The second job runs only when the first job fails. It builds a timeline and attaches the report.
+name: IncidentSutra timeline artifact
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  work:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: echo "Replace this with the job that can fail"
+  timeline:
+    needs: work
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shahvatsalofficial/IncidentSutra-AI@v1
+        with:
+          path: fixtures/example-incident
+          command: analyze
+          artifact: 'true'

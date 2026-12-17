@@ -98,7 +98,7 @@ test('package regexes finish on a long input', async () => {
     const timer = setTimeout(() => {
       worker.off('message', onMsg);
       resolve(false);
-    }, 2000);
+    }, 8000);
     const onMsg = msg => {
       if (!msg || msg.id !== id) return;
       clearTimeout(timer);

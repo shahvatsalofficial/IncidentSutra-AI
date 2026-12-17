@@ -1,0 +1,6 @@
+- id: incidentsutra-publish-check
+  name: IncidentSutra publish check
+  description: Fail when a staged file looks like a real key. Offline. The value is not printed.
+  entry: scripts/pre-commit-publish-check.mjs
+  language: script
+  pass_filenames: true

@@ -2,16 +2,16 @@
   "schema": "incidentsutra.test-evidence/v1",
   "command": "node --test",
   "exitCode": 0,
-  "total": 379,
-  "pass": 379,
+  "total": 388,
+  "pass": 388,
   "fail": 0,
   "skipped": 0,
-  "durationMs": 42050,
+  "durationMs": 33867,
   "environment": {
     "node": "v24.15.0",
     "platform": "win32",
     "arch": "x64",
-    "commit": "9cf16fb"
+    "commit": "4c790e9"
   },
   "skippedReason": "Two symlink tests return early when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.",
   "cases": [
@@ -384,7 +384,7 @@
       "status": "pass"
     },
     {
-      "name": "faq source has 41 questions and the brand tokens file exists",
+      "name": "faq source has 45 questions and the brand tokens file exists",
       "status": "pass"
     },
     {
@@ -1404,6 +1404,30 @@
       "status": "pass"
     },
     {
+      "name": "SARIF rejects a bad document and fills missing fields",
+      "status": "pass"
+    },
+    {
+      "name": "SARIF 2.1.0 fingerprints stay stable and omit the secret",
+      "status": "pass"
+    },
+    {
+      "name": "publish-check --format sarif hides the key",
+      "status": "pass"
+    },
+    {
+      "name": "the commit hook stays under 3 seconds and prints no key",
+      "status": "pass"
+    },
+    {
+      "name": "the weekly issue script makes no network call unless opted in",
+      "status": "pass"
+    },
+    {
+      "name": "action, reusable workflow, and examples stay opt-in",
+      "status": "pass"
+    },
+    {
       "name": "security and quality workflows exist",
       "status": "pass"
     },
@@ -1477,6 +1501,18 @@
     },
     {
       "name": "release.yml: every job has a time limit",
+      "status": "pass"
+    },
+    {
+      "name": "reusable-incidentsutra.yml: actions are pinned to a full commit or exact image version",
+      "status": "pass"
+    },
+    {
+      "name": "reusable-incidentsutra.yml: declares permissions, avoids risky triggers and does not keep git credentials",
+      "status": "pass"
+    },
+    {
+      "name": "reusable-incidentsutra.yml: every job has a time limit",
       "status": "pass"
     },
     {

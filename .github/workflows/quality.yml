@@ -51,6 +51,23 @@ jobs:
           INPUT_ARTIFACT_URL: https://example.invalid/incident-report
           INPUT_MAX_BYTES: '8000'
         run: node .github/actions/sticky-comment/main.mjs
+      - name: SARIF stays on the runner
+        run: node packages/cli/index.mjs publish-check --input fixtures/example-incident --format sarif --out incidentsutra.sarif && node scripts/check-sarif.mjs incidentsutra.sarif
+      - name: Action timeline stays offline
+        env:
+          INPUT_PATH: fixtures/example-incident
+          INPUT_COMMAND: triage
+          INPUT_ARTIFACT: 'false'
+        run: node scripts/action-timeline.mjs
+  reusable:
+    name: Reusable workflow
+    # zizmor: ignore[self-repository] local workflow_call, same commit
+    uses: ./.github/workflows/reusable-incidentsutra.yml
+    with:
+      path: fixtures/example-incident
+      command: triage
+    permissions:
+      contents: read
   package:
     name: Install the packed package
     runs-on: ubuntu-latest

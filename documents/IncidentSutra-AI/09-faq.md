@@ -54,6 +54,14 @@
 
 **Can a pull request show one comment?** Only if you set comment to true. The same comment is then edited, and the default writes the job summary only.
 
+**Can another workflow call it?** Yes. One reusable workflow runs the offline command, and a weekly issue is a separate example you turn on.
+
+**Can Code Scanning read the result?** Yes, if you pass --format sarif and upload that file. The scan itself stays on the runner.
+
+**Is there a GitHub Action?** Yes. It builds a timeline in the job, and artifact true is the only upload.
+
+**Can a commit hook run it?** Yes. The hook reads only the files in the commit, stays offline, and a normal run stays under 3 seconds.
+
 ## Security
 
 **Does a matched key mean I was breached?** Not yet. The tool can flag a token shape, and a person decides if it is a real leak.

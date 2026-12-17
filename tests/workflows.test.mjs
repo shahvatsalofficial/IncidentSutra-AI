@@ -13,6 +13,7 @@ for (const f of files) {
   test(`${f}: actions are pinned to a full commit or exact image version`, () => {
     for (const [, ref] of read(f).matchAll(/^\s*(?:- )?uses:\s*(\S+)/gm)) {
       if (ref.startsWith('docker://')) assert.match(ref, /(:\d+\.\d+\.\d+|@sha256:[0-9a-f]{64})$/, ref);
+      else if (ref.startsWith('./.github/workflows/')) assert.match(ref, /^\.\/\.github\/workflows\/[A-Za-z0-9._-]+\.yml$/, ref);
       else assert.match(ref, /@[0-9a-f]{40}$/, ref);
     }
   });

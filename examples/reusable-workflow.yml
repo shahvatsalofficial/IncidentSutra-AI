@@ -1,0 +1,8 @@
+# Five-line caller. Copy the job into your workflow. It stays offline.
+jobs:
+  scan:
+    uses: shahvatsalofficial/IncidentSutra-AI/.github/workflows/reusable-incidentsutra.yml@v0.6.7
+    with:
+      command: triage
+    permissions:
+      contents: read

@@ -115,6 +115,16 @@ curl -H "Authorization: Bearer $INCIDENTSUTRA_TOKEN" http://127.0.0.1:<port>/v1/
 
 Loopback only, GET only. Do not expose it. `--token-file` reads the token from a file (mode `0600` on POSIX). `--print-token` prints a random token once on stderr. `/v1/events?offset=0&limit=50` pages the events. `/openapi.json` is the contract. The access log records method, path, and status, not the body.
 
+## 11. GitHub and a commit hook
+
+These stay on your files. None of them opens a network call unless you copy an example and turn it on.
+
+- Another workflow can call `.github/workflows/reusable-incidentsutra.yml`. It runs `triage` or `analyze` and returns the first line.
+- `publish-check --format sarif` writes a SARIF 2.1.0 file. The secret value is not in that file. Upload it to Code Scanning only if you want that.
+- `uses: shahvatsalofficial/IncidentSutra-AI@v1` builds a timeline in the job. The report upload stays off unless `artifact` is `true`.
+- A pre-commit hook checks the named files and stays under 3 seconds on a normal commit. Snippets are in `docs/hooks.md`.
+- A weekly tracking-issue example lives in `examples/`. This repository does not run that cron.
+
 ## Troubleshooting
 
 | Symptom | Cause and fix |

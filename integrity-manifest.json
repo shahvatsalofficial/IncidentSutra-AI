@@ -1,6 +1,6 @@
 {
   "schema": "incidentsutra.integrity.v1",
-  "version": "0.6.6",
+  "version": "0.6.7",
   "files": {
     "agents/incidentsutra-alert-triage.md": "53e2b3f751e286082df7be2910e49b2e8b3bacf59af7fc0e83cb06149a3ba0e5",
     "agents/incidentsutra-blast-radius.md": "ca1d8f331def079b5220464f7e4490320fc2c39ffdc08b933739f30b38b76e43",
@@ -23,7 +23,7 @@
     "agents/incidentsutra-timeline-builder.md": "9af89606d32d36a6e76beaab62cc260ba6abf0370b3cecb4b0f8cf14c40c1f1b",
     "agents/incidentsutra-trace-correlator.md": "2b0f37009176e8093f805d4b5b09367f1a28c3fea935bb346a5d020404b322aa",
     "agents/manifest.json": "0f05f2fc9f1aadec1d638036f9c11720efae3703e6025c83346fbc01a4403e0d",
-    "packages/cli/index.mjs": "02630f2403c02fa70a38bc7d52cb7499973feeb63589d49b30c96ff53563ec90",
+    "packages/cli/index.mjs": "dd273176472cb76f96dd42e7d969eaa7aa3c3e5f43871d5cc4691537c42cfc03",
     "packages/cli/offline.mjs": "5aaa4d540cca06e2dd283616831970ef595b0822a0e90c611598c086c16fbed6",
     "packages/connectors/client.mjs": "02e5e1fb1ef51a55586fec59af2312a4ec2dcb6aea1d199c5ab16984a0250685",
     "packages/connectors/queries.mjs": "c1a440877b4807f71dee7f298f0e657c40fd208b5ff7948d8b5a3732f640c10a",
@@ -38,6 +38,7 @@
     "packages/core/release040.mjs": "7002a7525c46d9ed051495804bea485b30b361c278160bea6211e2116b407a44",
     "packages/core/rules/CHANGELOG.md": "5e3a812b11838f36419531065f50215eea6954b58321a61a7b45903749776264",
     "packages/core/rules/secrets.json": "dddb818197b4f9995fa5f0e02ede15b965b981f1a4120a748da1f7b38f927d52",
+    "packages/core/sarif.mjs": "1fd3d2165006778a97b9ae99cbec96e524208aa6f1feebe5839deb515c49097f",
     "packages/core/schema.mjs": "e1c92275d220279b2b7e671725d51a82f29c24c0fb2c8afe5da729634f286f55",
     "packages/core/signature.mjs": "a74d71e22fa4715d270bdc181e2093da249053e32713488202c9a7e8720b7096",
     "packages/core/supply.mjs": "a70b8e6433c810e6775e0cd21f7aa78b131158012de084560fc08c4678c5c6a1",
