@@ -2,7 +2,7 @@
 // Copyright 2026 Vatsal Shah
 // Builds three Node launcher archives and SHA256SUMS. These are not native executables.
 import {createHash} from 'node:crypto';
-import {mkdirSync, readdirSync, readFileSync, statSync, writeFileSync} from 'node:fs';
+import {mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {zipStore} from './zip-store.mjs';
@@ -15,12 +15,13 @@ const arg = (flag, fallback) => {
 
 function walk(dir, base) {
   const out = [];
-  for (const name of readdirSync(dir).sort()) {
-    if (name === 'node_modules') continue;
-    const abs = path.join(dir, name);
-    const rel = path.posix.join(base, name);
-    if (statSync(abs).isDirectory()) out.push(...walk(abs, rel));
-    else out.push({name: rel, data: readFileSync(abs)});
+  const entries = readdirSync(dir, {withFileTypes: true}).sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+  for (const entry of entries) {
+    if (entry.name === 'node_modules') continue;
+    const abs = path.join(dir, entry.name);
+    const rel = path.posix.join(base, entry.name);
+    if (entry.isDirectory()) out.push(...walk(abs, rel));
+    else if (entry.isFile()) out.push({name: rel, data: readFileSync(abs)});
   }
   return out;
 }
