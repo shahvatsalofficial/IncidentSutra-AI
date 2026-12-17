@@ -1,0 +1,26 @@
+# Copy into .github/workflows only if you want one weekly issue. This file does not run here.
+name: Weekly IncidentSutra note
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  note:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - name: Update one tracking issue
+        env:
+          OPEN_ISSUE: 'true'
+        run: node scripts/weekly-issue.mjs

@@ -18,7 +18,9 @@ Show the committed triage sample. No external player. The sample says no cause i
 
 ## Shipped and not shipped
 
-Shipped: offline analyze and triage, HTML report, best-effort masking, self-audit, dry-run connect URLs, Intel packs you build locally.
+Shipped: offline analyze and triage, HTML report, best-effort masking, self-audit, dry-run connect URLs, Intel packs you build locally, a reusable workflow, SARIF from publish-check, a repository Action, and a commit hook.
+
+The public shahvatsal.com page is not live. This brief is the page text. The site was not changed.
 
 Not shipped: a five-person study (sample size 0), reviewed translations, an official hosted Intel pack, Datadog, Jaeger, and the vendor POST APIs for CloudWatch, Elasticsearch, OpenSearch, and Grafana.
 

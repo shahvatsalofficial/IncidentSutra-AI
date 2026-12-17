@@ -1,0 +1,45 @@
+name: IncidentSutra reusable
+on:
+  workflow_call:
+    inputs:
+      path:
+        description: Folder of exported files
+        required: false
+        type: string
+        default: fixtures/example-incident
+      command:
+        description: triage or analyze
+        required: false
+        type: string
+        default: triage
+    outputs:
+      summary:
+        description: First line of the command output
+        value: ${{ jobs.scan.outputs.summary }}
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      summary: ${{ steps.run.outputs.summary }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - id: run
+        shell: bash
+        env:
+          IS_COMMAND: ${{ inputs.command }}
+          IS_PATH: ${{ inputs.path }}
+        run: |
+          case "$IS_COMMAND" in
+            triage|analyze) ;;
+            *) echo "command must be triage or analyze" >&2; exit 1 ;;
+          esac
+          line=$(node packages/cli/index.mjs "$IS_COMMAND" --input "$IS_PATH" --no-color | head -n 1 | tr -d '\r' | cut -c1-200)
+          echo "summary=$line" >> "$GITHUB_OUTPUT"

@@ -4,9 +4,9 @@ Command: `node --test`
 
 | Total | Pass | Fail | Skipped | Exit code |
 | --- | --- | --- | --- | --- |
-| 379 | 379 | 0 | 0 | 0 |
+| 388 | 388 | 0 | 0 | 0 |
 
-Environment: Node v24.15.0, win32/x64, commit `9cf16fb`.
+Environment: Node v24.15.0, win32/x64, commit `4c790e9`.
 
 Skips: Two symlink tests return early when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.
 
@@ -106,7 +106,7 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 - PASS — display clock keeps the UTC string
 - PASS — default HTML stays script-free and English
 - PASS — optional flags add a banner, a second clock, and a hashed filter
-- PASS — faq source has 41 questions and the brand tokens file exists
+- PASS — faq source has 45 questions and the brand tokens file exists
 - PASS — normalizes +05:30 to UTC
 - PASS — normalizes negative offsets
 - PASS — midnight rollover across the date line
@@ -361,6 +361,12 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 - PASS — output refuses a non-empty directory unless --force, and POSIX modes are private
 - PASS — assume-offset is recorded under unknowns
 - PASS — truncated input is an evidence gap and the process can still finish
+- PASS — SARIF rejects a bad document and fills missing fields
+- PASS — SARIF 2.1.0 fingerprints stay stable and omit the secret
+- PASS — publish-check --format sarif hides the key
+- PASS — the commit hook stays under 3 seconds and prints no key
+- PASS — the weekly issue script makes no network call unless opted in
+- PASS — action, reusable workflow, and examples stay opt-in
 - PASS — security and quality workflows exist
 - PASS — ci.yml: actions are pinned to a full commit or exact image version
 - PASS — ci.yml: declares permissions, avoids risky triggers and does not keep git credentials
@@ -380,6 +386,9 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 - PASS — release.yml: actions are pinned to a full commit or exact image version
 - PASS — release.yml: declares permissions, avoids risky triggers and does not keep git credentials
 - PASS — release.yml: every job has a time limit
+- PASS — reusable-incidentsutra.yml: actions are pinned to a full commit or exact image version
+- PASS — reusable-incidentsutra.yml: declares permissions, avoids risky triggers and does not keep git credentials
+- PASS — reusable-incidentsutra.yml: every job has a time limit
 - PASS — scorecard.yml: actions are pinned to a full commit or exact image version
 - PASS — scorecard.yml: declares permissions, avoids risky triggers and does not keep git credentials
 - PASS — scorecard.yml: every job has a time limit

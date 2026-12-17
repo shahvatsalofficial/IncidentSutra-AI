@@ -4,6 +4,7 @@ Shared working memory for all tools. Keep it short and current. Newest entry fir
 
 ## Current state
 
+- Prepared, not published: `0.6.7`. Reusable workflow, SARIF 2.1.0 from `publish-check`, composite action, and a commit hook. Tests 388/388. ClickUp `14yh2xk2194`, `14yh2xk219c`, `14yh2xk219b`, and `14yh2xk219d` stay `contribution proposed` until this release is on main and npm. The weekly issue and the SARIF upload are examples. This repository does not run that cron. The shahvatsal.com page is not live. OpenSSF Gold is not claimed.
 - Published: `incidentsutra@0.6.6` (tag `v0.6.6`, commit `5362c44`, pull request 35, release run `49890712817`, provenance logIndex `4441433028`). Previous: `0.6.5` (tag `v0.6.5`, commit `601515c`, pull request 33, run `49881468916`, logIndex `4440786478`). Before that: `0.6.4` (`384da1b`, pull request 29, run `49728216518`, logIndex `4431694123`).
 - Website: https://shahvatsalofficial.github.io/IncidentSutra-AI/ deployed from `main` by `pages.yml`.
 - ClickUp epic `14yh2xk1v38` is `merged`, including `14yh2xk1v4w` and `14yh2xk1v51`. The owner set that status. The five-person test was not run. Study sample size is 0. `14yh2xk1v43` records github.com/vatsalshah-ai (2026-12-11) for synthetic labels only.
@@ -29,6 +30,7 @@ Shared working memory for all tools. Keep it short and current. Newest entry fir
 
 ## Log
 
+- 2026-12-17: `0.6.7` prepared. Reusable workflow, SARIF, composite action, commit hook. Tests 388/388. ClickUp `14yh2xk2194`, `14yh2xk219c`, `14yh2xk219b`, and `14yh2xk219d` stay `contribution proposed` until publish. Weekly issue and SARIF upload stay examples. shahvatsal.com page is not live. OpenSSF Gold is not claimed. Cursor.
 - 2026-12-17: `0.6.6` published. Tag `v0.6.6`, main `5362c44`, pull request 35, release run `49890712817`, provenance logIndex `4441433028`. Sticky pull request comment. Default makes no network call. Tests 379/379. ClickUp `14yh2xk218w` merged. OpenSSF Gold is not claimed. Cursor.
 - 2026-12-17: `0.6.6` prepared. Sticky pull request comment. Default writes the job summary and makes no network call. Tests 379/379. ClickUp `14yh2xk218w` stays `contribution proposed` until this release is on main. OpenSSF Gold is not claimed. Cursor.
 - 2026-12-17: `0.6.5` published. Tag `v0.6.5`, main `601515c`, pull request 33, release run `49881468916`, provenance logIndex `4440786478`. Tests 370/370. Scorecard stays 7.8. ClickUp `14yh2xk1v3z` and `14yh2xk1v3a` are merged by owner order. OpenSSF Gold is not claimed. Cursor.

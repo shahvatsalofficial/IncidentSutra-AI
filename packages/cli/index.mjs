@@ -20,6 +20,7 @@ import {ingestSource, mergeRecords} from '../intel/sources.mjs';
 import {runIntel} from '../intel/analysis.mjs';
 import {detectStack, matchAdvisories, checkEol} from '../intel/stack.mjs';
 import {scanPath, scanGitLog, publishCheck, runbooksFor, rawSecrets, PROVIDERS} from '../intel/secrets.mjs';
+import {findingsToSarif} from '../core/sarif.mjs';
 import {brief, watchDigest, digestMarkdown, ask, serveStdio} from '../intel/assistant.mjs';
 import {updateIntel, leakWatch} from '../intel/network.mjs';
 import {message} from '../i18n/messages.mjs';
@@ -68,7 +69,7 @@ Usage:
   incidentsutra intel update --allow-network --url <https-url> --key <public.pem> [--store <dir>]
   incidentsutra stack --input <file-or-folder> [--intel <pack>]
   incidentsutra secrets scan --input <path> [--git-log <file>] | watch --input <path> --allow-network --endpoint <https-url>
-  incidentsutra publish-check --input <path> [--git-log <file>]      exits 2 when a key is found
+  incidentsutra publish-check --input <path> [--git-log <file>] [--format json|sarif]      exits 2 when a key is found
   incidentsutra brief --report <report.json> [--intel <pack>] [--previous <pack>]
   incidentsutra watch --old <pack> --new <pack> [--report <report.json>] [--out <directory>]
   incidentsutra ask "<question>" --intel <pack> [--report <report.json>]
@@ -541,7 +542,14 @@ export async function main() {
   }
   if (command === 'publish-check') {
     const r = await secretsInput(), res = publishCheck(r.findings);
-    console.log(JSON.stringify({ok: res.ok, found: res.found, examplesIgnored: res.examplesIgnored, filesScanned: r.files, findings: res.findings, runbooks: res.runbooks}, null, 2));
+    const format = value('--format', 'json');
+    if (format === 'sarif') {
+      const text = JSON.stringify(findingsToSarif(res.findings, {version: TOOL.version}), null, 2);
+      const out = value('--out');
+      if (out) await fs.writeFile(path.resolve(out), text);
+      console.log(text);
+    } else if (format !== 'json') throw new Error('--format must be json or sarif');
+    else console.log(JSON.stringify({ok: res.ok, found: res.found, examplesIgnored: res.examplesIgnored, filesScanned: r.files, findings: res.findings, runbooks: res.runbooks}, null, 2));
     if (!res.ok) process.exitCode = 2;
     return;
   }

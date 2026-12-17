@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.7 — 2026-12-17
+
+- A reusable workflow runs triage or analyze offline. A weekly tracking-issue example stays in `examples/` and does not run in this repository. OpenSSF Gold is not claimed.
+- `publish-check --format sarif` writes SARIF 2.1.0 with stable fingerprints. The secret value is not in the file. Uploading to Code Scanning is a separate example.
+- The repository is a composite action (`uses: shahvatsalofficial/IncidentSutra-AI@v1`). The report upload is off unless `artifact` is true. The shahvatsal.com page is not live.
+- A pre-commit hook, plus lefthook and husky snippets, checks staged files offline. A normal run stays under 3 seconds.
+
 ## 0.6.6 — 2026-12-17
 
 - A sticky pull request comment writes one plain-language summary and edits that same comment on the next run. The default writes the job summary only and makes no network call. Set `comment` to true to post. A fork or a read-only token falls back to the job summary. Set `enabled` to false to skip the step. The text is size-capped and common secrets are masked. Masking is best effort. OpenSSF Gold is not claimed.

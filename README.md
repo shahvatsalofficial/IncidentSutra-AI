@@ -87,7 +87,7 @@ Everything below is reproducible with one command. Numbers come from real runs, 
 
 | Evidence | Result | Reproduce |
 |---|---|---|
-| Automated tests (`node:test`) | 379 pass, 0 fail on Node 24 / Windows ([test-results](documents/IncidentSutra-AI/test-results.md)) | `npm test` |
+| Automated tests (`node:test`) | 388 pass, 0 fail on Node 24 / Windows ([test-results](documents/IncidentSutra-AI/test-results.md)) | `npm test` |
 | Automated self-audit | 20 checks, see [audit report](documents/IncidentSutra-AI/evidence/audit/audit-report.html) | `npx incidentsutra audit --out audit` |
 | Synthetic benchmark | 26 incident case families, see [07-independent-audit](documents/IncidentSutra-AI/07-independent-audit.md) | `npx incidentsutra benchmark` |
 | Real-incident replay | Cause in the hypothesis list for 21 of 30 synthetic cases. False-confidence rate 0. Unknown-honesty rate 1. Reviewer [vatsalshah-ai](https://github.com/vatsalshah-ai) signed the labels on 2026-12-11. Not a usability study and not a certification. Table: [18-real-incidents](documents/IncidentSutra-AI/18-real-incidents.md) | `npx incidentsutra benchmark --corpus real` |
@@ -277,6 +277,24 @@ Working and tested: ingestion, UTC timeline, rule-based hypotheses with stable r
 Opt-in and tested against a mock, not against a production endpoint: Prometheus, Loki, and Sentry queries via `connect`. Dry-run is the default.
 Not implemented: OTel Collector connectors; LLM inference; calibrated confidence; a multi-tenant server; Sigstore keyless signing; verified native activation in every IDE; a usability study (the protocol is published, n=0). CloudWatch, Elasticsearch, OpenSearch, and Grafana have simplified GET query URLs only, not the vendor POST APIs. Optional Ed25519 detached signatures are implemented (`sign`, `verify --require-signature`). A matching digest without that signature is `intact-but-unsigned`. See [ROADMAP.md](ROADMAP.md) and [`docs/STATUS.md`](docs/STATUS.md). This is not a production incident controller and not an automatic root-cause engine.
 
+## Call it from a workflow
+
+One reusable workflow runs triage on files you already exported. It does not open an issue.
+
+```yaml
+jobs:
+  scan:
+    uses: shahvatsalofficial/IncidentSutra-AI/.github/workflows/reusable-incidentsutra.yml@v0.6.7
+    with:
+      command: triage
+```
+
+`publish-check --format sarif` writes a SARIF 2.1.0 file on the runner. Upload it only if you want Code Scanning. See [`examples/sarif-upload.yml`](examples/sarif-upload.yml).
+
+`uses: shahvatsalofficial/IncidentSutra-AI@v1` builds a timeline in the job. The report upload stays off unless `artifact` is `true`. See [`examples/action-timeline.yml`](examples/action-timeline.yml).
+
+A commit hook checks the staged files and does not use the network. Snippets are in [`docs/hooks.md`](docs/hooks.md). A weekly issue example is in [`examples/weekly-tracking-issue.yml`](examples/weekly-tracking-issue.yml). Copy it into `.github/workflows` only if you want that issue. This repository does not run that cron.
+
 ## Pull request comment
 
 The default writes a short summary in the job log. It does not call GitHub.
@@ -304,7 +322,7 @@ The logo is in `assets/` and the kit is in [`docs/brand`](docs/brand). Leave cle
 
 ## FAQ
 
-The first ten questions match [`docs/faq.json`](docs/faq.json). The full set of 41 is on the [FAQ page](documents/IncidentSutra-AI/09-faq.md). A non-engineer has not reviewed them.
+The first ten questions match [`docs/faq.json`](docs/faq.json). The full set of 45 is on the [FAQ page](documents/IncidentSutra-AI/09-faq.md). A non-engineer has not reviewed them.
 
 **What is IncidentSutra AI?** An offline tool that reads exported incident files. It writes a timeline, open causes, and a draft write-up.
 **Who is it for?** On-call engineers, security responders, and people who use an AI coding tool. A manager can read the same report.

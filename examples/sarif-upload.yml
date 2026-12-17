@@ -1,0 +1,25 @@
+# Copy into a workflow if you want Code Scanning. Generation stays on the runner.
+name: IncidentSutra SARIF
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  sarif:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - name: Write SARIF
+        run: node packages/cli/index.mjs publish-check --input . --format sarif --out incidentsutra.sarif
+      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: incidentsutra.sarif
