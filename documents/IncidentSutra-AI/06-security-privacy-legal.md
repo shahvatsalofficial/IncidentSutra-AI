@@ -24,7 +24,11 @@ Full list of threats and residual risks: `docs/THREAT_MODEL.md`.
 
 ## 2. Privacy
 
-- **Data flow**: input files are read locally; outputs are written only to the directory you choose. No telemetry, analytics or remote calls.
+- **Data flow**: input files are read locally; outputs are written only to the directory you choose. The CLI has no telemetry, analytics or remote calls on the default path.
+- **Docs site analytics:** the GitHub Pages site may load Google Tag Manager (`GTM-5Q3XHSL2`) and Google Analytics 4 (`G-VZMW397WRF`, stream IncidentSutra AI, stream ID `16573833540`) only after Accept on the cookie banner. Decline keeps both off. Footer **Cookie settings** changes the choice. Ads and ad personalization stay denied. Prefer a single GA4 tag path in the GTM container for `G-VZMW397WRF` so page views do not double-count. The offline CLI does not include these tags.
+
+<a id="docs-site-analytics"></a>
+
 - **Redaction (best effort)** masks: private keys, JWTs, URL userinfo (the host stays readable when a password contains `@`), connection-string `Password=`, quoted and JSON values, bearer tokens, the provider patterns in `packages/core/rules/secrets.json`, a high-entropy token next to a secret keyword, emails, IPv4, IPv6, MAC addresses, issuer-valid Luhn card numbers, US SSNs, US-style and `+` phone numbers. Hidden characters are replaced with `<U+XXXX>` or `<ESC>`.
 - **Not masked**: personal names, street addresses, secrets without a recognisable prefix, keyword, or high entropy, non-US phone and national IDs, secrets split across fields, provider tokens that are not in the rules file. These are listed in every audit report.
 - **Cards:** a long digit run is masked only when the issuer range matches (Visa, Mastercard, Amex, Discover, UnionPay, RuPay) and the Luhn check passes. A 13-digit order id such as `1731268320123` stays, and the spaces around it stay.

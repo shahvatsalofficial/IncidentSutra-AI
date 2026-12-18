@@ -24,6 +24,8 @@ Not listed: VS Code Marketplace, Open VSX, Homebrew, Scoop, and winget. The mani
 
 The public shahvatsal.com page is not live. This brief is the page text. The site was not changed.
 
+GitHub Pages may count visits with Google Tag Manager and Google Analytics 4 after cookie Accept. Decline keeps trackers off. The CLI still sends nothing.
+
 Not shipped: a five-person study (sample size 0), reviewed translations, an official hosted Intel pack, Datadog, Jaeger, and the vendor POST APIs for CloudWatch, Elasticsearch, OpenSearch, and Grafana.
 
 ## Links when the page exists

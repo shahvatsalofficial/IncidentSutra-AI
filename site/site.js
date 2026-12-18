@@ -144,3 +144,83 @@ document.addEventListener('keydown', (event) => {
     q?.focus();
   }
 });
+
+// Docs-site analytics only. The CLI still sends nothing.
+// GTM-5Q3XHSL2 and GA4 G-VZMW397WRF load after Accept. Decline keeps them off.
+const GTM_ID = 'GTM-5Q3XHSL2';
+const GA_ID = 'G-VZMW397WRF';
+const CONSENT_KEY = 'is-docs-analytics';
+let tagsLoaded = false;
+
+function loadAnalytics() {
+  if (tagsLoaded) return;
+  tagsLoaded = true;
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('consent', 'update', {
+    analytics_storage: 'granted',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied'
+  });
+  gtag('js', new Date());
+  gtag('config', GA_ID, { anonymize_ip: true });
+  const ga = document.createElement('script');
+  ga.async = true;
+  ga.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+  document.head.appendChild(ga);
+  (function (w, d, s, l, i) {
+    w[l] = w[l] || [];
+    w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    const f = d.getElementsByTagName(s)[0];
+    const j = d.createElement(s);
+    const dl = l !== 'dataLayer' ? `&l=${l}` : '';
+    j.async = true;
+    j.src = `https://www.googletagmanager.com/gtm.js?id=${i}${dl}`;
+    f.parentNode.insertBefore(j, f);
+  })(window, document, 'script', 'dataLayer', GTM_ID);
+}
+
+(function initConsent() {
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = window.gtag || gtag;
+  gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    wait_for_update: 500
+  });
+  const box = document.getElementById('consent');
+  const choice = store.get(CONSENT_KEY);
+  if (choice === 'accepted') {
+    loadAnalytics();
+    if (box) box.hidden = true;
+    return;
+  }
+  if (choice === 'rejected') {
+    if (box) box.hidden = true;
+    return;
+  }
+  if (box) box.hidden = false;
+})();
+
+document.getElementById('consent-accept')?.addEventListener('click', () => {
+  store.set(CONSENT_KEY, 'accepted');
+  loadAnalytics();
+  const box = document.getElementById('consent');
+  if (box) box.hidden = true;
+});
+document.getElementById('consent-decline')?.addEventListener('click', () => {
+  store.set(CONSENT_KEY, 'rejected');
+  const box = document.getElementById('consent');
+  if (box) box.hidden = true;
+});
+document.getElementById('consent-reopen')?.addEventListener('click', (event) => {
+  event.preventDefault();
+  try { localStorage.removeItem(CONSENT_KEY); } catch { /* private mode */ }
+  const box = document.getElementById('consent');
+  if (box) box.hidden = false;
+});
