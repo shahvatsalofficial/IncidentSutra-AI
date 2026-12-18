@@ -64,9 +64,14 @@ test('website is light by default with a dark toggle, search and mobile menu', (
   for (const f of ['index.html', '05-user-guide.html', '10-real-world-scenarios.html']) {
     const h = page(f);
     assert.match(h, /<html lang="en" data-theme="light">/);
-    assert.ok(h.includes('theme-btn') && h.includes('id="q"') && h.includes('name="viewport"'), f);
+    assert.ok(h.includes('theme-btn') && h.includes('id="q"') && h.includes('menu-btn') && h.includes('id="sidebar"') && h.includes('name="viewport"'), f);
     assert.ok(!h.includes('<!-- svg:') && !h.includes('<!-- scenario:'), `${f} has unexpanded directives`);
   }
+  assert.match(page('index.html'), /class="faq-list"/);
+  const faqPage = page('09-faq.html');
+  const opened = faqPage.match(/<details class="qa">/g) || [];
+  assert.equal(opened.length, 48);
+  assert.equal(faqPage.match(/<p><strong>/g), null);
 });
 test('docs site gates GTM and GA4 behind consent and never loads them in HTML', () => {
   const js = readFileSync('site/site.js', 'utf8');

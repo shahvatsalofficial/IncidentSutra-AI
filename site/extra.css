@@ -61,7 +61,9 @@ ol.flow>li.warn{border-color:color-mix(in srgb,var(--warn) 45%,var(--line));back
 .brand-name{font-size:1.05rem}
 .brand-mark{display:block;width:72px;height:72px;margin:0 0 1rem}
 .brand-wordmark{width:min(20rem,100%);height:auto;margin:0 0 1rem}
-.home-page .menu-btn{display:none!important}
+.home-page .sidebar{display:none}
+@media (min-width:861px){.home-page .menu-btn{display:none!important}}
+@media (max-width:860px){.home-page .menu-btn{display:inline-grid!important}.home-page .sidebar{display:block}}
 
 /* Consent: docs site only. CLI stays offline. Equal-weight Accept / Decline. */
 .consent{position:fixed;inset:auto 1rem 1rem 1rem;z-index:200;pointer-events:none}
@@ -78,6 +80,7 @@ ol.flow>li.warn{border-color:color-mix(in srgb,var(--warn) 45%,var(--line));back
 .consent-decline{background:transparent;border:1px solid var(--line2);color:var(--fg)}
 .consent-decline:hover{background:var(--soft)}
 .consent-accept:focus-visible,.consent-decline:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-@media (max-width:720px){.consent{inset:auto .65rem .65rem .65rem}.consent-card{flex-direction:column;align-items:stretch}.consent-actions{width:100%}.consent-accept,.consent-decline{flex:1}}
+@media (max-width:860px){body:has(.install-bar) .consent{bottom:calc(4.5rem + env(safe-area-inset-bottom, 0px))}}
+@media (max-width:720px){.consent{inset:auto .65rem .65rem .65rem}.consent-card{flex-direction:column;align-items:stretch}.consent-actions{width:100%}.consent-accept,.consent-decline{flex:1;min-height:2.75rem}body:has(.install-bar) .consent{bottom:calc(4.5rem + env(safe-area-inset-bottom, 0px))}}
 @media print{.consent{display:none!important}}
 @media (prefers-reduced-motion:reduce){.consent-card{backdrop-filter:none}}
