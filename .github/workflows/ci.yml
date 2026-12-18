@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
@@ -20,7 +21,11 @@ jobs:
           - { os: windows-latest, node: '20' }
           - { os: windows-latest, node: '22' }
           - { os: windows-latest, node: '24' }
-          - { os: macos-latest, node: '24' }
+          # manual: hosted macOS is often cancelled after 15 minutes with zero steps.
+          # That conclusion shows as a failed check even though no test ran.
+          # The job runs only when someone starts this workflow by hand.
+          - { os: macos-latest, node: '24', manual: true }
+    if: ${{ matrix.manual != true || github.event_name == 'workflow_dispatch' }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:

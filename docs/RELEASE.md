@@ -70,7 +70,7 @@ gh run list --limit 8
 
 Scorecard runs on `main` (`.github/workflows/scorecard.yml`). Read the score from that job's log. Do not invent a number. OpenSSF Gold is not claimed. Run `49853021223` on `a632ce3` printed 7.8. Maintained, Code-Review, CII-Best-Practices, and Contributors were still 0. The owner set ClickUp `14yh2xk1v3z` and `14yh2xk1v3a` to merged on 2026-12-17 while that printed score was 7.8, below 8. Do not write a higher score.
 
-CI covers Ubuntu and Windows (Node 20, 22, 24) and macOS (Node 24). macOS is not a required check, because GitHub sometimes gives it no runner: a job with zero steps and status `cancelled` can be re-run with `gh run rerun <run-id> --failed`. Do not release over a real test failure. If you release while macOS has not run, say so in the release report.
+CI covers Ubuntu and Windows on Node 20, 22, and 24. Those are the required checks. macOS Node 24 is not in that set. A hosted macOS job that waits about 15 minutes with no runner is cancelled with zero steps, and that cancelled job shows as a failed check. The macOS row stays in `.github/workflows/ci.yml` and runs only from the Actions tab, via Run workflow. Do not release over a real test failure on Ubuntu or Windows.
 
 ## 5. Tag (this publishes)
 

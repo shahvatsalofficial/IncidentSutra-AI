@@ -15,7 +15,7 @@ Inventory existing local tools and active Claude Code skills/plugins/MCP servers
 | Tests | Node `node:test` | Unit and security smoke tests | Implemented |
 | Local read API | Node `http` | Localhost bearer-token report endpoints | Implemented (not Internet-ready) |
 | Portable Agent Skills | `skills/*/SKILL.md` | Host-neutral role instructions | Implemented as files; native IDE activation untested |
-| CI | GitHub Actions matrix | Windows/macOS/Linux with Node 20/22 | Configured; remote run unverified |
+| CI | GitHub Actions matrix | Ubuntu and Windows, Node 20, 22, and 24. macOS Node 24 is manual (`workflow_dispatch`) | Automatic jobs run on pull requests. macOS does not, because a queued runner cancel was showing as a failed check |
 
 ## Tier 1 — High-value optional read-only observability integrations
 
