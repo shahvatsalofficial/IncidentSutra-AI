@@ -70,7 +70,7 @@ test('faq source has 48 questions and the brand tokens file exists', () => {
   assert.ok(tokens.themes.includes('mix'));
   assert.match(readFileSync('docs/brand/brand-tokens.css', 'utf8'), /#0A5A88/);
   const brief = readFileSync('docs/website-brief.md', 'utf8');
-  assert.match(brief, /https:\/\/shahvatsal\.com\/open-source\/incidentsutra/);
+  assert.ok(brief.includes('https://shahvatsal.com/open-source/incidentsutra'));
   assert.match(brief, /page is live/);
   assert.doesNotMatch(brief, /Do not link/);
 });
