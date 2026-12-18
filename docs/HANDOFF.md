@@ -4,12 +4,13 @@ Shared working memory for all tools. Keep it short and current. Newest entry fir
 
 ## Current state
 
-- Published: `incidentsutra@0.6.8` (tag `v0.6.8`, commit `8ac54f0`, pull request 40, release run `50077222214`, provenance logIndex `4449797555`). npm `dist-tags.latest` is `0.6.8`. Tests 395/395. Coverage local lines 97.52 / branches 85.74. ClickUp `14yh2xk219e`, `14yh2xk219f`, and `14yh2xk219y` are `merged`. Archives attached to the GitHub release. Action tag `v1` stays on `0.6.7`. Marketplace, Open VSX, Homebrew, Scoop, and winget were not submitted. Scorecard run `49980337264` on `c78d888` printed 7.8. The shahvatsal.com page is not live. OpenSSF Gold is not claimed.
-- Published: `incidentsutra@0.6.7` (tag `v0.6.7`, commit `c78d888`, pull request 37, release run `49981004119`, provenance logIndex `4445494587`). Action tag `v1` points at the same commit. Tests 388/388. ClickUp `14yh2xk2194`, `14yh2xk219c`, `14yh2xk219b`, and `14yh2xk219d` are `merged`. The weekly issue and the SARIF upload are examples. Marketplace listing was not submitted. Scorecard run `49980337264` on `c78d888` printed 7.8. The shahvatsal.com page is not live. OpenSSF Gold is not claimed.
+- Product page: https://shahvatsal.com/open-source/incidentsutra returned HTTP 200 on 2026-12-19. The README and the docs footer link it. OpenSSF Gold is not claimed.
+- Published: `incidentsutra@0.6.8` (tag `v0.6.8`, commit `8ac54f0`, pull request 40, release run `50077222214`, provenance logIndex `4449797555`). npm `dist-tags.latest` is `0.6.8`. Tests 395/395. Coverage local lines 97.52 / branches 85.74. ClickUp `14yh2xk219e`, `14yh2xk219f`, and `14yh2xk219y` are `merged`. Archives attached to the GitHub release. Action tag `v1` stays on `0.6.7`. Marketplace, Open VSX, Homebrew, Scoop, and winget were not submitted. Scorecard run `49980337264` on `c78d888` printed 7.8. OpenSSF Gold is not claimed.
+- Published: `incidentsutra@0.6.7` (tag `v0.6.7`, commit `c78d888`, pull request 37, release run `49981004119`, provenance logIndex `4445494587`). Action tag `v1` points at the same commit. Tests 388/388. ClickUp `14yh2xk2194`, `14yh2xk219c`, `14yh2xk219b`, and `14yh2xk219d` are `merged`. The weekly issue and the SARIF upload are examples. Marketplace listing was not submitted. Scorecard run `49980337264` on `c78d888` printed 7.8. OpenSSF Gold is not claimed.
 - Published: `incidentsutra@0.6.6` (tag `v0.6.6`, commit `5362c44`, pull request 35, release run `49890712817`, provenance logIndex `4441433028`). Previous: `0.6.5` (tag `v0.6.5`, commit `601515c`, pull request 33, run `49881468916`, logIndex `4440786478`). Before that: `0.6.4` (`384da1b`, pull request 29, run `49728216518`, logIndex `4431694123`).
 - Website: https://shahvatsalofficial.github.io/IncidentSutra-AI/ deployed from `main` by `pages.yml`.
 - ClickUp epic `14yh2xk1v38` is `merged`, including `14yh2xk1v4w` and `14yh2xk1v51`. The owner set that status. The five-person test was not run. Study sample size is 0. `14yh2xk1v43` records github.com/vatsalshah-ai (2026-12-11) for synthetic labels only.
-- Look epic `14yh2xk1v39` and its 11 children are merged. Draft translations need review. The shahvatsal.com page is not live.
+- Look epic `14yh2xk1v39` and its 11 children are merged. Draft translations need review. The product page is live.
 - Quality epic `14yh2xk1v3a` is on `main`. All eight children are `merged`, including `14yh2xk1v3z`. The owner set the parent and `14yh2xk1v3z` to merged on 2026-12-17. Scorecard run `49853021223` on `a632ce3` printed 7.8. That is below 8. OpenSSF Gold is not claimed.
 
 ## Open
@@ -31,6 +32,7 @@ Shared working memory for all tools. Keep it short and current. Newest entry fir
 
 ## Log
 
+- 2026-12-19: Product page https://shahvatsal.com/open-source/incidentsutra returned HTTP 200. README and docs footer link it. No npm bump. OpenSSF Gold is not claimed. Cursor.
 - 2026-12-19: CodeQL Action pin moved from 4.39.6 to 4.39.7 for GHSA-r4rr-x8p7-qv2x. No npm bump. OpenSSF Gold is not claimed. Cursor.
 - 2026-12-19: Docs site layout. FAQ questions open as one list. Home hero eases in once. Small screens use a 44px tap size, a home menu, and the cookie bar sits above the install bar. No npm bump. Cursor.
 - 2026-12-18: Docs site cookie consent. Accept loads GTM-5Q3XHSL2 and GA4 G-VZMW397WRF. Decline keeps both off. CLI stays offline. No npm bump. Cursor.

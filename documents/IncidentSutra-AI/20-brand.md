@@ -33,4 +33,4 @@ Auto follows the device. Light uses Paper and Ink. Dark uses Deep and Fog. Mix u
 
 ## Website page
 
-The shahvatsal.com product page is not live. The copy brief is `docs/website-brief.md` in the repo. This site does not link a missing page.
+The product page is live: [shahvatsal.com/open-source/incidentsutra](https://shahvatsal.com/open-source/incidentsutra). A request returned HTTP 200 on 2026-12-19. The copy brief is `docs/website-brief.md`.

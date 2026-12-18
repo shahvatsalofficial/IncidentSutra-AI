@@ -30,6 +30,5 @@ These need a person. Code in this release does not close them.
 - Read one draft catalog (Hindi, Spanish, Portuguese, Japanese or German) and say what is wrong.
 - Read the FAQ and note any sentence a non-engineer cannot follow. That review has not been run.
 - Upload the GitHub social preview in the repository settings from `docs/brand/png/github-social-preview-1280x640.png`. The file is in the repo. The setting is not.
-- Publish the shahvatsal.com page from `docs/website-brief.md`. The page is not live. This site does not link it.
 - Schedule an independent review of `packages/connectors`. None is recorded. No budget is assigned.
 - Answer the OpenSSF Best Practices badge questions yourself. OpenSSF Gold is not claimed, and this repository does not display that badge.
