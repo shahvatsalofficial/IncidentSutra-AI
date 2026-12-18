@@ -21,11 +21,6 @@ jobs:
           - { os: windows-latest, node: '20' }
           - { os: windows-latest, node: '22' }
           - { os: windows-latest, node: '24' }
-          # manual: hosted macOS is often cancelled after 15 minutes with zero steps.
-          # That conclusion shows as a failed check even though no test ran.
-          # The job runs only when someone starts this workflow by hand.
-          - { os: macos-latest, node: '24', manual: true }
-    if: ${{ matrix.manual != true || github.event_name == 'workflow_dispatch' }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
@@ -52,6 +47,32 @@ jobs:
         with:
           name: audit-${{ matrix.os }}
           path: artifacts/audit
+  # Hosted macOS is often cancelled after 15 minutes with zero steps. That
+  # conclusion shows as a failed check even though no test ran. This job is
+  # absent from pull requests and pushes. Start it from the Actions tab.
+  test-macos:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - run: npm test
+      - run: npm run doctor
+      - run: npm run demo
+      - run: node packages/cli/index.mjs audit --out artifacts/audit
+      - run: node packages/cli/index.mjs benchmark
+      - run: npm run check:skills
+      - run: npm run check:docs
+      - run: npm run check:faq
+      - run: npm run check:claims
+      - run: npm run check:integrity
+      - run: npm run check:schema
+      - run: npm pack --dry-run
   offline:
     name: Offline proof
     runs-on: ubuntu-latest
