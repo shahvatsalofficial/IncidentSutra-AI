@@ -33,7 +33,7 @@ The block below is the same two-event sample the tests lock. It is text in the r
   <img src="https://img.shields.io/badge/node-%3E%3D20-339933.svg" alt="Node >=20">
 </p>
 
-<p align="center"><strong>Website:</strong> <a href="https://shahvatsalofficial.github.io/IncidentSutra-AI/">shahvatsalofficial.github.io/IncidentSutra-AI</a> · Created and maintained by <strong>Vatsal Shah</strong> (<a href="https://github.com/shahvatsalofficial">@shahvatsalofficial</a>). No API key and no telemetry on the default path. `connect --execute` is opt-in. No runtime dependencies.</p>
+<p align="center"><strong>Website:</strong> <a href="https://shahvatsalofficial.github.io/IncidentSutra-AI/">shahvatsalofficial.github.io/IncidentSutra-AI</a> · <strong>Product page:</strong> <a href="https://shahvatsal.com/open-source/incidentsutra">shahvatsal.com/open-source/incidentsutra</a> · Created and maintained by <strong>Vatsal Shah</strong> (<a href="https://github.com/shahvatsalofficial">@shahvatsalofficial</a>). No API key and no telemetry on the default path. `connect --execute` is opt-in. No runtime dependencies.</p>
 
 ---
 

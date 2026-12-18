@@ -1,6 +1,6 @@
 # Website brief: shahvatsal.com/open-source/incidentsutra
 
-Content only. The page is not live. Do not link this path until the site returns it.
+The page is live at https://shahvatsal.com/open-source/incidentsutra. A request returned HTTP 200 on 2026-12-19. Docs may link it.
 
 ## Promise
 
@@ -22,7 +22,7 @@ Shipped: offline analyze and triage, HTML report, best-effort masking, self-audi
 
 Not listed: VS Code Marketplace, Open VSX, Homebrew, Scoop, and winget. The manifests exist in the repository.
 
-The public shahvatsal.com page is not live. This brief is the page text. The site was not changed.
+The public page is https://shahvatsal.com/open-source/incidentsutra. This brief is the copy prepared for that page. This check did not compare every sentence on the live page to this file.
 
 GitHub Pages may count visits with Google Tag Manager and Google Analytics 4 after cookie Accept. Decline keeps trackers off. The CLI still sends nothing.
 
