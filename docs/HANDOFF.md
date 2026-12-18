@@ -32,6 +32,7 @@ Shared working memory for all tools. Keep it short and current. Newest entry fir
 
 ## Log
 
+- 2026-12-19: Docs home uses an evidence rail, a brand-navy close, and a FAQ open motion. Tap targets on small screens are 48px. No npm bump. Cursor.
 - 2026-12-19: Product page https://shahvatsal.com/open-source/incidentsutra returned HTTP 200. README and docs footer link it. No npm bump. OpenSSF Gold is not claimed. Cursor.
 - 2026-12-19: CodeQL Action pin moved from 4.39.6 to 4.39.7 for GHSA-r4rr-x8p7-qv2x. No npm bump. OpenSSF Gold is not claimed. Cursor.
 - 2026-12-19: Docs site layout. FAQ questions open as one list. Home hero eases in once. Small screens use a 44px tap size, a home menu, and the cookie bar sits above the install bar. No npm bump. Cursor.

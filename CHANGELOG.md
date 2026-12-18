@@ -2,10 +2,11 @@
 
 ## Unreleased
 
+- Docs home drops the single colored headline word and the off-brand closing band. FAQ rows open on a teal rail. Small screens keep a 48px tap size. OpenSSF Gold is not claimed.
 - The shahvatsal.com product page is live at https://shahvatsal.com/open-source/incidentsutra. A request returned HTTP 200 on 2026-12-19. The README and the docs footer link it. OpenSSF Gold is not claimed.
 - CodeQL Action is `4.39.7` (`536ab0cf61cdc964bbc218ac93b5274e7c297b2c`). That release addresses GHSA-r4rr-x8p7-qv2x. OpenSSF Gold is not claimed.
 - GitHub Pages docs show a cookie consent banner. Accept loads Google Tag Manager (`GTM-5Q3XHSL2`) and Google Analytics 4 (`G-VZMW397WRF`). Decline keeps both off. Footer Cookie settings changes the choice. The CLI stays offline. OpenSSF Gold is not claimed.
-- Docs FAQ questions open as one list. The home hero eases in once. Small screens keep a 44px tap size, and the cookie bar sits above the install bar.
+- Docs FAQ questions open as one list. The cookie bar sits above the install bar.
 
 ## 0.6.8 — 2026-12-17
 
