@@ -31,6 +31,7 @@ Shared working memory for all tools. Keep it short and current. Newest entry fir
 
 ## Log
 
+- 2026-12-19: Docs site layout. FAQ questions open as one list. Home hero eases in once. Small screens use a 44px tap size, a home menu, and the cookie bar sits above the install bar. No npm bump. Cursor.
 - 2026-12-18: Docs site cookie consent. Accept loads GTM-5Q3XHSL2 and GA4 G-VZMW397WRF. Decline keeps both off. CLI stays offline. No npm bump. Cursor.
 - 2026-12-17: `0.6.8` published. Tag `v0.6.8`, main `8ac54f0`, pull request 40, release run `50077222214`, provenance logIndex `4449797555`. npm latest `0.6.8`. Tests 395/395. ClickUp `14yh2xk219e` (`1300210000090091`), `14yh2xk219f` (`1300210000090092`), and `14yh2xk219y` (`1300210000090093`) merged. Archives on the GitHub release. Action tag `v1` stays on `0.6.7`. Marketplace, Open VSX, Homebrew, Scoop, and winget not submitted. Pages run `50077092417`. Scorecard stays 7.8. shahvatsal.com page is not live. OpenSSF Gold is not claimed. Cursor.
 - 2026-12-17: `0.6.8` prepared. Offline `intel ask`, Node launcher archives, local VS Code report view. Tests 395/395. ClickUp `14yh2xk219e`, `14yh2xk219f`, and `14yh2xk219y` stay `contribution proposed` until publish. Listings and package catalogs were not submitted. shahvatsal.com page is not live. OpenSSF Gold is not claimed. Cursor.

@@ -3,6 +3,7 @@
 ## Unreleased
 
 - GitHub Pages docs show a cookie consent banner. Accept loads Google Tag Manager (`GTM-5Q3XHSL2`) and Google Analytics 4 (`G-VZMW397WRF`). Decline keeps both off. Footer Cookie settings changes the choice. The CLI stays offline. OpenSSF Gold is not claimed.
+- Docs FAQ questions open as one list. The home hero eases in once. Small screens keep a 44px tap size, and the cookie bar sits above the install bar.
 
 ## 0.6.8 — 2026-12-17
 
