@@ -68,6 +68,28 @@ test('website is light by default with a dark toggle, search and mobile menu', (
     assert.ok(!h.includes('<!-- svg:') && !h.includes('<!-- scenario:'), `${f} has unexpanded directives`);
   }
 });
+test('docs site gates GTM and GA4 behind consent and never loads them in HTML', () => {
+  const js = readFileSync('site/site.js', 'utf8');
+  const built = readFileSync('documents/IncidentSutra-AI/assets/site.js', 'utf8');
+  const home = page('index.html');
+  const privacy = page('06-security-privacy-legal.md');
+  assert.match(js, /GTM-5Q3XHSL2/);
+  assert.match(js, /G-VZMW397WRF/);
+  assert.match(js, /is-docs-analytics/);
+  assert.match(built, /GTM-5Q3XHSL2/);
+  assert.match(privacy, /GTM-5Q3XHSL2/);
+  assert.match(privacy, /G-VZMW397WRF/);
+  assert.match(privacy, /16573833540/);
+  assert.match(home, /id="consent"/);
+  assert.match(home, /id="consent-accept"/);
+  assert.match(home, /id="consent-decline"/);
+  assert.match(home, /id="consent-reopen"/);
+  assert.doesNotMatch(home, /src="https:\/\/www\.googletagmanager\.com/);
+  const banner = home.match(/<div id="consent"[\s\S]*?<\/div><\/div><\/div>/)?.[0] ?? '';
+  assert.match(banner, /Optional visit count/);
+  assert.doesNotMatch(banner, /GTM-5Q3XHSL2/);
+  assert.doesNotMatch(banner, /G-VZMW397WRF/);
+});
 test('diagram labels cannot break out of an HTML attribute', async () => {
   const {DIAGRAMS} = await import('../site/diagrams.mjs');
   for (const [name, draw] of Object.entries(DIAGRAMS)) assert.match(draw(), /aria-label="[^"]*"><defs>/, name);

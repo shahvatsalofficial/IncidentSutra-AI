@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- GitHub Pages docs show a cookie consent banner. Accept loads Google Tag Manager (`GTM-5Q3XHSL2`) and Google Analytics 4 (`G-VZMW397WRF`). Decline keeps both off. Footer Cookie settings changes the choice. The CLI stays offline. OpenSSF Gold is not claimed.
+
 ## 0.6.8 — 2026-12-17
 
 - `intel ask` answers a CVE or GHSA id from the signed snapshot already in the repository. It prints the snapshot age in days and does not use the network. A weekly workflow downloads public KEV, end-of-life, and OSV data, signs a snapshot, and uploads an artifact. That job does not commit the snapshot. OpenSSF Gold is not claimed.
