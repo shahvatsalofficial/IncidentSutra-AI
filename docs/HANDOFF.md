@@ -2,6 +2,8 @@
 
 Shared working memory for all tools. Keep it short and current. Newest entry first in the log. Dates are the commit author's local dates.
 
+Track work in JIRA project `OSC` on `https://vatsalshahofficial.atlassian.net` only. Do not use ClickUp. Old ClickUp IDs below are history.
+
 ## Current state
 
 - Product page: https://shahvatsal.com/open-source/incidentsutra returned HTTP 200 on 2026-12-19. The README and the docs footer link it. OpenSSF Gold is not claimed.

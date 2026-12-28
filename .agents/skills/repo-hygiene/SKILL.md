@@ -19,7 +19,7 @@ Do these in order:
 
 1. List files you created or generated in this session.
 2. Keep a file only if a later user of the product needs it: source, test, schema, fixture, the generator, or a document the generator does not rebuild.
-3. Delete the rest. That includes scratch scripts, logs, screenshots, API dumps, empty directories, and a knowledge base or ClickUp export inside this repo.
+3. Delete the rest. That includes scratch scripts, logs, screenshots, API dumps, empty directories, and a knowledge base or JIRA export inside this repo.
 4. If a page or skill is generated, edit the generator and run it. Delete any hand-written copy of the generated output.
 5. Run `git status`. Every remaining path must be a product change. If you cannot name that change in `CHANGELOG.md`, delete the file.
 6. Do not stage `../steering/`, secrets, tokens, or real logs.

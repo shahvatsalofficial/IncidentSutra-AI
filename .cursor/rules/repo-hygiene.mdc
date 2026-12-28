@@ -3,6 +3,8 @@ description: Delete scratch files. Keep the public IncidentSutra repo lean.
 alwaysApply: true
 ---
 
+Every terminal command must finish within 1-2 minutes. Split longer work. Stop a hung command at 2 minutes.
+
 Obey `AGENTS.md` section "Leave the tree clean" and `.agents/skills/repo-hygiene/SKILL.md`.
 
 Before you finish:
@@ -11,3 +13,5 @@ Before you finish:
 2. Do not leave scratch scripts, debug dumps, duplicate docs, or one rule file per tool.
 3. `git status` must not show those files.
 4. Do not stage `../steering/`, secrets, or local memory.
+
+Track work in JIRA project `OSC` on `https://vatsalshahofficial.atlassian.net` only. Do not use ClickUp. Do not paste steering into JIRA.

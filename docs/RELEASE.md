@@ -18,7 +18,7 @@ Replace `0.0.0` with the new version. The script sets the version in `package.js
 
 ## 2. Review
 
-Read `git diff --stat` and the changelog entry. Update `docs/HANDOFF.md` and `../steering/handoff.md`. Do not copy the knowledge base into ClickUp. Do not commit `../steering/`.
+Read `git diff --stat` and the changelog entry. Update `docs/HANDOFF.md` and `../steering/handoff.md`. Do not copy the knowledge base into JIRA. Do not commit `../steering/`.
 
 ## 3. Branch, commit and open a pull request
 
@@ -114,3 +114,5 @@ Expect `PASS`, or `PASS_WITH_NOTES` where the host forbids symlinks. Check the w
 | A bad version is on npm | never reuse the number; publish a fixed version; `npm deprecate` the bad one with the owner's approval |
 | Pages fails with `No artifacts named "github-pages"` | keep `build` and `deploy` as separate jobs in `pages.yml`; re-run |
 | Local `npm publish` asks for a one-time code | use the tag workflow; do not paste codes or tokens into chat |
+
+Track work in JIRA project `OSC` only. Comment the `OSC` issue after merge or release. Transition to Done only when acceptance is true. Do not use ClickUp.
