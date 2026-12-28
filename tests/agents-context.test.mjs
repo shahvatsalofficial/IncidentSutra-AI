@@ -21,13 +21,15 @@ test('workspace steering knowledge base stays outside this repo', () => {
   assert.match(read('.gitignore'), /^\/steering\/$/m);
   const agents = read('AGENTS.md');
   assert.match(agents, /\.\.\/steering\/knowledge-base\.md/);
-  assert.match(agents, /Do not copy the knowledge base into ClickUp/);
-  assert.equal(agents.includes('ClickUp task'), false);
+  assert.match(agents, /Do not copy the knowledge base into JIRA/);
+  assert.match(agents, /Do not use ClickUp/);
+  assert.match(agents, /Do not create, comment, or transition ClickUp tasks/);
   assert.match(agents, /Do not stage or commit `\.\.\/steering\/`/);
   assert.equal(agents.includes('docs/KNOWLEDGE.md'), false);
   const rule = read('.cursor/rules/knowledge-base.mdc');
   assert.match(rule, /\.\.\/steering\//);
-  assert.match(rule, /Do not copy the knowledge base into ClickUp/);
+  assert.match(rule, /Do not copy the knowledge base into JIRA/);
+  assert.match(rule, /Do not use ClickUp/);
   assert.equal(existsSync('docs/KNOWLEDGE.md'), false);
   assert.equal(read('docs/RELEASE.md').includes('docs/KNOWLEDGE.md'), false);
 });

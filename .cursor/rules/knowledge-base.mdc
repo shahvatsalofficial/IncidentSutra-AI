@@ -3,11 +3,13 @@ description: After IncidentSutra changes, update the workspace steering knowledg
 alwaysApply: true
 ---
 
-Follow `AGENTS.md`. The knowledge base is `../steering/` (parent of this repo). It is not ClickUp and not a file under `docs/`.
+Every terminal command must finish within 1-2 minutes. Split longer work. Stop a hung command at 2 minutes.
+
+Follow `AGENTS.md`. The knowledge base is `../steering/` (parent of this repo). It is not JIRA and not a file under `docs/`.
 
 At the end of a session that changes the repository:
 
 1. Update `docs/HANDOFF.md` when the committed handoff changed.
 2. Update `../steering/knowledge-base.md` and add one line to `../steering/handoff.md`.
-3. Do not copy the knowledge base into ClickUp.
+3. Do not copy the knowledge base into JIRA. Track work in JIRA project `OSC` on `https://vatsalshahofficial.atlassian.net` only. Do not use ClickUp. Do not paste steering into JIRA.
 4. Do not stage or commit `../steering/`. The workspace `.gitignore` ignores `steering/`.
